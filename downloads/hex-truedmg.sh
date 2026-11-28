@@ -1,11 +1,12 @@
 #!/bin/bash
 # Hex Wand ability (right-click only): 1.5 hearts TRUE damage, wider aim assist. Melee unchanged. Backs up config.
+# Weapon/class abilities that damage players (Hex Bolt, Nutcracker crack, Bleed, Thor) now combat-tag both players.
 V=/var/lib/pterodactyl/volumes/9b618852-57d9-4326-b2ae-506798142a97; P=$V/plugins
 R=${R:-https://raw.githubusercontent.com/finality-en/finality-en.github.io/main/downloads}
-J=FinalityItems-1.7.7.jar; SUM=9a4ab719de1b093ffeb4f62c53540e77beb2d24a040cc9be592cfcd96be954dd
-T=$(mktemp -d); curl -fsSL "$R/$J" -o "$T/$J" && echo "$SUM  $T/$J" | sha256sum -c --quiet - || { echo "❌ download/checksum failed - nothing changed"; exit 1; }
-mkdir -p $V/old-jars; for o in $P/FinalityItems-*.jar; do [ -f "$o" ] && mv "$o" $V/old-jars/; done
-cp "$T/$J" $P/ && chown --reference=$P $P/$J && echo "✅ $J installed"
+J=FinalityItems-1.7.7.jar; SUM=35e9054a3dc75dde7ee1c1c30a2a1e120ce1cc024dd83ce72a0aee5915cadc52; J2=finality-classes-1.22.5.jar; SUM2=087503aac8f297d6bb8209ec9e1fd8877cd37786685b735d3debdc96c078b77c
+T=$(mktemp -d); for x in "$J $SUM" "$J2 $SUM2"; do set -- $x; curl -fsSL "$R/$1" -o "$T/$1" && echo "$2  $T/$1" | sha256sum -c --quiet - || { echo "❌ $1 download/checksum failed - nothing changed"; exit 1; }; done
+mkdir -p $V/old-jars; for o in $P/FinalityItems-*.jar $P/finality-classes-*.jar; do [ -f "$o" ] && mv "$o" $V/old-jars/; done
+for j in $J $J2; do cp "$T/$j" $P/ && chown --reference=$P $P/$j && echo "✅ $j installed"; done
 python3 - "$P/FinalityItems/config.yml" <<'PY'
 import re,sys,shutil,time
 f=sys.argv[1]; s=open(f,encoding='utf-8').read(); o=s
