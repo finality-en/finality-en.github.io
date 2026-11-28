@@ -29,12 +29,12 @@ edit(P+'/finality-classes/abilities.yml',[
 ],'classes')
 print('RaycastedAntiESP (players):')
 edit(P+'/RaycastedAntiESP/config.yml',[
- (r'(    player:.*?max-occluding-count: )\d+', r'\g<1>6'),
- (r'(    player:.*?always-show-radius: )\d+', r'\g<1>48'),
+ (r'(    player:.*?max-occluding-count: )\d+', r'\g<1>3'),
+ (r'(    player:.*?always-show-radius: )\d+', r'\g<1>16'),
  (r'(    player:.*?hide-on-spawn-distance: )\d+', r'\g<1>48'),
  (r'(    player:.*?raycast-radius: )\d+', r'\g<1>256'),  # spawn (y208) -> warzone (y63) is ~150 blocks; past this radius players are always hidden
  (r'(    player:.*?visible-recheck-interval-ticks: )\d+', r'\g<1>2'),
- (r'(    entity:.*?always-show-radius: )\d+', r'\g<1>24'),
+ (r'(    entity:.*?always-show-radius: )\d+', r'\g<1>16'),
 ],'esp')
 print('RayTraceAntiXray (cave mask off - fixes ghost stone + caves not loading):')
 edit(P+'/RayTraceAntiXray/config.yml',[
