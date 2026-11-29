@@ -1,0 +1,64 @@
+#!/bin/bash
+# transfer-player - moves ALL of a player's Finality data to their new account. Just run: transfer-player
+SMP=/var/lib/pterodactyl/volumes/9b618852-57d9-4326-b2ae-506798142a97
+FFA=$(ls -d /var/lib/pterodactyl/volumes/7bf900c2-* 2>/dev/null | head -1)
+LIB=/opt/finality-transfer
+c_g=$'\e[32m'; c_r=$'\e[31m'; c_y=$'\e[33m'; c_b=$'\e[1m'; c_0=$'\e[0m'
+[ "$(id -u)" = 0 ] || { echo "${c_r}Run as root (sudo transfer-player).${c_0}"; exit 1; }
+running() { docker ps --format '{{.Names}}' | grep -q "$(basename "$1")"; }
+uuid_of() { # name -> "uuid realName" from the server's usercache
+  python3 - "$1" "$SMP/usercache.json" "$FFA/usercache.json" <<'PY'
+import json,sys
+n=sys.argv[1].lower()
+for f in sys.argv[2:]:
+    try:
+        for e in json.load(open(f)):
+            if e['name'].lower()==n: print(e['uuid'],e['name']); sys.exit()
+    except Exception: pass
+PY
+}
+echo "${c_b}━━━ Finality player transfer ━━━${c_0}"
+read -rp "Old player name: " OLDIN
+read -rp "New player name: " NEWIN
+read -r OU ON <<<"$(uuid_of "$OLDIN")"; read -r NU NN <<<"$(uuid_of "$NEWIN")"
+[ -n "$OU" ] || { echo "${c_r}❌ '$OLDIN' has never joined the server.${c_0}"; exit 1; }
+[ -n "$NU" ] || { echo "${c_r}❌ '$NEWIN' has never joined. Have them join the SMP once, then try again.${c_0}"; exit 1; }
+[ "$OU" != "$NU" ] || { echo "${c_r}❌ That's the same account.${c_0}"; exit 1; }
+echo
+echo "  From: ${c_b}$ON${c_0}  ($OU)"
+echo "  To:   ${c_b}$NN${c_0}  ($NU)"
+DO_SMP=0; DO_FFA=0
+if [ -f "$SMP/world/playerdata/$OU.dat" ]; then
+  if running "$SMP"; then echo "  SMP: ${c_r}running - stop it first${c_0}"; else echo "  SMP: ${c_g}will transfer${c_0}"; DO_SMP=1; fi
+else echo "  SMP: nothing to move (already moved or never played)"; fi
+if [ -n "$FFA" ] && [ -f "$FFA/world/playerdata/$OU.dat" ]; then
+  if running "$FFA"; then echo "  FFA: ${c_y}running - skipped (stop FFA too to include it)${c_0}"; else echo "  FFA: ${c_g}will transfer${c_0}"; DO_FFA=1; fi
+else echo "  FFA: nothing to move"; fi
+[ $DO_SMP = 1 ] || [ $DO_FFA = 1 ] || { echo; echo "${c_r}Nothing to do.${c_0}"; exit 1; }
+echo
+echo "  Moves: inventory, ender chest, XP, homes, coins, class, stats, playtime, challenges, PvP/FFA stats."
+echo "  ${c_y}$NN's current inventory is replaced and $ON ends up empty.${c_0} Everything is backed up first."
+read -rp "Type YES to go: " OK
+[ "$OK" = "YES" ] || { echo "Cancelled. Nothing changed."; exit 0; }
+BK=/root/player-transfers/$ON-to-$NN-$(date +%Y%m%d-%H%M%S).tar.gz; mkdir -p /root/player-transfers
+FILES=""
+for v in $([ $DO_SMP = 1 ] && echo $SMP) $([ $DO_FFA = 1 ] && echo $FFA); do
+  for u in $OU $NU; do FILES="$FILES $(ls $v/world/playerdata/$u.* $v/world/stats/$u.json $v/world/advancements/$u.json $v/plugins/Multiverse-Inventories/players/$u.json 2>/dev/null)"; done
+  for n in $ON $NN; do FILES="$FILES $(ls $v/plugins/Multiverse-Inventories/*/*/$n.json 2>/dev/null)"; done
+  FILES="$FILES $(ls $v/plugins/pvpstats/pvpstats.yml $v/plugins/FinalityFFA/stats/FFA.yml 2>/dev/null)"
+done
+[ $DO_SMP = 1 ] && FILES="$FILES $(ls $SMP/plugins/finality-classes/players.yml $SMP/plugins/FinalityChallenges/data.yml $SMP/plugins/FinalityBans/mining.yml $SMP/plugins/FinalityBans/data.yml $SMP/plugins/FinalityPvP/playtime.yml $SMP/plugins/CMI/cmi.sqlite.db $SMP/plugins/CoinsEngine/data.db 2>/dev/null)"
+tar czPf "$BK" $FILES || { echo "${c_r}❌ backup failed - nothing changed${c_0}"; exit 1; }
+echo "${c_g}✅ Backup: $BK${c_0}"; echo
+[ $DO_SMP = 1 ] && { python3 $LIB/transfer.py "$SMP" none "$OU" "$ON" "$NU" "$NN" move || echo "${c_r}❌ SMP part failed - restore with: tar xzPf $BK${c_0}"; }
+[ $DO_FFA = 1 ] && { python3 $LIB/transfer.py none "$FFA" "$OU" "$ON" "$NU" "$NN" move || echo "${c_r}❌ FFA part failed - restore with: tar xzPf $BK${c_0}"; }
+for v in $SMP $FFA; do find $v/world/playerdata $v/world/stats $v/world/advancements $v/plugins/Multiverse-Inventories -user root -exec chown --reference=$v {} + 2>/dev/null; done
+echo; echo "${c_g}${c_b}Done.${c_0} Start the server(s). Undo (servers stopped): tar xzPf $BK"
+echo
+echo "${c_b}Website + leaderboards:${c_0} the site stats (players page and FFA page) are rebuilt from the files just updated,"
+echo "so $ON disappears and $NN shows the combined stats on the next upload (every 10 min)."
+echo "${c_b}Once the SMP is back up, paste these in the SMP console:${c_0}"
+echo "  webstats"
+echo "  ajlb removeplayer $ON *"
+echo "  lp user $ON info        ${c_y}(rank isn't moved automatically - copy it with: lp user $NN parent set <rank>)${c_0}"
+[ $DO_FFA = 1 ] && echo "  (FFA console)  ajlb removeplayer $ON *"
