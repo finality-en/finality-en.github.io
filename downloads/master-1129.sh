@@ -16,7 +16,7 @@ step "1/5 Hex Wand true damage, combat tags, totem bundles" b09f78c tonight-fixe
 step "2/5 AxTrade money -> coins" b272649 axtrade-coins.sh 06d993966dfd1b64b270c08d2332a735fdda1fe3831e34b66eb00e589bcdc1f4
 step "3/5 Berserker / Demon Wings / Pharo" 9f11f63 nerfs-1129.sh 42f6643dccf082d2210079bc0939edededb45248d40b4b20d372e18c0388729a
 step "4/5 Coin drops + BLOCKS MINED hologram" ab50d59 coins-mined.sh e4de86e582bc2eb5af91e409cdf737db1c3f7221f877b2df96cce307898ed15c
-step "5/5 dtAqxr7AW -> LordApplez transfer" 69b0a00 xfer/player-transfer.sh ea35dc755e3cce7083f57605b939721b9d28f0c1fc7b763013677c0fc37126ff \
+step "5/5 dtAqxr7AW -> LordApplez transfer" d0a8a07 xfer/player-transfer.sh ea35dc755e3cce7083f57605b939721b9d28f0c1fc7b763013677c0fc37126ff \
   b66473a5-f927-4ad1-9831-149e8d7d0a6c dtAqxr7AW e308ab82-5cf8-458b-8ad7-feaf09dfe989 LordApplez move
 echo; echo "━━━━━━━━ jars now in plugins ━━━━━━━━"
 ls /var/lib/pterodactyl/volumes/9b618852-57d9-4326-b2ae-506798142a97/plugins | grep -E "^(FinalityItems|finality-classes|FinalityChallenges)-"
