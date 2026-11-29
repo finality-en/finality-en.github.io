@@ -13,7 +13,7 @@ for id in $(basename $S) $(basename $F); do
 done
 T=$(mktemp -d)
 curl -fsSL "$R/nbt.py" -o $T/nbt.py && curl -fsSL "$R/transfer.py" -o $T/transfer.py
-echo "4858b37b09346048f2e952e6214d517425d608f94f2d1f7e93477e69e3f24498  $T/nbt.py" | sha256sum -c --quiet - && echo "76b3a1f4dffb0aa4290b1ec520bb347e9ce45dbe37e62e87680bdb5a64115b8d  $T/transfer.py" | sha256sum -c --quiet - || { echo "❌ checksum failed - nothing changed"; exit 1; }
+echo "4858b37b09346048f2e952e6214d517425d608f94f2d1f7e93477e69e3f24498  $T/nbt.py" | sha256sum -c --quiet - && echo "973b40cbb934b10cf0b98e7fccac8071c7ca69362a235701528157e07c23410d  $T/transfer.py" | sha256sum -c --quiet - || { echo "❌ checksum failed - nothing changed"; exit 1; }
 B=/root/player-transfer-$ON-to-$NN-$(date +%Y%m%d-%H%M%S).tar.gz
 FILES=""
 for v in $S $F; do for u in $OU $NU; do for d in world/playerdata world/stats world/advancements; do FILES="$FILES $(ls $v/$d/$u.* 2>/dev/null)"; done

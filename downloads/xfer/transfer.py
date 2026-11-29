@@ -4,6 +4,8 @@ sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import nbt
 S,F,OU,ON,NU,NN,MODE=sys.argv[1:8]   # MODE: move (old account emptied) | copy (old keeps everything)
 LOG=[]
+if not os.path.exists(f'{S}/world/playerdata/{OU}.dat'):
+    print('❌ old player file not found - looks like this transfer already ran. Nothing changed.'); sys.exit(1)
 def log(m): print(m); LOG.append(m)
 def ind(l): return len(l)-len(l.lstrip(' '))
 def keyre(u): return re.compile(r"^(\s*)['\"]?%s['\"]?:\s*(#.*)?$"%re.escape(u))
