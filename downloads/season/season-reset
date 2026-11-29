@@ -89,16 +89,18 @@ players)
   echo; echo "${g}${b}Done.${z} Start the server. Undo (server stopped): tar xzPf $BACKUP"
   echo "Then in the SMP console:"; for p in "${PAIRS[@]}"; do echo "  ajlb removeplayer ${p#*:} *"; done; echo "  webstats";;
 export)
-  TS=$(date +%Y%m%d-%H%M%S); W=$OUTDIR/work-$TS; mkdir -p $W
+  TS=$(date +%Y%m%d-%H%M%S); W=$OUTDIR/work-$TS; mkdir -p $W/smp/plugins
+  trap 'rm -rf "$W"' EXIT
+  rm -rf $OUTDIR/work-* 2>/dev/null; mkdir -p $W/smp/plugins
+  # test the LuckPerms step on a copy of just that folder before copying 20+ GB
+  cp -a $SMP/plugins/LuckPerms $W/smp/plugins/ && lp_check $W/smp
   running $SMP && echo "${y}! The SMP is running - copying anyway (run save-all first for a perfect copy).${z}"
   echo "Copying the SMP ($(du -sh $SMP | cut -f1))..."
-  rsync -a --exclude 'logs/' --exclude 'cache/' --exclude '*.jar.old' $SMP/ $W/smp/ 2>/dev/null || cp -a $SMP $W/smp
-  [ $DOFFA = 1 ] && { echo "Copying FFA..."; rsync -a --exclude 'logs/' $FFA/ $W/ffa/ 2>/dev/null || cp -a $FFA $W/ffa; FARGS=(--ffa $W/ffa); }
-  lp_check $W/smp
+  rsync -a --exclude 'logs/' --exclude 'cache/' --exclude '*.jar.old' $SMP/ $W/smp/ 2>/dev/null || cp -a $SMP/. $W/smp/
+  [ $DOFFA = 1 ] && { echo "Copying FFA..."; rsync -a --exclude 'logs/' $FFA/ $W/ffa/ 2>/dev/null || { mkdir -p $W/ffa; cp -a $FFA/. $W/ffa/; }; FARGS=(--ffa $W/ffa); }
   python3 $LIB/reset.py full $W/smp "${FARGS[@]}" "${WARGS[@]}" || exit 1
   OUT=$OUTDIR/finality-fresh-$TS.tar.gz; echo; echo "Packing..."
   if command -v pigz >/dev/null; then tar -C $W -cf - . | pigz > $OUT; else tar -C $W -czf $OUT .; fi
-  rm -rf $W
   echo "${g}${b}Fresh copy ready:${z} $OUT ($(du -h $OUT | cut -f1))"; echo "EXPORT_FILE=$OUT";;
 *) echo "Unknown mode '$MODE'"; exit 1;;
 esac
