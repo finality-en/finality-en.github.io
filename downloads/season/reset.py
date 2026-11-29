@@ -51,7 +51,7 @@ def luckperms(root, uuids=None, dry=False):
     if uuids: where += ' AND uuid IN (' + ','.join(f"'{u}'" for u in uuids) + ')'
     sql = f"SELECT COUNT(*) FROM luckperms_user_permissions WHERE {where}" if dry else \
           f"DELETE FROM luckperms_user_permissions WHERE {where}"
-    url = 'jdbc:h2:file:/lp/luckperms-h2-v2;MODE=MySQL;DATABASE_TO_LOWER=TRUE;IFEXISTS=TRUE'
+    url = 'jdbc:h2:file:/lp/luckperms-h2-v2;IFEXISTS=TRUE'
     cmd = ['docker', 'run', '--rm', '-u', '0', '--entrypoint', 'java', '-v', f'{lp}:/lp', image,
            '-cp', '/lp/libs/' + os.path.basename(jar), 'org.h2.tools.Shell', '-url', url, '-user', '', '-password', '', '-sql', sql]
     r = subprocess.run(cmd, capture_output=True, text=True)
