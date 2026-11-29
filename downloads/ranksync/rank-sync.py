@@ -22,17 +22,26 @@ t = tempfile.mkdtemp(prefix='ranksync-')
 try:
     for f in glob.glob(f'{lp}/luckperms-h2-v2*'): shutil.copy2(f, t)
     shutil.copy2(jar, f'{t}/h2.jar'); os.chmod(t, 0o777)
-    G = "SELECT name, permission FROM luckperms_group_permissions WHERE value AND server='global' AND world='global' AND (permission LIKE 'prefix.%' OR permission LIKE 'suffix.%' OR permission LIKE 'weight.%' OR permission LIKE 'displayname.%')"
-    N = "SELECT name FROM luckperms_groups"
-    U = "SELECT uuid, permission, expiry FROM luckperms_user_permissions WHERE value AND server='global' AND world='global' AND permission LIKE 'group.%'"
+    # SELECT * - "value" is a reserved word in newer H2, so filter in Python instead
+    G = "SELECT * FROM luckperms_group_permissions WHERE permission LIKE 'prefix.%' OR permission LIKE 'suffix.%' OR permission LIKE 'weight.%' OR permission LIKE 'displayname.%'"
+    N = "SELECT * FROM luckperms_groups"
+    U = "SELECT * FROM luckperms_user_permissions WHERE permission LIKE 'group.%'"
     sql = ';'.join(f"CALL CSVWRITE('/lp/{n}.csv', '{q.replace(chr(39), chr(39)*2)}')" for n, q in (('g', G), ('n', N), ('u', U)))
     r = subprocess.run(['docker', 'run', '--rm', '-u', '0', '--entrypoint', 'java', '-v', f'{t}:/lp', image, '-cp', '/lp/h2.jar',
                         'org.h2.tools.Shell', '-url', 'jdbc:h2:file:/lp/luckperms-h2-v2;IFEXISTS=TRUE', '-user', '', '-password', '', '-sql', sql],
                        capture_output=True, text=True, timeout=120)
     if r.returncode != 0 or not os.path.exists(f'{t}/u.csv'):
         sys.exit('rank-sync: H2 query failed: ' + (r.stderr or r.stdout).strip()[:300])
-    rows = lambda n: list(csv.DictReader(open(f'{t}/{n}.csv', encoding='utf-8')))
-    groups = {row['NAME'].lower(): {} for row in rows('n')}
+    def rows(n, filt=True):
+        out = []
+        for r in csv.DictReader(open(f'{t}/{n}.csv', encoding='utf-8')):
+            r = {k.upper(): v for k, v in r.items()}
+            if filt and (str(r.get('VALUE', 'TRUE')).upper() not in ('TRUE', '1') or
+                         r.get('SERVER', 'global') != 'global' or r.get('WORLD', 'global') != 'global' or
+                         r.get('CONTEXTS', '{}') not in ('', '{}', None)): continue
+            out.append(r)
+        return out
+    groups = {row['NAME'].lower(): {} for row in rows('n', False)}
     unesc = lambda s: s.replace('\\.', '.').replace('\\\\', '\\')
     for row in rows('g'):
         g, p = row['NAME'].lower(), row['PERMISSION']

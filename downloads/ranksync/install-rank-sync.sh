@@ -4,7 +4,7 @@ set -e
 S=/var/lib/pterodactyl/volumes/9b618852-57d9-4326-b2ae-506798142a97; F=/var/lib/pterodactyl/volumes/7bf900c2-aa97-4fcf-a0a3-78d93c283de9
 R=${R:-https://raw.githubusercontent.com/finality-en/finality-en.github.io/main/downloads/ranksync}
 T=$(mktemp -d)
-for x in "FinalityRankSync-1.0.0.jar c6a6feb3de59484bea95cb91a5cfb88b8f8914db5efdbcd82d8a5d6633926d85" "rank-sync.py 762a2b1bdde16a2045bbde26c02b3b8bfaaa0e9f0d29d3740c8fa898f2c48b0a"; do set -- $x; curl -fsSL "$R/$1" -o "$T/$1" && echo "$2  $T/$1" | sha256sum -c --quiet - || { echo "❌ $1 download/checksum failed - nothing changed"; exit 1; }; done
+for x in "FinalityRankSync-1.0.0.jar c6a6feb3de59484bea95cb91a5cfb88b8f8914db5efdbcd82d8a5d6633926d85" "rank-sync.py c32579d346b664ef3bcf6f54d3fbcfc1708df7ba9343f4a3f1887a19a494ba81"; do set -- $x; curl -fsSL "$R/$1" -o "$T/$1" && echo "$2  $T/$1" | sha256sum -c --quiet - || { echo "❌ $1 download/checksum failed - nothing changed"; exit 1; }; done
 cp "$T/FinalityRankSync-1.0.0.jar" $F/plugins/ && chown --reference=$F/plugins $F/plugins/FinalityRankSync-1.0.0.jar && echo "✅ FinalityRankSync installed on the FFA"
 mkdir -p $F/plugins/FinalityRankSync && chown --reference=$F/plugins $F/plugins/FinalityRankSync
 mkdir -p /usr/local/lib/finality && install -m 755 "$T/rank-sync.py" /usr/local/lib/finality/rank-sync.py
