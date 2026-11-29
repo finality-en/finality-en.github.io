@@ -3,7 +3,7 @@
 # Usage: bash player-transfer.sh <oldUUID> <oldName> <newUUID> <newName> [move|copy]
 #   move (default): old account ends up empty (no items, coins, homes) so nothing is duplicated
 #   copy: old account keeps a copy of everything
-set -e
+
 OU=$1; ON=$2; NU=$3; NN=$4; MODE=${5:-move}
 S=/var/lib/pterodactyl/volumes/9b618852-57d9-4326-b2ae-506798142a97
 F=$(ls -d /var/lib/pterodactyl/volumes/7bf900c2-* | head -1)
