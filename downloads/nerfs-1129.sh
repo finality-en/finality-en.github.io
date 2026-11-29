@@ -1,5 +1,5 @@
 #!/bin/bash
-# Berserker max 13 hearts · Demon Wings +2 hearts / +20% speed (attached chestplates update too)
+# Berserker max 13 hearts, +5% damage · Demon Wings +2 hearts / +20% speed (attached chestplates update too)
 # Pharo Level II: +20% speed in water. Backs up every file it changes. Restart after.
 V=/var/lib/pterodactyl/volumes/9b618852-57d9-4326-b2ae-506798142a97; P=$V/plugins
 R=${R:-https://raw.githubusercontent.com/finality-en/finality-en.github.io/main/downloads}
@@ -13,7 +13,10 @@ import re,sys,shutil,time
 C,NX=sys.argv[1],sys.argv[2]; ts=time.strftime('%Y%m%d-%H%M%S')
 def edit(path,fn,label):
     s=open(path,encoding='utf-8').read(); n=fn(s)
-    if n!=s: shutil.copy2(path,path+'.bak-'+ts); open(path,'w',encoding='utf-8').write(n); print('✅',label)
+    if n!=s:
+        import os
+        if not os.path.exists(path+'.bak-'+ts): shutil.copy2(path,path+'.bak-'+ts)
+        open(path,'w',encoding='utf-8').write(n); print('✅',label)
     else: print('⚠️  no change:',label)
 edit(C+'/abilities.yml',lambda s:re.sub(r'(  berserk:\n    max-hearts: )\d+',r'\g<1>13',s),'Berserker max hearts -> 13')
 def pharo(s):
@@ -24,6 +27,11 @@ def pharo(s):
     nb=nb.replace("      - 2x movement speed in lava\n","      - 2x movement speed in lava\n      - 20% faster in water\n") if '20% faster in water' not in b else nb
     return s.replace(b,nb)
 edit(C+'/classes.yml',pharo,'Pharo Level II: +20% water speed')
+def berserker(s):
+    m=re.search(r'(?ms)^  berserker:\n.*?(?=^  [a-z_]+:\n)',s)
+    if not m: return s
+    b=m.group(0); return s.replace(b,re.sub(r'(    - DAMAGE:)10%',r'\g<1>5%',b))
+edit(C+'/classes.yml',berserker,'Berserker damage +10% -> +5%')
 def wings(s):
     m=re.search(r'(?ms)^demon_wings:\n.*?(?=^[a-z_]+:\n|\Z)',s); b=m.group(0); nb=b
     nb=re.sub(r'(- attribute: MAX_HEALTH\n    amount: )[\d.]+',r'\g<1>4',nb)
