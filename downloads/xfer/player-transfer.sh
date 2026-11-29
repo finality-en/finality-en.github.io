@@ -22,7 +22,7 @@ for v in $S $F; do for u in $OU $NU; do for d in world/playerdata world/stats wo
   FILES="$FILES $(ls $v/plugins/pvpstats/pvpstats.yml $v/plugins/FinalityFFA/stats/FFA.yml 2>/dev/null)"; done
 FILES="$FILES $(ls $S/plugins/finality-classes/players.yml $S/plugins/FinalityChallenges/data.yml $S/plugins/FinalityBans/mining.yml $S/plugins/FinalityBans/data.yml $S/plugins/FinalityPvP/playtime.yml $S/plugins/CMI/cmi.sqlite.db $S/plugins/CoinsEngine/data.db 2>/dev/null)"
 tar czPf $B $FILES && echo "✅ backup of every file this touches: $B ($(du -h $B | cut -f1))"
-python3 $T/transfer.py $S $F $OU $ON $NU $NN $MODE
+python3 $T/transfer.py $S $F $OU $ON $NU $NN $MODE || exit 1
 for v in $S $F; do find $v/world/playerdata $v/world/stats $v/world/advancements $v/plugins/Multiverse-Inventories -user root -exec chown --reference=$v {} + 2>/dev/null; done
 echo; echo "Done ($MODE). Undo: tar xzPf $B   (with servers stopped). Log: /tmp/transfer-log.txt"
 echo "Start the servers. Teams: he isn't in a BetterTeams team, nothing to move. Rank: old account was default, nothing to move."
