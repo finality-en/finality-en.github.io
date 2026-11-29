@@ -24,7 +24,7 @@ bundle = ("broadcast! " + L + "\\n"
           "\\n"
           " &7Get it now: &b&l/buy\\n" + L + SND)
 q = lambda x: "'" + x.replace("'", "''") + "'"
-block = ("StoreSale:\n  Enabled: true\n  MinPlayers: 1\n  Delay: 180\n  Repeat: true\n  Feedback: false\n"
+block = ("StoreSale:\n  Enabled: true\n  MinPlayers: 1\n  Delay: 180\n  Repeat: true\n  Feedback: false\n  SingleLinear: true\n"
          "  Commands:\n  - " + q(sale) + "\n  - " + q(bundle) + "\n")
 m = re.search(r'(?ms)^StoreSale:\n.*?(?=^[A-Za-z0-9_]+:|\Z)', s)
 if not m: print('StoreSale schedule not found - nothing changed'); sys.exit(1)
