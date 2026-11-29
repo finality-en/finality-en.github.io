@@ -1,0 +1,104 @@
+#!/bin/bash
+# season-reset - Finality season reset.
+#   season-reset                                   menu
+#   season-reset full    [--worlds] [--ffa] [--keep-radius N] [--yes]   wipe the live server (servers stopped)
+#   season-reset players NAME [NAME...] [--ffa] [--yes]                 wipe only these players (servers stopped)
+#   season-reset export  [--worlds] [--ffa]        fresh, wiped copy for your PC - the live server isn't touched
+#   season-reset check                             test everything works, changes nothing
+SMP=/var/lib/pterodactyl/volumes/9b618852-57d9-4326-b2ae-506798142a97
+FFA=$(ls -d /var/lib/pterodactyl/volumes/7bf900c2-* 2>/dev/null | head -1)
+LIB=/opt/finality-season; OUTDIR=/root/season-export; BKDIR=/root/season-backups
+g=$'\e[32m'; r=$'\e[31m'; y=$'\e[33m'; b=$'\e[1m'; d=$'\e[2m'; z=$'\e[0m'
+[ "$(id -u)" = 0 ] || { echo "${r}Run as root.${z}"; exit 1; }
+running() { [ -n "$1" ] && docker ps --format '{{.Names}}' | grep -q "$(basename "$1")"; }
+export FT_JAVA_IMAGE=$(docker inspect -f '{{.Config.Image}}' "$(basename $SMP)" 2>/dev/null)
+uuid_of() { python3 - "$1" "$SMP/usercache.json" "$FFA/usercache.json" <<'PY'
+import json,sys
+n=sys.argv[1].lower()
+for f in sys.argv[2:]:
+    try:
+        for e in json.load(open(f)):
+            if e['name'].lower()==n: print(e['uuid']+':'+e['name']); sys.exit()
+    except Exception: pass
+PY
+}
+
+MODE=$1; shift
+WORLDS=0; DOFFA=0; YES=0; KR=1024; NAMES=()
+while [ $# -gt 0 ]; do case "$1" in
+  --worlds) WORLDS=1;; --ffa) DOFFA=1;; --yes) YES=1;; --keep-radius) KR=$2; shift;;
+  --worlds=*) [[ ${1#*=} =~ ^[Yy] ]] && WORLDS=1;; --ffa=*) [[ ${1#*=} =~ ^[Yy] ]] && DOFFA=1;;
+  *) for n in ${1//,/ }; do NAMES+=("$n"); done;; esac; shift; done
+
+if [ -z "$MODE" ]; then
+  echo "${b}━━━ Finality season reset ━━━${z}"
+  echo "  1) Full season reset          (live server - stop it first)"
+  echo "  2) Reset specific players     (live server - stop it first)"
+  echo "  3) Fresh copy for my PC       (live server untouched)"
+  echo "  4) Check everything works     (changes nothing)"
+  read -rp "Choose 1-4: " c
+  case $c in 1) MODE=full;; 2) MODE=players;; 3) MODE=export;; 4) MODE=check;; *) echo "Cancelled."; exit 0;; esac
+  if [ $MODE = players ]; then read -rp "Player names (space separated): " -a NAMES; fi
+  if [ $MODE = full ] || [ $MODE = export ]; then read -rp "Also reset the worlds (keeps spawn/warzone/End island)? [y/N] " a; [[ $a =~ ^[Yy] ]] && WORLDS=1
+    if [ $WORLDS = 1 ]; then read -rp "Keep radius around 0,0 in blocks [1024]: " a; [ -n "$a" ] && KR=$a; fi; fi
+  read -rp "Include the FFA server? [y/N] " a; [[ $a =~ ^[Yy] ]] && DOFFA=1
+fi
+FARGS=(); [ $DOFFA = 1 ] && FARGS=(--ffa "$FFA")
+WARGS=(); [ $WORLDS = 1 ] && WARGS=(--worlds --keep-radius "$KR")
+
+confirm() {
+  [ $YES = 1 ] && { echo "  Confirmed (--yes)."; return 0; }
+  read -rp "Type RESET to continue: " a; [ "$a" = "RESET" ] || { echo "Cancelled. Nothing changed."; exit 0; }
+}
+backup() { # backup <root> <label> -> full copy of everything the reset can touch
+  mkdir -p $BKDIR; local f=$BKDIR/$2-$(date +%Y%m%d-%H%M%S).tar.gz
+  python3 $LIB/reset.py paths "$1" "${FARGS[@]}" "${WARGS[@]}" > /tmp/season-paths.txt
+  echo "Backing up $(wc -l < /tmp/season-paths.txt) paths..."
+  tar czPf "$f" -T /tmp/season-paths.txt || { echo "${r}✘ Backup failed - nothing changed.${z}"; exit 1; }
+  echo "${g}✔ Backup: $f ($(du -h "$f" | cut -f1))${z}"; BACKUP=$f
+}
+need_stopped() {
+  running $SMP && { echo "${r}✘ The SMP is running - stop it in the panel first. Nothing changed.${z}"; exit 1; }
+  [ $DOFFA = 1 ] && running $FFA && { echo "${r}✘ FFA is running - stop it first (or leave FFA out). Nothing changed.${z}"; exit 1; }
+}
+lp_check() { python3 $LIB/reset.py check "$1" || { echo "${r}✘ Can't reach the LuckPerms database - nothing changed.${z}"; exit 1; }; }
+
+case $MODE in
+check)
+  echo "${b}Check${z}"; echo "  SMP: $(running $SMP && echo running || echo stopped)   FFA: $(running $FFA && echo running || echo stopped)"
+  echo "  Java image for LuckPerms: ${FT_JAVA_IMAGE:-none}"; lp_check $SMP; echo "  Free disk: $(df -h /root | tail -1 | awk '{print $4}')"; echo "${g}All good.${z}";;
+full)
+  need_stopped
+  echo "${b}${r}FULL SEASON RESET${z} of the live server"
+  echo "  Wipes: inventories, ender chests, XP, homes, coins, votes, classes, perks, cosmetics, vaults, teams,"
+  echo "         PvP/KOTH/challenge stats, playtime, leaderboards, crate keys, player permissions"
+  echo "  Keeps: configs, ranks, kill effects, bans, warps, crates, holograms, CoreProtect"
+  [ $WORLDS = 1 ] && echo "  ${y}Worlds: overworld/nether/end reset outside ${KR} blocks of 0,0${z}"
+  [ $DOFFA = 1 ] && echo "  FFA: player files, ELO and stats reset (kit layouts kept)"
+  lp_check $SMP; confirm; backup $SMP season-full
+  python3 $LIB/reset.py full $SMP "${FARGS[@]}" "${WARGS[@]}"
+  echo; echo "${g}${b}Season reset done.${z} Start the server. Undo (server stopped): tar xzPf $BACKUP";;
+players)
+  [ ${#NAMES[@]} -gt 0 ] || { echo "No players given."; exit 1; }
+  need_stopped; PAIRS=()
+  for n in "${NAMES[@]}"; do p=$(uuid_of "$n"); [ -n "$p" ] && PAIRS+=("$p") || echo "${y}! '$n' has never joined - skipped${z}"; done
+  [ ${#PAIRS[@]} -gt 0 ] || exit 1
+  echo "${b}Reset these players:${z}"; for p in "${PAIRS[@]}"; do echo "  ${p#*:}  ${d}${p%%:*}${z}"; done
+  lp_check $SMP; confirm; backup $SMP players
+  python3 $LIB/reset.py players $SMP "${FARGS[@]}" "${PAIRS[@]}"
+  echo; echo "${g}${b}Done.${z} Start the server. Undo (server stopped): tar xzPf $BACKUP"
+  echo "Then in the SMP console:"; for p in "${PAIRS[@]}"; do echo "  ajlb removeplayer ${p#*:} *"; done; echo "  webstats";;
+export)
+  TS=$(date +%Y%m%d-%H%M%S); W=$OUTDIR/work-$TS; mkdir -p $W
+  running $SMP && echo "${y}! The SMP is running - copying anyway (run save-all first for a perfect copy).${z}"
+  echo "Copying the SMP ($(du -sh $SMP | cut -f1))..."
+  rsync -a --exclude 'logs/' --exclude 'cache/' --exclude '*.jar.old' $SMP/ $W/smp/ 2>/dev/null || cp -a $SMP $W/smp
+  [ $DOFFA = 1 ] && { echo "Copying FFA..."; rsync -a --exclude 'logs/' $FFA/ $W/ffa/ 2>/dev/null || cp -a $FFA $W/ffa; FARGS=(--ffa $W/ffa); }
+  lp_check $W/smp
+  python3 $LIB/reset.py full $W/smp "${FARGS[@]}" "${WARGS[@]}" || exit 1
+  OUT=$OUTDIR/finality-fresh-$TS.tar.gz; echo; echo "Packing..."
+  if command -v pigz >/dev/null; then tar -C $W -cf - . | pigz > $OUT; else tar -C $W -czf $OUT .; fi
+  rm -rf $W
+  echo "${g}${b}Fresh copy ready:${z} $OUT ($(du -h $OUT | cut -f1))"; echo "EXPORT_FILE=$OUT";;
+*) echo "Unknown mode '$MODE'"; exit 1;;
+esac
