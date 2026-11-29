@@ -1,0 +1,40 @@
+#!/usr/bin/env python3
+"""mc-console <smp|ffa|container-id> [delay-ms]  -  sends commands (stdin, one per line) to a server console,
+exactly like typing them in the Pterodactyl panel. Blank lines and lines starting with # are skipped; a leading / is removed.
+  echo "say hi" | mc-console smp          mc-console smp 250 < commands.txt"""
+import socket, sys, time
+IDS = {'smp': '9b618852-57d9-4326-b2ae-506798142a97', 'ffa': '7bf900c2-aa97-4fcf-a0a3-78d93c283de9'}
+if len(sys.argv) < 2: sys.exit(__doc__)
+cid = IDS.get(sys.argv[1].lower(), sys.argv[1])
+delay = (int(sys.argv[2]) if len(sys.argv) > 2 else 200) / 1000
+cmds = [l.strip().lstrip('/') for l in sys.stdin.read().splitlines()]
+cmds = [c for c in cmds if c and not c.startswith('#')]
+if not cmds: sys.exit('no commands')
+
+def docker(req, upgrade=False):
+    s = socket.socket(socket.AF_UNIX); s.settimeout(15); s.connect('/var/run/docker.sock'); s.sendall(req.encode())
+    head = b''
+    while b'\r\n\r\n' not in head:
+        chunk = s.recv(4096)
+        if not chunk: break
+        head += chunk
+    return s, head.decode(errors='ignore')
+
+s, h = docker(f'GET /containers/{cid}/json HTTP/1.0\r\nHost: docker\r\n\r\n')
+body = h.split('\r\n\r\n', 1)[1] if '\r\n\r\n' in h else ''
+while True:
+    c = s.recv(65536)
+    if not c: break
+    body += c.decode(errors='ignore')
+s.close()
+if ' 200 ' not in h.split('\r\n')[0]: sys.exit(f'✘ server {sys.argv[1]} not found ({h.splitlines()[0] if h else "no answer"})')
+if '"Running":true' not in body.replace(' ', ''): sys.exit(f'✘ {sys.argv[1]} is not running - start it in the panel first')
+
+s, h = docker(f'POST /containers/{cid}/attach?stream=1&stdin=1 HTTP/1.1\r\nHost: docker\r\nConnection: Upgrade\r\nUpgrade: tcp\r\nContent-Length: 0\r\n\r\n')
+if not (' 101 ' in h.split('\r\n')[0] or ' 200 ' in h.split('\r\n')[0]): sys.exit('✘ could not attach to the console: ' + h.split('\r\n')[0])
+for i, c in enumerate(cmds, 1):
+    s.sendall((c + '\n').encode())
+    print(f'  [{i}/{len(cmds)}] {c}', flush=True)
+    time.sleep(delay)
+time.sleep(0.3); s.close()
+print(f'✅ sent {len(cmds)} command(s) to {sys.argv[1]} - check the console for the results')
