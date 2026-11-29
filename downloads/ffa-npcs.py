@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """FFA spawn NPCs + holograms in the SMP style: /ffa (leaderboards) and /ffakit (edit kit) NPCs with click actions,
-plus a personal-stats hologram, a top-20 ELO board and top-10 boards for kills, K/D, best streak and current streak. Placed around the FFA world spawn (Multiverse).
+plus a personal-stats hologram, a top-20 kills board and top-10 boards for K/D, best streak and current streak. Placed around the FFA world spawn (Multiverse).
 The FFA must be STOPPED (FancyNpcs/FancyHolograms save over the files while it runs). Re-running replaces them.
 Move them in game afterwards: /npc movehere ffa_leaderboards  ·  /npc movehere ffa_kit  ·  /hologram movehere ffa_stats|ffa_top"""
 import math, os, re, shutil, subprocess, sys, time
@@ -89,14 +89,16 @@ def holo(name, x, y, z, lines, npc=None, interval=-1, shadow=True, scale=1.0):
     update_text_interval: {interval}
 """ + (f"    linkedNpc: {npc}\n" if npc else '') + "    background: transparent\n"
 
-lbx, lbz = spot(5, -3); kx, kz = spot(5, 3); stx, stz = spot(6, -7); tpx, tpz = spot(6, 7)
+lbx, lbz = spot(5, -3); kx, kz = spot(5, 3); smx, smz = spot(6, 0); stx, stz = spot(6, -7); tpx, tpz = spot(6, 7)
 NPCS = {
     'f1a7e0d0-0001-4c1e-9f00-000000000ffa': npc('f1a7e0d0-0001-4c1e-9f00-000000000ffa', 'ffa_leaderboards', f'%finalityffa_{WORLD}_top_1_name%', 'ffa', lbx, lbz, 'entity.experience_orb.pickup'),
     'f1a7e0d0-0002-4c1e-9f00-000000000ffa': npc('f1a7e0d0-0002-4c1e-9f00-000000000ffa', 'ffa_kit', 'parsleyjosh', 'ffakit', kx, kz, 'item.armor.equip_netherite'),
+    'f1a7e0d0-0003-4c1e-9f00-000000000ffa': npc('f1a7e0d0-0003-4c1e-9f00-000000000ffa', 'ffa_smp', 'santa', 'smp', smx, smz, 'block.portal.travel'),
 }
 HOLOS = {
     'ffa_leaderboards': holo('ffa_leaderboards', lbx, Y + 2.12, lbz, ['&#FF0048&lLEADERBOARDS', '&f/ffa', '', '&e⮞ Click Below ⮜'], 'ffa_leaderboards'),
     'ffa_kit': holo('ffa_kit', kx, Y + 2.12, kz, ['&#5FE2C5&lEDIT KIT', '&f/ffakit', '', '&e⮞ Click Below ⮜'], 'ffa_kit'),
+    'ffa_smp': holo('ffa_smp', smx, Y + 2.12, smz, ['&#00FFFF&lFINALITY SMP', '&f/smp', '', '&e⮞ Click Below ⮜'], 'ffa_smp'),
     'ffa_stats': holo('ffa_stats', stx, Y + 2.6, stz, [
         '&#FF0048&lYOUR FFA STATS', '',
         f'&e★ &fELO: &e%finalityffa_{WORLD}_elo%  &7(%finalityffa_{WORLD}_rankdisplay%&7)',
@@ -105,13 +107,16 @@ HOLOS = {
         f'&b⚖ &fK/D: &b%finalityffa_{WORLD}_kdr%',
         f'&a✦ &fBest Streak: &a%finalityffa_{WORLD}_beststreak%'], interval=20, shadow=False),
     'ffa_top': holo('ffa_top', tpx, Y + 3.4, tpz,
-        ['&#FF0048&lTOP 20 &f&lFFA', '&7by ELO', ''] + [f'%finalityffa_{WORLD}_holo_{i}%' for i in range(1, 11)] + ['', '&e⮞ &f/ffa &efor more'], interval=40, shadow=False),
+        ['&#FF0048&lTOP 20 &c&lKILLS', '&7all time', ''] +
+        [f'&7#{n} &f%finalityffa_{WORLD}_lb_kills_{n}_name% &8- &c%finalityffa_{WORLD}_lb_kills_{n}_value%'
+         f'      &7#{n + 10} &f%finalityffa_{WORLD}_lb_kills_{n + 10}_name% &8- &c%finalityffa_{WORLD}_lb_kills_{n + 10}_value%' for n in range(1, 11)]
+        + ['', '&e⮞ &f/ffa &efor more'], interval=40, shadow=False),
 }
 # per-stat top 10 boards (FinalityFFA 1.2.0+ placeholders, same stats as the website)
-BOARDS = [('ffa_top_kills', '&c&l⚔ TOP KILLS', 'kills', '&c'), ('ffa_top_kdr', '&b&l⚖ TOP K/D', 'kdr', '&b'),
+BOARDS = [('ffa_top_kdr', '&b&l⚖ TOP K/D', 'kdr', '&b'),
           ('ffa_top_beststreak', '&a&l✦ BEST STREAKS', 'beststreak', '&a'), ('ffa_top_streak', '&6&l✹ ON FIRE NOW', 'streak', '&6')]
 for i, (name, title, stat, col) in enumerate(BOARDS):
-    bx, bz = spot(11, -9 + i * 6)
+    bx, bz = spot(11, -6 + i * 6)
     sub = {'kdr': '&7min. 10 games', 'streak': '&7current kill streaks'}.get(stat, '&7all time')
     rows = [f'&7#{n} &f%finalityffa_{WORLD}_lb_{stat}_{n}_name% &8- {col}%finalityffa_{WORLD}_lb_{stat}_{n}_value%' for n in range(1, 11)]
     HOLOS[name] = holo(name, bx, Y + 3.4, bz, [title, sub, ''] + rows, interval=40, shadow=False)
@@ -119,7 +124,12 @@ for i, (name, title, stat, col) in enumerate(BOARDS):
 def put(path, top, blocks, key_re):
     s = open(path, encoding='utf-8').read() if os.path.exists(path) else ''
     if f'{top}:' not in s: s = s.rstrip('\n') + f'\n{top}:\n'
-    for k in blocks:   # drop old copies (re-run)
+    blocks = dict(blocks)
+    for k in list(blocks):   # re-run: keep where it was moved to in game, then drop the old copy
+        old = re.search(rf'(?m)^  {re.escape(k)}:\n(?:    .*\n|\n)*', s)
+        if old and blocks[k]:
+            loc = re.search(r'(?m)^    location:\n(?:      .*\n)+', old.group(0))
+            if loc: blocks[k] = re.sub(r'(?m)^    location:\n(?:      .*\n)+', lambda _: loc.group(0), blocks[k], count=1)
         s = re.sub(rf'(?m)^  {re.escape(k)}:\n(?:    .*\n|\n)*', '', s)
     i = s.index(f'{top}:') + len(f'{top}:\n')
     if s[i - 1] != '\n': s = s[:i - 1] + '\n' + s[i - 1:]
@@ -129,8 +139,9 @@ def put(path, top, blocks, key_re):
     open(path, 'w', encoding='utf-8').write(s)
 
 put(P + '/FancyNpcs/npcs.yml', 'npcs', NPCS, None)
-put(P + '/FancyHolograms/holograms.yml', 'holograms', HOLOS, None)
+HOLOS_GONE = ['ffa_top_kills']   # now the top-20 board
+put(P + '/FancyHolograms/holograms.yml', 'holograms', {**{k: '' for k in HOLOS_GONE}, **HOLOS}, None)
 for f in ('/FancyNpcs/npcs.yml', '/FancyHolograms/holograms.yml'): shutil.chown(P + f, *(lambda st: (st.st_uid, st.st_gid))(os.stat(P)))
-print('✅ NPCs: ffa_leaderboards (/ffa, skin = #1 player) and ffa_kit (/ffakit)')
-print('✅ Holograms: titles above both NPCs, ffa_stats, ffa_top (top 20 ELO), ffa_top_kills, ffa_top_kdr, ffa_top_beststreak, ffa_top_streak')
+print('✅ NPCs: ffa_leaderboards (/ffa, skin = #1 player), ffa_kit (/ffakit) and ffa_smp (/smp, back to Finality SMP)')
+print('✅ Holograms: titles above both NPCs, ffa_stats, ffa_top (top 20 kills), ffa_top_kdr, ffa_top_beststreak, ffa_top_streak')
 print('Start the FFA. Move anything in game: /npc movehere <name>  ·  /hologram movehere <name>')
