@@ -107,7 +107,7 @@ def move_file(src,dst,label,retarget_nbt=False):
     if MODE=='move': os.remove(src)
     log(f'  ✅ {label}')
 
-for root,name in ((S,'SMP'),(F,'FFA')):
+for root,name in ((S,'SMP'),) + (((F,'FFA'),) if F!='none' else ()):
     log(f'== {name}')
     w=f'{root}/world'
     for ext in ('.dat','.dat_old'): 
@@ -133,7 +133,7 @@ yaml_merge(f'{P}/FinalityChallenges/data.yml',summer(sums=('score',),maxes=('upd
 yaml_merge(f'{P}/FinalityBans/mining.yml',summer(sums=('stone','netherrack','diamonds','diamond-veins','debris'),maxes=('since',)),'Anti-xray mining stats')
 line_map(f'{P}/FinalityPvP/playtime.yml','Playtime (added together)','sum')
 line_map(f'{P}/FinalityBans/data.yml','Ban offence count (carried over)','copy')
-yaml_merge(f'{F}/plugins/FinalityFFA/stats/FFA.yml',summer(sums=('kills','deaths'),maxes=('best-streak',),old_wins=('elo',)),'FFA stats (FFA server)')
+if F!='none': yaml_merge(f'{F}/plugins/FinalityFFA/stats/FFA.yml',summer(sums=('kills','deaths'),maxes=('best-streak',),old_wins=('elo',)),'FFA stats (FFA server)')
 
 def db(path,label,fn):
     if not os.path.exists(path): log(f'  - {label}: missing'); return
