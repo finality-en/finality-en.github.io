@@ -61,7 +61,10 @@ need_stopped() {
   running $SMP && { echo "${r}✘ The SMP is running - stop it in the panel first. Nothing changed.${z}"; exit 1; }
   [ $DOFFA = 1 ] && running $FFA && { echo "${r}✘ FFA is running - stop it first (or leave FFA out). Nothing changed.${z}"; exit 1; }
 }
-lp_check() { python3 $LIB/reset.py check "$1" || { echo "${r}✘ Can't reach the LuckPerms database - nothing changed.${z}"; exit 1; }; }
+lp_check() { # tests on a temporary copy, so it works while the server is running (H2 locks the live file)
+  local t=$(mktemp -d); mkdir -p $t/plugins; cp -a "$1/plugins/LuckPerms" $t/plugins/
+  python3 $LIB/reset.py check $t; local rc=$?; rm -rf $t
+  [ $rc = 0 ] || { echo "${r}✘ Can't reach the LuckPerms database - nothing changed.${z}"; exit 1; }; }
 
 case $MODE in
 check)
