@@ -12,7 +12,7 @@ python3 - "$P/FinalityItems/config.yml" <<'PY'
 import re,sys,shutil,time
 f=sys.argv[1]; s=open(f,encoding='utf-8').read(); o=s
 m=re.search(r'(?ms)^  hex_wand:\n.*?(?=^  [a-z_]+:\n|\Z)',s); b=m.group(0); nb=b
-nb=re.sub(r'(    on-use:\n      type: hex-bolt\n)      damage: [\d.]+\n',r'\1      damage: 0\n      true-damage: 3 # 1.5 hearts, ignores armour/Protection/Resistance\n      aim-assist-degrees: 15\n',nb)
+nb=nb if 'true-damage' in nb else re.sub(r'(    on-use:\n      type: hex-bolt\n)      damage: [\d.]+\n',r'\1      damage: 0\n      true-damage: 3 # 1.5 hearts, ignores armour/Protection/Resistance\n      aim-assist-degrees: 15\n',nb)
 nb=nb.replace("'&7  deals &f{on-use.damage} &7damage, Withers and Slows'","'&7  deals &f1.5❤ true damage&7, Withers and Slows'")
 s=s.replace(b,nb)
 if s!=o: shutil.copy2(f,f+'.bak-hex-'+time.strftime('%Y%m%d-%H%M%S')); open(f,'w',encoding='utf-8').write(s); print('✅ hex_wand on-use: 0 normal + 3 true damage, aim assist 15°, lore updated')
