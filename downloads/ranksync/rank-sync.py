@@ -1,0 +1,69 @@
+#!/usr/bin/env python3
+"""Exports the SMP's rank looks + rank holders (never permissions) for FinalityRankSync on the FFA.
+Runs from cron every 2 minutes. Reads a COPY of the SMP's LuckPerms H2 (works while the SMP runs)."""
+import csv, glob, json, os, shutil, subprocess, sys, tempfile
+SMP = '/var/lib/pterodactyl/volumes/9b618852-57d9-4326-b2ae-506798142a97'
+FFA = '/var/lib/pterodactyl/volumes/7bf900c2-aa97-4fcf-a0a3-78d93c283de9'
+OUT = f'{FFA}/plugins/FinalityRankSync/rank-sync.json'
+quiet = '-q' in sys.argv
+
+def log(*a):
+    if not quiet: print(*a)
+
+lp = f'{SMP}/plugins/LuckPerms'
+jar = (glob.glob(f'{lp}/libs/h2*.jar') or [None])[0]
+image = subprocess.run(['docker', 'inspect', '-f', '{{.Config.Image}}', os.path.basename(SMP)], capture_output=True, text=True).stdout.strip()
+if not jar or not image or not os.path.exists(f'{lp}/luckperms-h2-v2.mv.db'):
+    sys.exit('rank-sync: no LuckPerms H2 / java image found')
+if not os.path.isdir(os.path.dirname(OUT)):
+    sys.exit('rank-sync: FinalityRankSync not installed on the FFA yet')
+
+t = tempfile.mkdtemp(prefix='ranksync-')
+try:
+    for f in glob.glob(f'{lp}/luckperms-h2-v2*'): shutil.copy2(f, t)
+    shutil.copy2(jar, f'{t}/h2.jar'); os.chmod(t, 0o777)
+    G = "SELECT name, permission FROM luckperms_group_permissions WHERE value AND server='global' AND world='global' AND (permission LIKE 'prefix.%' OR permission LIKE 'suffix.%' OR permission LIKE 'weight.%' OR permission LIKE 'displayname.%')"
+    N = "SELECT name FROM luckperms_groups"
+    U = "SELECT uuid, permission, expiry FROM luckperms_user_permissions WHERE value AND server='global' AND world='global' AND permission LIKE 'group.%'"
+    sql = ';'.join(f"CALL CSVWRITE('/lp/{n}.csv', '{q.replace(chr(39), chr(39)*2)}')" for n, q in (('g', G), ('n', N), ('u', U)))
+    r = subprocess.run(['docker', 'run', '--rm', '-u', '0', '--entrypoint', 'java', '-v', f'{t}:/lp', image, '-cp', '/lp/h2.jar',
+                        'org.h2.tools.Shell', '-url', 'jdbc:h2:file:/lp/luckperms-h2-v2;IFEXISTS=TRUE', '-user', '', '-password', '', '-sql', sql],
+                       capture_output=True, text=True, timeout=120)
+    if r.returncode != 0 or not os.path.exists(f'{t}/u.csv'):
+        sys.exit('rank-sync: H2 query failed: ' + (r.stderr or r.stdout).strip()[:300])
+    rows = lambda n: list(csv.DictReader(open(f'{t}/{n}.csv', encoding='utf-8')))
+    groups = {row['NAME'].lower(): {} for row in rows('n')}
+    unesc = lambda s: s.replace('\\.', '.').replace('\\\\', '\\')
+    for row in rows('g'):
+        g, p = row['NAME'].lower(), row['PERMISSION']
+        look = groups.setdefault(g, {})
+        kind, _, rest = p.partition('.')
+        if kind in ('prefix', 'suffix'):
+            w, _, text = rest.partition('.')
+            try: look.setdefault(kind + 'es', []).append([int(w), unesc(text)])
+            except ValueError: pass
+        elif kind == 'weight':
+            try: look['weight'] = int(rest)
+            except ValueError: pass
+        elif kind == 'displayname':
+            look['displayname'] = unesc(rest)
+    for look in groups.values():
+        for k in ('prefixes', 'suffixes'):
+            if k in look: look[k].sort()
+    users = {}
+    for row in rows('u'):
+        g = row['PERMISSION'][6:].lower()
+        if g == 'default' or g not in groups: continue
+        exp = int(row['EXPIRY'] or 0)
+        u = users.setdefault(row['UUID'].lower(), {})
+        u[g] = 0 if (exp == 0 or u.get(g) == 0) else max(exp, u.get(g, 0))
+    data = json.dumps({'groups': groups, 'users': dict(sorted(users.items()))}, indent=1, sort_keys=True, ensure_ascii=False)
+    old = open(OUT, encoding='utf-8').read() if os.path.exists(OUT) else ''
+    if data != old:
+        tmp = OUT + '.tmp'; open(tmp, 'w', encoding='utf-8').write(data)
+        st = os.stat(os.path.dirname(OUT)); os.chown(tmp, st.st_uid, st.st_gid); os.replace(tmp, OUT)
+        log(f'✅ rank-sync: {len(groups)} ranks, {len(users)} ranked players -> FFA (changed)')
+    else:
+        log(f'✅ rank-sync: {len(groups)} ranks, {len(users)} ranked players (no change)')
+finally:
+    shutil.rmtree(t, ignore_errors=True)
