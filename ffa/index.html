@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Finality FFA · Practice server</title>
-<meta name="description" content="Finality FFA: the 24/7 free-for-all practice server on the Finality network. Live ELO leaderboard and player stats.">
+<title>Finality FFA · Spearmace PvP</title>
+<meta name="description" content="Finality FFA: the 24/7 Spearmace PvP free-for-all server on the Finality network. Live ELO leaderboard and player stats.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Finality SMP">
-<meta property="og:title" content="Finality FFA · Practice server">
-<meta property="og:description" content="🗡️ The 24/7 free-for-all practice server on the Finality network, with a live ELO leaderboard.">
+<meta property="og:title" content="Finality FFA · Spearmace PvP">
+<meta property="og:description" content="🗡️ The 24/7 Spearmace PvP free-for-all server on the Finality network, with a live ELO leaderboard.">
 <meta property="og:url" content="https://guide.finalitymc.org/ffa/">
 <meta property="og:image" content="https://guide.finalitymc.org/img/og-banner.jpg">
 <meta property="og:image:width" content="1200">
@@ -376,16 +376,16 @@ body { margin: 0; background: var(--fc-page); }
     <section class="fz-hero" aria-label="Finality FFA">
       <div class="fz-hero-inner">
         <div>
-          <span class="fz-kicker"><span class="dot"></span>Finality network · Practice server</span>
+          <span class="fz-kicker"><span class="dot"></span>Finality network · Spearmace PvP</span>
           <h1 class="fz-title"><span>Finality</span><span class="smp">FFA</span></h1>
-          <p class="fz-lead">A 24/7 free-for-all sub-server on the Finality network, built for practice. Jump in, fight anyone, respawn instantly with your kit, and every kill moves your ELO.</p>
+          <p class="fz-lead">A 24/7 Spearmace PvP free-for-all on the Finality network. Jump in, fight anyone, get your whole kit back on every kill, and every kill moves your ELO.</p>
           <div class="fz-cta"><button class="fc-btn primary" type="button" id="fc-copyip" title="Copy the server IP">⧉ <span>FinalityMC.org</span></button><a class="fc-btn" href="#ffa-board">🏆 ELO leaderboard</a><a class="fc-btn" href="#how">⚔ How it works</a></div>
           <div class="fc-chips">
             <span class="fc-chip">Part of the <b>Finality network</b></span>
             <span class="fc-chip">ELO ranked</span>
-            <span class="fc-chip">Instant respawn</span>
+            <span class="fc-chip">Kit back on every kill</span>
             <span class="fc-chip">Your own kit layout</span>
-            <span class="fc-chip">Stats separate from the SMP</span>
+            <span class="fc-chip">Your SMP rank shows here</span>
           </div>
         </div>
         <div class="fz-hero-stats">
@@ -400,16 +400,18 @@ body { margin: 0; background: var(--fc-page); }
 
     <section class="ffa-sec" id="how">
       <h2>⚔ How it works</h2>
-      <p class="sub">FFA is the Finality network's practice server. No building, no grinding, no losing your SMP gear — just fights.</p>
+      <p class="sub">FFA is the Finality network's Spearmace PvP server. No building, no grinding, no losing your SMP gear — just fights.</p>
       <div class="ffa-how">
         <div class="fc-card"><img src="../img/items/ender_pearl.png" alt=""><div><b>Jump in</b><span>Join FinalityMC.org and type <code>/ffa</code>. You spawn with the arena kit, fully healed and ready.</span></div></div>
         <div class="fc-card"><img src="../img/items/netherite_sword.png" alt=""><div><b>Fight for ELO</b><span>Everyone starts at 1000. Beat a higher-rated player and you gain more; lose to a weaker one and it costs you more.</span></div></div>
-        <div class="fc-card"><img src="../img/items/totem_of_undying.png" alt=""><div><b>Instant respawn</b><span>Die and you're straight back at spawn with a fresh kit. Nothing drops, so there's nothing to lose but ELO.</span></div></div>
-        <div class="fc-card"><img src="../img/items/golden_apple.png" alt=""><div><b>Heal on kill</b><span>Every kill fully restores your health and hunger, so you can take the next fight straight away.</span></div></div>
+        <div class="fc-card"><img src="../img/items/totem_of_undying.png" alt=""><div><b>Instant respawn</b><span>Die and you're straight back at spawn with a fresh kit. Nothing drops on the floor, so there's nothing to lose but ELO.</span></div></div>
+        <div class="fc-card"><img src="../img/items/golden_apple.png" alt=""><div><b>Full refill on kill</b><span>Every kill gives you your whole kit back in your own layout and fully restores your health and hunger. Your buffs stay.</span></div></div>
         <div class="fc-card"><img src="../img/items/mace.png" alt=""><div><b>Slayer buffs</b><span>Kill a top 3 player for a short Strength / Speed boost. Hit 5, 10, 15, 20 and 25 kill streaks for more buffs.</span></div></div>
         <div class="fc-card"><img src="../img/items/netherite_helmet.png" alt=""><div><b>Rank tags</b><span>The top 20 get a #rank tag above their head. Taking #1 is announced to the whole server.</span></div></div>
-        <div class="fc-card"><img src="../img/items/netherite_axe.png" alt=""><div><b>Your kit, your layout</b><span>Use <code>/ffakit</code> to rearrange the kit. Your layout is used every time you respawn.</span></div></div>
+        <div class="fc-card"><img src="../img/items/netherite_axe.png" alt=""><div><b>Your kit, your layout</b><span>Use <code>/ffakit</code> (or click the kit NPC at spawn) to rearrange the kit. Your layout is used every respawn and every kill refill.</span></div></div>
         <div class="fc-card"><img src="../img/items/wind_charge.png" alt=""><div><b>Fair play</b><span>Repeat kills on the same player and alt accounts give no ELO. Logging out mid-fight counts as a death.</span></div></div>
+        <div class="fc-card"><img src="../img/items/nether_star.png" alt=""><div><b>Leaderboards at spawn</b><span>Live boards for top ELO, top 20 kills, K/D, best streaks and who's on a streak right now, plus your own stats and the #1 player as an NPC.</span></div></div>
+        <div class="fc-card"><img src="../img/items/name_tag.png" alt=""><div><b>Your rank comes with you</b><span>VIP, MVP and Finality ranks from the store show in FFA too, and the tab list shows how many players are on FFA and the SMP.</span></div></div>
       </div>
     </section>
 
@@ -448,7 +450,10 @@ body { margin: 0; background: var(--fc-page); }
         <div class="fc-card"><code>/ffa stats [player]</code><span>Your stats or anyone else's</span></div>
         <div class="fc-card"><code>/ffakit</code><span>Rearrange your kit layout</span></div>
         <div class="fc-card"><code>/ke</code><span>Pick your kill effect and kill sound</span></div>
-        <div class="fc-card"><code>/spawn</code><span>Back to the FFA spawn</span></div>
+        <div class="fc-card"><code>/spawn</code><span>Back to the FFA spawn (you also log in at spawn)</span></div>
+        <div class="fc-card"><code>/tpa [player]</code><span>Ask to teleport to a player</span></div>
+        <div class="fc-card"><code>/tpahere [player]</code><span>Ask a player to teleport to you</span></div>
+        <div class="fc-card"><code>/tpaccept · /tpadeny</code><span>Accept or deny a teleport request</span></div>
       </div>
     </section>
   </main>
