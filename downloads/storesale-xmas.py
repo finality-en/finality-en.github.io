@@ -25,10 +25,10 @@ bundle = ("broadcast! " + L + "\\n"
           " &7Get it now: &b&l/buy\\n" + L + SND)
 q = lambda x: "'" + x.replace("'", "''") + "'"
 block = ("StoreSale:\n  Enabled: true\n  MinPlayers: 1\n  Delay: 180\n  Repeat: true\n  Feedback: false\n"
-         "  Commands:\n  - " + q(sale) + "\n  - delay! 90\n  - " + q(bundle) + "\n")
+         "  Commands:\n  - " + q(sale) + "\n  - " + q(bundle) + "\n")
 m = re.search(r'(?ms)^StoreSale:\n.*?(?=^[A-Za-z0-9_]+:|\Z)', s)
 if not m: print('StoreSale schedule not found - nothing changed'); sys.exit(1)
 shutil.copy2(f, f + '.bak-' + time.strftime('%Y%m%d-%H%M%S'))
 s = s[:m.start()] + block + s[m.end():]
 open(f, 'w', encoding='utf-8').write(s)
-print('StoreSale schedule: 55% sale message, then 90s later the Christmas Bundle - both every 3 minutes')
+print('StoreSale schedule: one message every 3 minutes, alternating 55% sale / Christmas Bundle')
