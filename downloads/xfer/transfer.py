@@ -4,7 +4,8 @@ sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import nbt
 S,F,OU,ON,NU,NN,MODE=sys.argv[1:8]   # MODE: move (old account emptied) | copy (old keeps everything)
 LOG=[]
-if not os.path.exists(f'{S}/world/playerdata/{OU}.dat'):
+FIRST = S if S!='none' else F
+if not os.path.exists(f'{FIRST}/world/playerdata/{OU}.dat'):
     print('❌ old player file not found - looks like this transfer already ran. Nothing changed.'); sys.exit(1)
 def log(m): print(m); LOG.append(m)
 def ind(l): return len(l)-len(l.lstrip(' '))
@@ -107,7 +108,7 @@ def move_file(src,dst,label,retarget_nbt=False):
     if MODE=='move': os.remove(src)
     log(f'  ✅ {label}')
 
-for root,name in ((S,'SMP'),) + (((F,'FFA'),) if F!='none' else ()):
+for root,name in (((S,'SMP'),) if S!='none' else ()) + (((F,'FFA'),) if F!='none' else ()):
     log(f'== {name}')
     w=f'{root}/world'
     for ext in ('.dat','.dat_old'): 
@@ -126,13 +127,14 @@ for root,name in ((S,'SMP'),) + (((F,'FFA'),) if F!='none' else ()):
         log('  ✅ Multiverse-Inventories player profile')
     yaml_merge(f'{root}/plugins/pvpstats/pvpstats.yml',summer(sums=('kills','deaths'),maxes=('streak','time'),old_wins=('elo',)),'PvPStats (kills/deaths added together)')
 
-log('== SMP plugins')
-P=S+'/plugins'
-yaml_merge(f'{P}/finality-classes/players.yml',lambda o,n:dict(o),'Classes (his class replaces the new account\'s)')
-yaml_merge(f'{P}/FinalityChallenges/data.yml',summer(sums=('score',),maxes=('updated',)),'Challenges scores (added together)')
-yaml_merge(f'{P}/FinalityBans/mining.yml',summer(sums=('stone','netherrack','diamonds','diamond-veins','debris'),maxes=('since',)),'Anti-xray mining stats')
-line_map(f'{P}/FinalityPvP/playtime.yml','Playtime (added together)','sum')
-line_map(f'{P}/FinalityBans/data.yml','Ban offence count (carried over)','copy')
+if S!='none':
+    log('== SMP plugins')
+    P=S+'/plugins'
+    yaml_merge(f'{P}/finality-classes/players.yml',lambda o,n:dict(o),'Classes (his class replaces the new account\'s)')
+    yaml_merge(f'{P}/FinalityChallenges/data.yml',summer(sums=('score',),maxes=('updated',)),'Challenges scores (added together)')
+    yaml_merge(f'{P}/FinalityBans/mining.yml',summer(sums=('stone','netherrack','diamonds','diamond-veins','debris'),maxes=('since',)),'Anti-xray mining stats')
+    line_map(f'{P}/FinalityPvP/playtime.yml','Playtime (added together)','sum')
+    line_map(f'{P}/FinalityBans/data.yml','Ban offence count (carried over)','copy')
 if F!='none': yaml_merge(f'{F}/plugins/FinalityFFA/stats/FFA.yml',summer(sums=('kills','deaths'),maxes=('best-streak',),old_wins=('elo',)),'FFA stats (FFA server)')
 
 def db(path,label,fn):
@@ -148,11 +150,11 @@ def cmi(c):
     c.execute('update users set Homes=?,nickname=?,ChatColor=?,NameColor=?,TotalPlayTime=?,LogOutLocation=?,DeathLocation=?,TeleportLocation=?,Kits=?,DisplayName=? where player_uuid=?',
               (o[0],o[1],o[2],o[3],(o[4] or 0)+(n[0] or 0),o[5],o[6],o[7],o[8],o[9],NU))
     if MODE=='move': c.execute('update users set Homes=NULL where player_uuid=?',(OU,))
-db(f'{P}/CMI/cmi.sqlite.db','CMI: homes, nickname, chat colour, playtime, kit cooldowns',cmi)
+if S!='none': db(f'{P}/CMI/cmi.sqlite.db','CMI: homes, nickname, chat colour, playtime, kit cooldowns',cmi)
 def coins(c):
     o=c.execute('select coins from coinsengine_users where uuid=?',(OU,)).fetchone()[0]
     c.execute('update coinsengine_users set coins=coins+? where uuid=?',(o,NU))
     if MODE=='move': c.execute('update coinsengine_users set coins=0 where uuid=?',(OU,))
     log(f'    coins moved: {o}')
-db(f'{P}/CoinsEngine/data.db','CoinsEngine coins',coins)
+if S!='none': db(f'{P}/CoinsEngine/data.db','CoinsEngine coins',coins)
 open('/tmp/transfer-log.txt','w').write('\n'.join(LOG)+'\n')
