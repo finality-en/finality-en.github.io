@@ -18,8 +18,10 @@ for f in sys.argv[2:]:
 PY
 }
 echo "${c_b}━━━ Finality player transfer ━━━${c_0}"
-read -rp "Old player name: " OLDIN
-read -rp "New player name: " NEWIN
+YES=0; ARGS=()
+for a in "$@"; do [ "$a" = "--yes" ] && YES=1 || ARGS+=("$a"); done
+if [ ${#ARGS[@]} -ge 2 ]; then OLDIN=${ARGS[0]}; NEWIN=${ARGS[1]}
+else read -rp "Old player name: " OLDIN; read -rp "New player name: " NEWIN; fi
 read -r OU ON <<<"$(uuid_of "$OLDIN")"; read -r NU NN <<<"$(uuid_of "$NEWIN")"
 [ -n "$OU" ] || { echo "${c_r}❌ '$OLDIN' has never joined the server.${c_0}"; exit 1; }
 [ -n "$NU" ] || { echo "${c_r}❌ '$NEWIN' has never joined. Have them join the SMP once, then try again.${c_0}"; exit 1; }
@@ -38,8 +40,10 @@ else echo "  FFA: nothing to move"; fi
 echo
 echo "  Moves: inventory, ender chest, XP, homes, coins, class, stats, playtime, challenges, PvP/FFA stats."
 echo "  ${c_y}$NN's current inventory is replaced and $ON ends up empty.${c_0} Everything is backed up first."
-read -rp "Type YES to go: " OK
-[ "$OK" = "YES" ] || { echo "Cancelled. Nothing changed."; exit 0; }
+if [ $YES = 1 ]; then echo "  Confirmed (--yes)."; else
+  read -rp "Type YES to go: " OK
+  [ "$OK" = "YES" ] || { echo "Cancelled. Nothing changed."; exit 0; }
+fi
 BK=/root/player-transfers/$ON-to-$NN-$(date +%Y%m%d-%H%M%S).tar.gz; mkdir -p /root/player-transfers
 FILES=""
 for v in $([ $DO_SMP = 1 ] && echo $SMP) $([ $DO_FFA = 1 ] && echo $FFA); do
