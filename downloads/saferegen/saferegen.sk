@@ -1,0 +1,74 @@
+# ============================================================
+# Safe Warzone Regen (Finality)
+# - Never regenerates while a KOTH (warzone or End) is running:
+#   the regen is postponed and runs automatically when the KOTH ends.
+# - Only one regen at a time (no overlaps).
+# - Skips if the warzone was regenerated in the last 5 minutes
+#   (stops the 2-hourly regen and boss regens doubling up).
+# Use:  saferegen            -> quick regen (bosses)
+#       saferegen announce   -> 30s countdown + messages (CMI schedule)
+# ============================================================
+options:
+    cooldown: 5 minutes
+    prefix: &8[&dFinality&7]
+
+function kothLive() :: boolean:
+    set {_s} to "%placeholder ""axkoth_koth_timeleft""%%placeholder ""axkoth_end_timeleft""%"
+    replace all "<none>" with "" in {_s}
+    replace all "-" with "" in {_s}
+    replace all " " with "" in {_s}
+    if {_s} is "":
+        return false
+    return true
+
+function postpone():
+    if {saferegen.pending} is not set:
+        broadcast "{@prefix} &eWarzone regen postponed until the KOTH ends."
+    set {saferegen.pending} to true
+
+command /saferegen [<text>]:
+    executable by: console
+    trigger:
+        if kothLive() is true:
+            postpone()
+            stop
+        if {-saferegen.running} is true:
+            send "[saferegen] a regen is already running - skipped" to console
+            stop
+        if {saferegen.last} is set:
+            if difference between {saferegen.last} and now is less than {@cooldown}:
+                send "[saferegen] warzone was regenerated recently - skipped" to console
+                delete {saferegen.pending}
+                stop
+        set {-saferegen.running} to true
+        delete {saferegen.pending}
+        if arg-1 is "announce":
+            broadcast "{@prefix} &eThe Warzone is regenerating in 30 seconds!"
+            wait 25 seconds
+            if kothLive() is true:
+                delete {-saferegen.running}
+                postpone()
+                stop
+            loop 5 times:
+                set {_n} to 6 - loop-number
+                broadcast "{@prefix} &aThe Warzone is regenerating in %{_n}%!"
+                wait 1 second
+            broadcast "{@prefix} &aWarzone regenerating..."
+        execute console command "clearblocks"
+        wait 2 ticks
+        execute console command "ar regen warzone"
+        wait 40 seconds
+        execute console command "clearblocks"
+        if arg-1 is "announce":
+            broadcast "&a✔ The Warzone has been successfully regenerated!"
+        set {saferegen.last} to now
+        delete {-saferegen.running}
+
+# run a postponed regen once the KOTH is over (15s grace so loot can be picked up)
+every 15 seconds:
+    if {saferegen.pending} is true:
+        if kothLive() is false:
+            if {-saferegen.running} is not set:
+                wait 15 seconds
+                if kothLive() is false:
+                    execute console command "saferegen announce"
