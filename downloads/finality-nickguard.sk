@@ -1,0 +1,91 @@
+#  Finality Nick Guard
+#  Stops /nick (CMI or any plugin) from:
+#    - impersonating the server or staff (Finality, Owner, Admin, Staff, Mod...)
+#      in any disguise: colours, spaces, symbols, leetspeak (F1N4L1TY, F.i.n.a.l.i.t.y, &bF&lINALITY...)
+#    - using bold / underline / strikethrough / magic / italic formatting
+#  Staff with finality.nickguard.bypass (and ops) are not affected.
+#  Reload: /sk reload finality-nickguard
+
+options:
+    prefix: &8[&b&lFinality&8]
+    # checked against the nickname with colours, spaces and symbols removed (and leetspeak undone)
+    banned: finality|finaiity|owner|admin|staff|moderator|helper|developer|founder|anticheat|vulcan
+    # these only count when the WHOLE nickname is the word (so "modern", "model" stay allowed)
+    exact: mod|dev|op|srmod|jrmod|ceo|server|console|system|manager
+
+on command:
+    player has permission "finality.nickguard.bypass":
+        stop
+    set {_c} to command in lowercase
+    set {_a} to ""
+    if arguments is set:
+        set {_a} to arguments
+    if {_c} is "cmi" or "cmi:cmi":
+        set {_parts::*} to split {_a} at " "
+        if {_parts::1} is not "nick":
+            if {_parts::1} is not "nickname":
+                stop
+        set {_cut} to length of {_parts::1} + 2
+        if length of {_a} >= {_cut}:
+            set {_a} to subtext of {_a} from characters {_cut} to length of {_a}
+        else:
+            set {_a} to ""
+    else if {_c} is not "nick" or "nickname" or "cmi:nick" or "cmi:nickname" or "essentials:nick" or "enick":
+        stop
+    {_a} is not ""
+    {_a} is not "off" or "reset" or "remove"
+    # 1) formatting
+    if {_a} matches "(?is).*([&§][klmno]|<\s*/?\s*(b|bold|u|underlined|st|strikethrough|obf|obfuscated|i|italic|em)\s*(:[^>]*)?>).*":
+        cancel event
+        send "{@prefix} &cNicknames can't use &lbold&r&c, underline, strikethrough, italic or magic formatting." to player
+        stop
+    # 2) impersonation - strip colours/tags/symbols, undo leetspeak, then check
+    set {_s} to {_a} in lowercase
+    set {_n} to ""
+    set {_i} to 0
+    set {_len} to length of {_s}
+    while {_i} < {_len}:
+        add 1 to {_i}
+        set {_ch} to subtext of {_s} from characters {_i} to {_i}
+        if {_ch} is "&" or "§":
+            set {_nx} to ""
+            if {_i} < {_len}:
+                set {_nx} to subtext of {_s} from characters ({_i} + 1) to ({_i} + 1)
+            if {_nx} is "#":
+                add 7 to {_i}
+            else:
+                add 1 to {_i}
+        else if {_ch} is "<":
+            set {_close} to false
+            while {_close} is false:
+                add 1 to {_i}
+                if {_i} >= {_len}:
+                    set {_close} to true
+                else if subtext of {_s} from characters {_i} to {_i} is ">":
+                    set {_close} to true
+        else:
+            if {_ch} is "0":
+                set {_ch} to "o"
+            else if {_ch} is "1" or "!" or "|":
+                set {_ch} to "i"
+            else if {_ch} is "3":
+                set {_ch} to "e"
+            else if {_ch} is "4" or "@":
+                set {_ch} to "a"
+            else if {_ch} is "5" or "$":
+                set {_ch} to "s"
+            else if {_ch} is "7":
+                set {_ch} to "t"
+            if {_ch} matches "[a-z]":
+                set {_n} to "%{_n}%%{_ch}%"
+    set {_bad} to false
+    if {_n} matches ".*(?:{@banned}).*":
+        set {_bad} to true
+    if {_n} matches "(?:{@exact})":
+        set {_bad} to true
+    {_bad} is true
+    cancel event
+    send "{@prefix} &cThat nickname isn't allowed - it looks like the server or staff." to player
+    loop all players:
+        loop-player has permission "finality.nickguard.bypass"
+        send "{@prefix} &7%player% tried to nick as &f%{_a}%&7 (blocked)." to loop-player
