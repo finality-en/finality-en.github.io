@@ -3,4 +3,4 @@ Allow: /
 Disallow: /backup/
 Disallow: /downloads/
 
-Sitemap: https://guide.finalitymc.org/sitemap.xml
+Sitemap: https://finalitymc.org/sitemap.xml
