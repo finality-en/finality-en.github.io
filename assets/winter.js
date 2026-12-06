@@ -213,12 +213,13 @@
   var SORTS = {
     kills: { label: "Kills", fn: function (a, b) { return b.k - a.k || kd(b) - kd(a); } },
     kd: { label: "K/D", fn: function (a, b) { return kd(b) - kd(a) || b.k - a.k; }, min: 10 },
-    streak: { label: "Best streak", fn: function (a, b) { return b.bs - a.bs || b.k - a.k; } }
+    streak: { label: "Best streak", fn: function (a, b) { return b.bs - a.bs || b.k - a.k; } },
+    elytra: { label: "End City elytras", fn: function (a, b) { return (b.e || 0) - (a.e || 0) || b.k - a.k; }, need: "e" }
   };
   var sortKey = "kills";
   function ranked(key) {
     var s = SORTS[key || sortKey];
-    return DATA.players.filter(function (p) { return p.k >= (s.min || 1); }).slice().sort(s.fn);
+    return DATA.players.filter(function (p) { return s.need ? (p[s.need] || 0) > 0 : p.k >= (s.min || 1); }).slice().sort(s.fn);
   }
   function rankOf(p) { var r = ranked("kills"); return r.indexOf(p) + 1; }
   function ago(sec) {
@@ -240,6 +241,7 @@
   function statValue(p, key) {
     if (key === "kd") return { v: kdS(p), l: "K/D" };
     if (key === "streak") return { v: p.bs, l: "Streak" };
+    if (key === "elytra") return { v: fmt(p.e || 0), l: "Elytras" };
     return { v: fmt(p.k), l: "Kills" };
   }
 
@@ -259,14 +261,20 @@
         (sortKey !== "kills" ? "<div><b>" + fmt(p.k) + "</b><small>Kills</small></div>" : "<div><b>" + p.d + "</b><small>Deaths</small></div>") +
         "<div><b>" + (sortKey === "kd" ? p.bs : kdS(p)) + "</b><small>" + (sortKey === "kd" ? "Streak" : "K/D") + "</small></div></div></div>";
     }).join("");
-    var maxK = Math.max.apply(null, list.slice(0, 10).map(function (p) { return sortKey === "kd" ? kd(p) : sortKey === "streak" ? p.bs : p.k; })) || 1;
-    rows.innerHTML = list.slice(3, 10).map(function (p, n) { return rowHtml(p, n + 4, maxK); }).join("");
+    var maxK = Math.max.apply(null, list.slice(0, 10).map(function (p) { return sortKey === "kd" ? kd(p) : sortKey === "streak" ? p.bs : sortKey === "elytra" ? (p.e || 0) : p.k; })) || 1;
+    rows.innerHTML = list.slice(3, 10).map(function (p, n) { return rowHtml(p, n + 4, maxK); }).join("") +
+      (!list.length ? '<p style="color:var(--faint);text-align:center">Nobody on this board yet.</p>' : "");
     enhance(top);
     $$(".fz-pod", top).forEach(function (c) { tilt(c, 10); });
     setTimeout(function () { $$(".fz-bar i", rows).forEach(function (b) { b.style.width = b.dataset.w; }); }, 60);
   }
   function rowHtml(p, pos, maxV) {
-    var v = sortKey === "kd" ? kd(p) : sortKey === "streak" ? p.bs : p.k;
+    var v = sortKey === "kd" ? kd(p) : sortKey === "streak" ? p.bs : sortKey === "elytra" ? (p.e || 0) : p.k;
+    if (sortKey === "elytra") return '<div class="fz-row" data-name="' + esc(p.n) + '" tabindex="0" role="button">' +
+      '<span class="pos">' + pos + '</span><img loading="lazy" alt="" src="' + head(p.n, 64) + '">' +
+      '<div class="who"><b>' + esc(p.n) + "</b><span>" + (p.t ? "🛡 " + esc(p.t) : "No team") + '</span><div class="fz-bar"><i data-w="' + Math.max(4, v / maxV * 100) + '%"></i></div></div>' +
+      '<div class="num"><b>' + fmt(p.e || 0) + '</b><small>Elytras</small></div><div class="num hide-sm"><b>' + fmt(p.k) + '</b><small>Kills</small></div>' +
+      '<div class="num"><b>' + kdS(p) + '</b><small>K/D</small></div><span class="go">›</span></div>';
     return '<div class="fz-row" data-name="' + esc(p.n) + '" tabindex="0" role="button">' +
       '<span class="pos">' + pos + '</span><img loading="lazy" alt="" src="' + head(p.n, 64) + '">' +
       '<div class="who"><b>' + esc(p.n) + "</b><span>" + (p.t ? "🛡 " + esc(p.t) : "No team") + '</span><div class="fz-bar"><i data-w="' + Math.max(4, v / maxV * 100) + '%"></i></div></div>' +
@@ -293,7 +301,8 @@
       "<div><b data-c=\"" + kd(p) + "\" data-dec=\"2\">0</b><small>K/D ratio</small></div>" +
       "<div><b data-c=\"" + p.bs + "\">0</b><small>Best streak</small></div>" +
       "<div><b data-c=\"" + p.cs + "\">0</b><small>Current streak</small></div>" +
-      "<div><b style=\"font-size:17px;line-height:1.5\">" + ago(p.ls) + "</b><small>Last PvP</small></div></div>" +
+      "<div><b style=\"font-size:17px;line-height:1.5\">" + ago(p.ls) + "</b><small>Last PvP</small></div>" +
+      (p.e ? "<div><b data-c=\"" + p.e + "\">0</b><small>End City elytras</small></div>" : "") + "</div>" +
       '<div class="fz-meter"><div class="lbl"><span>Fights won</span><span>' + pct + "%</span></div><div class=\"track\"><i></i></div></div>" +
       '<div class="fz-card-links"><a class="fc-btn" href="https://namemc.com/profile/' + encodeURIComponent(p.n) + '" target="_blank" rel="noopener">NameMC ↗</a>' +
       '<button class="fc-btn" type="button" data-copy="' + esc(location.origin + location.pathname + "#player/" + p.n) + '">🔗 Copy link</button></div>' +
