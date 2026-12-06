@@ -1,7 +1,7 @@
 #!/bin/bash
 # finality-classes 1.23.1: reset token flow picks BOTH default classes again; texts updated.
 set -u
-U=https://raw.githubusercontent.com/finality-en/finality-en.github.io/REV/downloads/finality-classes-1.23.1.jar
+U=https://raw.githubusercontent.com/finality-en/finality-en.github.io/5874725/downloads/finality-classes-1.23.1.jar
 cd /tmp && curl -fsSLo finality-classes-1.23.1.jar "$U" && echo "7c468fae359ad12af807b685b35eec5258ad3b322e480dc64e9fa52c2c244cc7  finality-classes-1.23.1.jar" | sha256sum -c || exit 1
 for S in 9b618852-57d9-4326-b2ae-506798142a97 71ff3aec-d103-4466-a9cd-58c06500b906; do
   P=/var/lib/pterodactyl/volumes/$S/plugins; [ -d $P/finality-classes ] || continue
