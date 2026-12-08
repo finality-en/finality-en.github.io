@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Exports the SMP's rank looks + rank holders (never permissions) for FinalityRankSync on the FFA.
+"""Exports the SMP's rank looks + rank holders (never permissions) for FinalityRankSync on the FFA and Diamond SMP.
 Runs from cron every 2 minutes. Reads a COPY of the SMP's LuckPerms H2 (works while the SMP runs)."""
 import csv, glob, json, os, shutil, subprocess, sys, tempfile
 SMP = '/var/lib/pterodactyl/volumes/9b618852-57d9-4326-b2ae-506798142a97'
 FFA = '/var/lib/pterodactyl/volumes/7bf900c2-aa97-4fcf-a0a3-78d93c283de9'
-OUT = f'{FFA}/plugins/FinalityRankSync/rank-sync.json'
+DIAMOND = '/var/lib/pterodactyl/volumes/71ff3aec-d103-4466-a9cd-58c06500b906'
+TARGETS = {'FFA': f'{FFA}/plugins/FinalityRankSync/rank-sync.json', 'Diamond': f'{DIAMOND}/plugins/FinalityRankSync/rank-sync.json'}
 quiet = '-q' in sys.argv
 
 def log(*a):
@@ -15,8 +16,9 @@ jar = (glob.glob(f'{lp}/libs/h2*.jar') or [None])[0]
 image = subprocess.run(['docker', 'inspect', '-f', '{{.Config.Image}}', os.path.basename(SMP)], capture_output=True, text=True).stdout.strip()
 if not jar or not image or not os.path.exists(f'{lp}/luckperms-h2-v2.mv.db'):
     sys.exit('rank-sync: no LuckPerms H2 / java image found')
-if not os.path.isdir(os.path.dirname(OUT)):
-    sys.exit('rank-sync: FinalityRankSync not installed on the FFA yet')
+TARGETS = {k: v for k, v in TARGETS.items() if os.path.isdir(os.path.dirname(v))}
+if not TARGETS:
+    sys.exit('rank-sync: FinalityRankSync not installed on the FFA or Diamond yet')
 
 t = tempfile.mkdtemp(prefix='ranksync-')
 try:
@@ -67,12 +69,13 @@ try:
         u = users.setdefault(row['UUID'].lower(), {})
         u[g] = 0 if (exp == 0 or u.get(g) == 0) else max(exp, u.get(g, 0))
     data = json.dumps({'groups': groups, 'users': dict(sorted(users.items()))}, indent=1, sort_keys=True, ensure_ascii=False)
-    old = open(OUT, encoding='utf-8').read() if os.path.exists(OUT) else ''
-    if data != old:
-        tmp = OUT + '.tmp'; open(tmp, 'w', encoding='utf-8').write(data)
-        st = os.stat(os.path.dirname(OUT)); os.chown(tmp, st.st_uid, st.st_gid); os.replace(tmp, OUT)
-        log(f'✅ rank-sync: {len(groups)} ranks, {len(users)} ranked players -> FFA (changed)')
-    else:
-        log(f'✅ rank-sync: {len(groups)} ranks, {len(users)} ranked players (no change)')
+    for name, OUT in TARGETS.items():
+        old = open(OUT, encoding='utf-8').read() if os.path.exists(OUT) else ''
+        if data != old:
+            tmp = OUT + '.tmp'; open(tmp, 'w', encoding='utf-8').write(data)
+            st = os.stat(os.path.dirname(OUT)); os.chown(tmp, st.st_uid, st.st_gid); os.replace(tmp, OUT)
+            log(f'✅ rank-sync: {len(groups)} ranks, {len(users)} ranked players -> {name} (changed)')
+        else:
+            log(f'✅ rank-sync: {len(groups)} ranks, {len(users)} ranked players -> {name} (no change)')
 finally:
     shutil.rmtree(t, ignore_errors=True)
