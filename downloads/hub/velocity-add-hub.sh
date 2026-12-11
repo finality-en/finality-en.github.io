@@ -5,18 +5,30 @@ set -u
 PORT=${1:-}; [[ "$PORT" =~ ^[0-9]{4,5}$ ]] || { echo "usage: bash velocity-add-hub.sh <hub-port>"; exit 1; }
 T=/var/lib/pterodactyl/volumes/eab5802e-8119-4151-82d7-209c8df36f09/velocity.toml
 [ -f "$T" ] || { echo "velocity.toml not found at $T"; exit 1; }
-cp -p "$T" "$T.bak-hub-$(date +%s)"
+ORIG=$(ls "$T".bak-hub-* 2>/dev/null | sort | head -1)
+if [ -n "$ORIG" ]; then cp -p "$ORIG" "$T"; echo "Started again from the original ($(basename "$ORIG"))"; else cp -p "$T" "$T.bak-hub-$(date +%s)"; fi
 python3 - "$T" "$PORT" <<'PY'
 import re, sys
 path, port = sys.argv[1], sys.argv[2]
-lines = open(path, encoding='utf-8').read().split('\n')
+raw = open(path, encoding='utf-8').read().split('\n')
+# join arrays that span several lines (try = [ ... ]) into one line, so they can be edited safely
+lines = []; buf = None
+for l in raw:
+    if buf is not None:
+        buf += ' ' + l.strip()
+        if ']' in l: lines.append(buf); buf = None
+        continue
+    if re.match(r'\s*("[^"]+"|[A-Za-z0-9_-]+)\s*=\s*\[', l) and ']' not in l.split('#')[0]:
+        buf = l.rstrip(); continue
+    lines.append(l)
+if buf is not None: sys.exit('velocity.toml has an unclosed [ list; nothing changed.')
 sec = None; servers = {}; host = None
-for i, l in enumerate(lines):
+for l in lines:
     m = re.match(r'\s*\[([^\]]+)\]\s*$', l)
     if m: sec = m.group(1).strip(); continue
     if sec == 'servers':
         m = re.match(r'\s*"?([A-Za-z0-9_-]+)"?\s*=\s*"([^"]+):(\d+)"', l)
-        if m: servers[m.group(1)] = i; host = host or m.group(2)
+        if m: servers[m.group(1)] = 1; host = host or m.group(2)
 print('Current servers:', ', '.join(servers) or 'none found')
 if not host: sys.exit('Could not read the [servers] section; nothing changed.')
 out = []; sec = None; added = False
@@ -45,4 +57,9 @@ for l in lines:
 open(path, 'w', encoding='utf-8').write('\n'.join(out))
 print(f'  hub = "{host}:{port}"', '(added)' if added else '(updated)')
 PY
+# check the result is valid TOML before Velocity ever reads it; if not, put the original back
+if python3 -c 'import tomllib' 2>/dev/null; then
+  if python3 -c "import tomllib,sys; tomllib.load(open(sys.argv[1],'rb'))" "$T"; then echo "  velocity.toml checked: valid"
+  else B=$(ls "$T".bak-hub-* | sort | head -1); cp -p "$B" "$T"; echo "!! The edited file wasn't valid, so the original was put back. Nothing changed."; exit 1; fi
+fi
 echo "Backup saved next to velocity.toml. Restart the proxy at a quiet time (it disconnects everyone briefly)."
