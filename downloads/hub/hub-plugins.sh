@@ -2,7 +2,7 @@
 # Hub extras, run with the hub STOPPED:
 #   1. every PlaceholderAPI expansion + its config from the SpearMace SMP
 #   2. CMI + CMILib and CMI's settings/translations from the SpearMace SMP (not its player data, homes, holograms)
-#   3. ajParkour (latest build for 1.21.11), downloaded from Modrinth and checked against Modrinth's SHA-512
+#   3. FinalityHub (our own hub plugin, includes the endless parkour - no ajParkour needed)
 set -u
 S=/var/lib/pterodactyl/volumes/9b618852-57d9-4326-b2ae-506798142a97/plugins
 HUB=/var/lib/pterodactyl/volumes/273057c1-36c0-4367-9a19-cbb3c3d42bb3; H=$HUB/plugins
@@ -24,23 +24,11 @@ if [ -d "$S/CMI" ]; then
   echo "  + CMI settings and translations (no player data, homes or holograms)"
 fi
 
-echo "== ajParkour"
-cd /tmp && python3 - "$H" <<'PY' || echo "  !! ajParkour download failed (nothing installed)"
-import hashlib, json, os, sys, urllib.request, urllib.parse
-dest = sys.argv[1]
-q = urllib.parse.urlencode({'game_versions': '["1.21.11"]', 'loaders': '["paper","spigot","bukkit"]'})
-req = urllib.request.Request(f'https://api.modrinth.com/v2/project/ajparkour/version?{q}', headers={'User-Agent': 'finality-hub-setup'})
-vers = json.load(urllib.request.urlopen(req, timeout=30))
-vers = [v for v in vers if v.get('version_type') == 'release'] or vers
-if not vers: sys.exit('  no ajParkour build for 1.21.11 on Modrinth')
-v = vers[0]; f = next((x for x in v['files'] if x.get('primary')), v['files'][0])
-data = urllib.request.urlopen(urllib.request.Request(f['url'], headers={'User-Agent': 'finality-hub-setup'}), timeout=60).read()
-if hashlib.sha512(data).hexdigest() != f['hashes']['sha512']: sys.exit('  SHA-512 mismatch: not installed')
-for old in os.listdir(dest):
-    if old.lower().startswith('ajparkour') and old.endswith('.jar'): os.remove(os.path.join(dest, old))
-open(os.path.join(dest, f['filename']), 'wb').write(data)
-print(f"  + {f['filename']} (version {v['version_number']}, SHA-512 matches Modrinth)")
-PY
+echo "== FinalityHub (hotbar, selector, double jump, launch pads, lobby PvP, cosmetics, endless parkour)"
+rm -f "$H"/ajParkour*.jar "$H"/FinalityHub*.jar
+cd /tmp && curl -fsSLo FinalityHub-1.0.0.jar https://raw.githubusercontent.com/finality-en/finality-en.github.io/fe8c1f7/downloads/hub/FinalityHub-1.0.0.jar \
+  && echo "8de2efe9b189fccf2cb5d343bdd289ac136829738700b1c1544d4969529d6145  FinalityHub-1.0.0.jar" | sha256sum -c --quiet && cp FinalityHub-1.0.0.jar "$H/" && echo "  + FinalityHub-1.0.0.jar" \
+  || echo "  !! FinalityHub download failed (not installed)"
 
 chown -R "$(stat -c %u:%g "$HUB")" "$H"
-echo; echo "DONE. Start the hub, then in its console: papi ecloud download Bungee  and  papi reload"
+echo; echo "DONE. Start the hub."
