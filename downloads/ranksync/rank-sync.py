@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Exports the SMP's rank looks + rank holders (never permissions) for FinalityRankSync on the FFA, Diamond SMP, the hub and any other server that has the plugin.
 Runs from cron every 2 minutes. Reads a COPY of the SMP's LuckPerms H2 (works while the SMP runs)."""
-import csv, glob, json, os, shutil, subprocess, sys, tempfile
+import csv, glob, json, os, re, shutil, subprocess, sys, tempfile
 SMP = '/var/lib/pterodactyl/volumes/9b618852-57d9-4326-b2ae-506798142a97'
 FFA = '/var/lib/pterodactyl/volumes/7bf900c2-aa97-4fcf-a0a3-78d93c283de9'
 DIAMOND = '/var/lib/pterodactyl/volumes/71ff3aec-d103-4466-a9cd-58c06500b906'
@@ -24,6 +24,31 @@ image = subprocess.run(['docker', 'inspect', '-f', '{{.Config.Image}}', os.path.
 if not jar or not image or not os.path.exists(f'{lp}/luckperms-h2-v2.mv.db'):
     sys.exit('rank-sync: no LuckPerms H2 / java image found')
 TARGETS = {k: v for k, v in TARGETS.items() if os.path.isdir(os.path.dirname(v))}
+
+# ---- two-way: rank changes made by hand on other servers (their outbox.log) go to the SMP's inbox/
+SMP_INBOX = f'{SMP}/plugins/FinalityRankSync/inbox'
+if os.path.isdir(os.path.dirname(SMP_INBOX)):
+    import time
+    os.makedirs(SMP_INBOX, exist_ok=True)
+    st = os.stat(os.path.dirname(SMP_INBOX)); os.chown(SMP_INBOX, st.st_uid, st.st_gid)
+    for name, out in TARGETS.items():
+        box = os.path.join(os.path.dirname(out), 'outbox.log')
+        if not os.path.exists(box) or os.path.getsize(box) == 0: continue
+        work = box + '.sending'
+        os.replace(box, work)                       # the server starts a fresh outbox.log
+        lines = []
+        for line in open(work, encoding='utf-8'):
+            try:
+                o = json.loads(line); o['server'] = name; lines.append(json.dumps(o))
+            except Exception: pass
+        if lines:
+            dest = os.path.join(SMP_INBOX, f'{int(time.time()*1000)}-{re.sub(r"[^A-Za-z0-9]", "", name)}.json')
+            open(dest + '.tmp', 'w', encoding='utf-8').write('\n'.join(lines) + '\n')
+            os.chown(dest + '.tmp', st.st_uid, st.st_gid); os.replace(dest + '.tmp', dest)
+            log(f'rank-sync: {len(lines)} rank change(s) from {name} -> SMP')
+        os.remove(work)
+elif any(os.path.exists(os.path.join(os.path.dirname(v), 'outbox.log')) for v in TARGETS.values()):
+    log('rank-sync: rank changes are waiting on other servers, but FinalityRankSync is not installed on the SMP to receive them')
 if not TARGETS:
     sys.exit('rank-sync: FinalityRankSync not installed on any server yet')
 
