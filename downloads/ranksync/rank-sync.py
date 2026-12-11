@@ -75,7 +75,14 @@ try:
         exp = int(row['EXPIRY'] or 0)
         u = users.setdefault(row['UUID'].lower(), {})
         u[g] = 0 if (exp == 0 or u.get(g) == 0) else max(exp, u.get(g, 0))
-    data = json.dumps({'groups': groups, 'users': dict(sorted(users.items()))}, indent=1, sort_keys=True, ensure_ascii=False)
+    # names of ranked players (from the SMP's usercache) so leaderboards can show ranks by name
+    names = {}
+    try:
+        for e in json.load(open(f'{SMP}/usercache.json', encoding='utf-8')):
+            u = str(e.get('uuid', '')).lower()
+            if u in users and e.get('name'): names[u] = e['name']
+    except Exception: pass
+    data = json.dumps({'groups': groups, 'users': dict(sorted(users.items())), 'names': dict(sorted(names.items()))}, indent=1, sort_keys=True, ensure_ascii=False)
     for name, OUT in TARGETS.items():
         old = open(OUT, encoding='utf-8').read() if os.path.exists(OUT) else ''
         if data != old:
