@@ -1,11 +1,18 @@
 #!/usr/bin/env python3
-"""Exports the SMP's rank looks + rank holders (never permissions) for FinalityRankSync on the FFA and Diamond SMP.
+"""Exports the SMP's rank looks + rank holders (never permissions) for FinalityRankSync on the FFA, Diamond SMP, the hub and any other server that has the plugin.
 Runs from cron every 2 minutes. Reads a COPY of the SMP's LuckPerms H2 (works while the SMP runs)."""
 import csv, glob, json, os, shutil, subprocess, sys, tempfile
 SMP = '/var/lib/pterodactyl/volumes/9b618852-57d9-4326-b2ae-506798142a97'
 FFA = '/var/lib/pterodactyl/volumes/7bf900c2-aa97-4fcf-a0a3-78d93c283de9'
 DIAMOND = '/var/lib/pterodactyl/volumes/71ff3aec-d103-4466-a9cd-58c06500b906'
+HUB = '/var/lib/pterodactyl/volumes/HUB_VOLUME'
 TARGETS = {'FFA': f'{FFA}/plugins/FinalityRankSync/rank-sync.json', 'Diamond': f'{DIAMOND}/plugins/FinalityRankSync/rank-sync.json'}
+# any other server with FinalityRankSync installed (the hub, future servers) is synced too
+NAMES = {FFA: 'FFA', DIAMOND: 'Diamond', HUB: 'Hub'}
+for d in sorted(glob.glob('/var/lib/pterodactyl/volumes/*/plugins/FinalityRankSync')):
+    vol = d.rsplit('/plugins/', 1)[0]
+    if vol != SMP and f'{d}/rank-sync.json' not in TARGETS.values():
+        TARGETS[NAMES.get(vol, os.path.basename(vol)[:8])] = f'{d}/rank-sync.json'
 quiet = '-q' in sys.argv
 
 def log(*a):
@@ -18,7 +25,7 @@ if not jar or not image or not os.path.exists(f'{lp}/luckperms-h2-v2.mv.db'):
     sys.exit('rank-sync: no LuckPerms H2 / java image found')
 TARGETS = {k: v for k, v in TARGETS.items() if os.path.isdir(os.path.dirname(v))}
 if not TARGETS:
-    sys.exit('rank-sync: FinalityRankSync not installed on the FFA or Diamond yet')
+    sys.exit('rank-sync: FinalityRankSync not installed on any server yet')
 
 t = tempfile.mkdtemp(prefix='ranksync-')
 try:
