@@ -24,22 +24,20 @@ if os.path.exists(rs):
 order.append('default')
 print('tab order:', ', '.join(order))
 
+LINE = "&8&m                                            "
 HEADER = [
     "",
     "<#6EE7FF>&lFINALITY NETWORK</#4F7BFF>",
-    "&7Welcome, &f%player%&7!",
-    "",
-    "&7Players online: &b%finalityhub_online_total%",
+    "&7finalitymc.org",
+    LINE,
+    "&7Lobby &8• &b%finalityhub_online_total% &7online",
     "",
 ]
 FOOTER = [
     "",
-    "&6&lSpearMace SMP &8» &f%finalityhub_status_smp%",
-    "&b&lDiamond SMP &8» &f%finalityhub_status_diamond%",
-    "&c&lFinality FFA &8» &f%finalityhub_status_ffa%",
-    "",
-    "&7Store &bstore.finalitymc.org &8| &7Discord &bdiscord.gg/tmEXFTuJkz",
-    "&8Ping: %ping%ms",
+    "&6SpearMace &f%finalityhub_count_smp%   &8•   &bDiamond &f%finalityhub_status_diamond%   &8•   &cFFA &f%finalityhub_count_ffa%",
+    LINE,
+    "&7store.finalitymc.org   &8•   &7discord.gg/tmEXFTuJkz",
     "",
 ]
 def lst(lines, ind):
