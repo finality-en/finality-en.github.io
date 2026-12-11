@@ -28,12 +28,13 @@ LINE = "&8&m                                            "
 HEADER = [
     "",
     "<#6EE7FF>&lFINALITY NETWORK</#4F7BFF>",
-    "&7%finalityhub_online_total% players online",
+    "&7Welcome back, &f%player%",
+    "&7Rank %finalityhub_rank% &8• &7Ping &a%ping%ms",
     "",
 ]
 FOOTER = [
     "",
-    "&8finalitymc.org",
+    "&7%finalityhub_online_total% online across the network",
     "",
 ]
 def lst(lines, ind):
