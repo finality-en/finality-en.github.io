@@ -116,5 +116,67 @@ try:
             log(f'✅ rank-sync: {len(groups)} ranks, {len(users)} ranked players -> {name} (changed)')
         else:
             log(f'✅ rank-sync: {len(groups)} ranks, {len(users)} ranked players -> {name} (no change)')
+
+    # ---- constant checker: ranks given/removed by hand on another server (any method, even the web editor).
+    # Compares each server's real LuckPerms data with the SMP and with what the sync itself applied there.
+    # A difference must show up on two runs in a row (2+ minutes apart) before it's sent to the SMP.
+    import time
+    PENDING = '/usr/local/lib/finality/ranksync-pending.json'
+    try: pending = json.load(open(PENDING))
+    except Exception: pending = {}
+    seen = {}
+    synced = set(groups) - {'default'}
+    now = int(time.time())
+    for name, OUT in TARGETS.items():
+        vol = OUT.rsplit('/plugins/', 1)[0]
+        tlp = f'{vol}/plugins/LuckPerms'
+        if not os.path.exists(f'{tlp}/luckperms-h2-v2.mv.db'): continue
+        tt = tempfile.mkdtemp(prefix='ranksync-t-')
+        try:
+            for f in glob.glob(f'{tlp}/luckperms-h2-v2*'): shutil.copy2(f, tt)
+            shutil.copy2((glob.glob(f'{tlp}/libs/h2*.jar') or [jar])[0], f'{tt}/h2.jar'); os.chmod(tt, 0o777)
+            q = U.replace(chr(39), chr(39) * 2)
+            r = subprocess.run(['docker', 'run', '--rm', '-u', '0', '--entrypoint', 'java', '-v', f'{tt}:/lp', image, '-cp', '/lp/h2.jar',
+                                'org.h2.tools.Shell', '-url', 'jdbc:h2:file:/lp/luckperms-h2-v2;IFEXISTS=TRUE', '-user', '', '-password', '',
+                                '-sql', f"CALL CSVWRITE('/lp/u.csv', '{q}')"], capture_output=True, text=True, timeout=120)
+            if r.returncode != 0 or not os.path.exists(f'{tt}/u.csv'):
+                log(f'rank-sync: could not read {name} LuckPerms'); continue
+            tusers = {}
+            for row in csv.DictReader(open(f'{tt}/u.csv', encoding='utf-8')):
+                row = {k.upper(): v for k, v in row.items()}
+                if (str(row.get('VALUE', 'TRUE')).upper() not in ('TRUE', '1') or row.get('SERVER', 'global') != 'global'
+                        or row.get('WORLD', 'global') != 'global' or row.get('CONTEXTS', '{}') not in ('', '{}', None)): continue
+                g = row['PERMISSION'][6:].lower()
+                if g not in synced: continue
+                exp = int(row['EXPIRY'] or 0)
+                if exp and exp <= now: continue
+                tusers.setdefault(row['UUID'].lower(), {})[g] = exp
+        finally:
+            shutil.rmtree(tt, ignore_errors=True)
+        try: applied = json.load(open(os.path.join(os.path.dirname(OUT), 'applied.json'))).get('users', {})
+        except Exception: applied = {}
+        changes = []
+        for u, gs in tusers.items():               # given by hand here: not on the SMP, not put there by the sync
+            for g, exp in gs.items():
+                if g not in users.get(u, {}) and g not in applied.get(u, {}):
+                    changes.append((u, 'addtemp' if exp else 'add', g, f'{exp - now}s' if exp else ''))
+        removals = [(u, 'removetemp' if e else 'remove', g, '') for u, gs in applied.items() for g, e in gs.items()
+                    if g in users.get(u, {}) and g not in tusers.get(u, {})]   # removed by hand here
+        if len(removals) > 5:
+            log(f'rank-sync: {name} is missing {len(removals)} synced ranks at once - not copying removals (check that server)'); removals = []
+        changes += removals
+        out = []
+        for c in changes:
+            key = f'{name}|' + '|'.join(c[:3])
+            seen[key] = 1
+            if key in pending: out.append(c)       # seen last run too: it's real
+        if out:
+            os.makedirs(SMP_INBOX, exist_ok=True)
+            st = os.stat(os.path.dirname(SMP_INBOX))
+            dest = os.path.join(SMP_INBOX, f'{int(time.time()*1000)}-check-{re.sub(r"[^A-Za-z0-9]", "", name)}.json')
+            open(dest + '.tmp', 'w', encoding='utf-8').write(''.join(json.dumps({'who': u, 'action': a, 'group': g, 'extra': x, 'server': name, 'by': 'checker'}) + '\n' for u, a, g, x in out))
+            os.chown(dest + '.tmp', st.st_uid, st.st_gid); os.replace(dest + '.tmp', dest)
+            log(f'rank-sync: checker found {len(out)} hand-made rank change(s) on {name} -> SMP')
+    json.dump(seen, open(PENDING, 'w'))
 finally:
     shutil.rmtree(t, ignore_errors=True)
