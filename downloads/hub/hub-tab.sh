@@ -35,6 +35,7 @@ HEADER = [
 FOOTER = [
     "",
     "&7%finalityhub_online_total% online across the network",
+    "&6/spearmace  &8•  &b/diamond  &8•  &c/ffa  &8•  &7/hub",
     "",
 ]
 def lst(lines, ind):
