@@ -1,0 +1,21 @@
+
+grave_lord:
+  ring:
+    min-items: 2
+    entries:
+      - {material: GOLDEN_APPLE, amount: 2-5, chance: 70}
+      - {material: DIAMOND, amount: 2-6, chance: 50}
+      - {material: EXPERIENCE_BOTTLE, amount: 16-32, chance: 60}
+      - {material: BONE_BLOCK, amount: 8-16, chance: 50}
+      - {material: SKELETON_SKULL, amount: 1, chance: 10}
+      - {material: NETHERITE_SCRAP, amount: 1, chance: 12}
+      - {material: TOTEM_OF_UNDYING, amount: 1, chance: 8}
+  center:
+    min-items: 4
+    entries:
+      - {material: ENCHANTED_GOLDEN_APPLE, amount: 1, chance: 35}
+      - {material: GOLDEN_APPLE, amount: 5-8, chance: 90}
+      - {material: DIAMOND, amount: 5-10, chance: 70}
+      - {material: NETHERITE_INGOT, amount: 1, chance: 18}
+      - {material: TOTEM_OF_UNDYING, amount: 1, chance: 25}
+      - {crate-key: finality, amount: 1, chance: 12}

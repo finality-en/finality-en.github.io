@@ -1,0 +1,12 @@
+  marrowfang:
+    style: bone                  # bone-white/ash arc with marrow-red sparks
+    swing-particles: true
+    radius: 1.6
+    swing-sound: true
+    wither:                      # full-strength hits only
+      enabled: true
+      chance: 20
+      level: 2                   # Wither II
+      seconds: 3
+      cooldown-seconds: 8        # same target can't be withered again for this long
+      message: '&8&lWITHERED! &7by &f{player}&7''s Marrowfang'
