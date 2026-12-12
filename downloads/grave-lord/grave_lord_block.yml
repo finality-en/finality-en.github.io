@@ -8,14 +8,13 @@
     pvp: false                   # like the Evil Elf: warzone PvP goes OFF while he's alive (even on a manual /fboss spawn)
     no-knockback: true           # he, his arrows and his minions never push players
     crowd:                       # so 20 players can't just melt him
-      free-players: 10           # past this many players near him...
-      reduction-per-player-percent: 3   # ...each extra player takes 3% off every hit he receives
-      max-reduction-percent: 40
+      free-players: 10           # past this many players near him his abilities come faster (up to x2 at 20)
       crowd-smash-players: 6     # this many within smash range -> instant Grave Smash
       crowd-smash-cooldown-ticks: 160
     spawn: {world: world, x: -13.98, y: 50, z: 125.54}
     health: 2500
-    damage-to-players-multiplier: 3.0   # x3 on everything he does (melee, spikes, arrows, mites). Grave Smash is true damage on top.
+    damage-to-players-multiplier: 1.2   # on everything he does (melee, spikes, arrows, mites, lava). Grave Smash is true damage on top.
+    aggro-seconds: 6             # he chases whoever last hit him for this long
     scale: 1.0                   # normal-sized skeleton (doesn't get stuck)
     movement-speed: 0.28
     knockback-resistance: 1.0
@@ -31,12 +30,12 @@
     melee: {damage: 12, reach: 2.8, cooldown-ticks: 20, knockback: 0}
     enrage: {at-percent: 25, damage-multiplier: 1.5, speed-bonus: 0.08, ability-interval-ticks: 30-50}
     abilities:
-      bone-prison: {weight: 20, seconds: 6, lava: true, lava-damage: 3, fire-resistance-multiplier: 0.5, max-prisons: 3, extra-prison-per-players: 8, mites: 5, mite-health: 6, mite-speed: 0.32, mite-reach: 1.1, poison-seconds: 4, poison-level: 2}
+      bone-prison: {weight: 20, seconds: 6, lava: true, lava-damage: 3, fire-resistance-multiplier: 0.5, float-height: 4, max-prisons: 3, extra-prison-per-players: 8, mites: 3, mite-health: 6, damage: 1.5, poison-seconds: 3, poison-level: 2}
       grave-smash:               # red ring + roar, then TRUE damage (ignores armour) to everyone inside. Enraged = twice as often.
         weight: 24
         radius: 6
         warning-ticks: 30        # 1.5s to get out
-        true-damage: 18          # 9 hearts
+        true-damage: 14          # 7 hearts
         cooldown-ticks: 240
       grave-archers:             # skeletons rise round the pit edge, look up slowly, fire into the sky -> arrow meteor shower
         weight: 16
@@ -53,6 +52,7 @@
         damage: 5
         health: 20
       marrow-swarm: {weight: 16, count: 6, max-alive: 14, health: 6, speed: 0.34, damage: 2, life-seconds: 15}
+      wither-ambush: {weight: 14, count: 2, extra-per-players: 5, max-alive: 8, health: 20}   # plain wither skeletons pop in on the pit edge
       grave-rush: {weight: 12, speed-bonus: 0.16, seconds: 5}
       raise-dead: {weight: 12, count: 3, max-alive: 8, phase-bonus: 3, guard-health: 36}
       bone-spikes: {weight: 16, damage: 9, radius: 2.0, warning-ticks: 25, max-targets: 8}
