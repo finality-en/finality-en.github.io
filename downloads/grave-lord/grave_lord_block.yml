@@ -13,9 +13,8 @@
     minion-kill-chat: '&a+5 coins &7for killing one of the &fGrave Lord''s &7minions'
     apple-sickness:              # eat a golden apple near him -> can't eat another for a while + Nausea/Hunger
       enabled: true
-      chance: 50                 # % of golden apples that make you sick
-      cooldown-seconds: 15
-      enchanted-cooldown-seconds: 30
+      cooldown-seconds: 8
+      enchanted-cooldown-seconds: 15
       nausea-seconds: 5
       hunger-seconds: 10
       hunger-level: 2
