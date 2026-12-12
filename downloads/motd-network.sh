@@ -8,12 +8,12 @@ import re, sys, shutil, time
 d = sys.argv[1]; ts = time.strftime('%Y%m%d-%H%M%S')
 MOTDS = {
     'main.conf': (
-        '                <gradient:#FFFFFF:#6EE7FF:#4F7BFF><bold>❄ FINALITY NETWORK ❄</bold></gradient>',
-        '    <gold>SpearMace</gold> <dark_gray>•</dark_gray> <aqua>Diamond</aqua> <yellow>19 Dec</yellow> <dark_gray>•</dark_gray> <red>FFA</red> <dark_gray>•</dark_gray> <gray>1.21.11</gray>',
+        '         <aqua><bold>❄</bold></aqua> <gradient:#FFFFFF:#6EE7FF:#4F7BFF><bold>FINALITY NETWORK</bold></gradient> <aqua><bold>❄</bold></aqua>  <gray>1.21.11</gray>',
+        '     <yellow><bold>★</bold></yellow> <gradient:#6EE7FF:#2F6BFF><bold>DIAMOND SMP</bold></gradient> <dark_gray>·</dark_gray> <yellow><bold>SAT 19 DEC</bold></yellow> <dark_gray>·</dark_gray> <gray>1PM UK</gray> <yellow><bold>★</bold></yellow>',
     ),
     'extra-configs/ffa.conf': (
-        '                   <gradient:#FF8A8A:#FF3B3B:#B30000><bold>⚔ FINALITY FFA ⚔</bold></gradient>',
-        '     <gray>Ranked</gray> <red>FFA</red> <dark_gray>•</dark_gray> <yellow>ELO</yellow> <dark_gray>•</dark_gray> <gray>Kits</gray> <dark_gray>•</dark_gray> <aqua>Finality Network</aqua>',
+        '              <red><bold>⚔</bold></red> <gradient:#FF8A8A:#FF3B3B:#B30000><bold>FINALITY FFA</bold></gradient> <red><bold>⚔</bold></red>  <gray>1.21.11</gray>',
+        '     <yellow><bold>★</bold></yellow> <gradient:#6EE7FF:#2F6BFF><bold>DIAMOND SMP</bold></gradient> <dark_gray>·</dark_gray> <yellow><bold>SAT 19 DEC</bold></yellow> <dark_gray>·</dark_gray> <gray>1PM UK</gray> <yellow><bold>★</bold></yellow>',
     ),
 }
 def block_span(s):
