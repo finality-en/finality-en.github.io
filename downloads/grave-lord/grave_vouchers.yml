@@ -10,7 +10,7 @@
       - "&8• &d3x Relic Key &7+ &a3x Finality Key"
       - "&8• &63x Enchanted Golden Apple &7+ &632 Golden Apples"
       - "&8• &#7fdfff2x Glacial Shard &7+ &#b36bff2x Astral Crystal"
-      - "&8• &b2x Special Class Roll &7+ &b1x Class Upgrade Token"
+      - "&8• &b2x Special Class Roll &7+ &bClass Upgrade Voucher &8(10%)"
       - "&8• &#b36bffAstral Voucher"
       - ""
       - "&cNeeds 10 empty inventory slots"
@@ -26,7 +26,7 @@
       - "challenge give {player} glacial_shard 2"
       - "challenge give {player} astral_crystal 2"
       - "class roll give {player} 2"
-      - "class upgradetoken {player} 1 60-90"
+      - "challenge voucher give {player} grave_upgrade_voucher 1"
       - "challenge voucher give {player} astral_voucher 1"
   grave_second:
     type: bundle
@@ -40,7 +40,7 @@
       - "&8• &d2x Relic Key &7+ &a2x Finality Key"
       - "&8• &62x Enchanted Golden Apple &7+ &624 Golden Apples"
       - "&8• &#7fdfff1x Glacial Shard &7+ &#b36bff1x Astral Crystal"
-      - "&8• &b1x Special Class Roll &7+ &b1x Class Upgrade Token"
+      - "&8• &b1x Special Class Roll &7+ &bClass Upgrade Voucher &8(10%)"
       - ""
       - "&cNeeds 8 empty inventory slots"
       - "&eRight-click to claim"
@@ -55,7 +55,7 @@
       - "challenge give {player} glacial_shard 1"
       - "challenge give {player} astral_crystal 1"
       - "class roll give {player} 1"
-      - "class upgradetoken {player} 1 50-80"
+      - "challenge voucher give {player} grave_upgrade_voucher 1"
   grave_third:
     type: bundle
     required-slots: 6
@@ -82,3 +82,23 @@
       - "minecraft:give {player} minecraft:golden_apple 16"
       - "challenge give {player} glacial_shard 1"
       - "class roll give {player} 1"
+  grave_upgrade_voucher:
+    material: PAPER
+    glow: true
+    name: "&b&lClass Upgrade Voucher"
+    broadcast-wins: true
+    lore:
+      - "&7From the &fGrave Lord&7's top 2."
+      - "&7A small chance at a &bClass Upgrade Token&7."
+      - ""
+      - "{odds}"
+      - ""
+      - "&eRight-click to roll"
+    outcomes:
+      upgrade:
+        name: "&b&lClass Upgrade Token"
+        chance: 10
+        commands: ["class upgradetoken {player} 1 50-90"]
+    consolation:
+      name: "&#7fdfff1x Glacial Shard"
+      commands: ["challenge give {player} glacial_shard 1"]
