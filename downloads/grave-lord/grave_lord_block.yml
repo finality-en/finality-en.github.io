@@ -7,6 +7,12 @@
     icon: SKELETON_SKULL
     pvp: false                   # like the Evil Elf: warzone PvP goes OFF while he's alive (even on a manual /fboss spawn)
     no-knockback: true           # he, his arrows and his minions never push players
+    crowd:                       # so 20 players can't just melt him
+      free-players: 10           # past this many players near him...
+      reduction-per-player-percent: 3   # ...each extra player takes 3% off every hit he receives
+      max-reduction-percent: 40
+      crowd-smash-players: 6     # this many within smash range -> instant Grave Smash
+      crowd-smash-cooldown-ticks: 160
     spawn: {world: world, x: -13.98, y: 50, z: 125.54}
     health: 2500
     damage-to-players-multiplier: 3.0   # x3 on everything he does (melee, spikes, arrows, mites). Grave Smash is true damage on top.
@@ -25,7 +31,7 @@
     melee: {damage: 12, reach: 2.8, cooldown-ticks: 20, knockback: 0}
     enrage: {at-percent: 25, damage-multiplier: 1.5, speed-bonus: 0.08, ability-interval-ticks: 30-50}
     abilities:
-      bone-prison: {weight: 20, seconds: 6, mites: 5, mite-health: 6, mite-speed: 0.32, mite-reach: 1.1, poison-seconds: 4, poison-level: 2}
+      bone-prison: {weight: 20, seconds: 6, lava: true, lava-damage: 3, fire-resistance-multiplier: 0.5, max-prisons: 3, extra-prison-per-players: 8, mites: 5, mite-health: 6, mite-speed: 0.32, mite-reach: 1.1, poison-seconds: 4, poison-level: 2}
       grave-smash:               # red ring + roar, then TRUE damage (ignores armour) to everyone inside. Enraged = twice as often.
         weight: 24
         radius: 6
