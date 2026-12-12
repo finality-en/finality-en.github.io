@@ -1,0 +1,84 @@
+  grave_first:
+    type: bundle
+    required-slots: 10           # empty slots needed to claim (the voucher's own slot counts)
+    material: PAPER
+    glow: true
+    name: "&#FFD700&l🥇 Grave Lord - 1st Place"
+    lore:
+      - "&7Top damage on the &fGrave Lord&7!"
+      - ""
+      - "&8• &d3x Relic Key &7+ &a3x Finality Key"
+      - "&8• &63x Enchanted Golden Apple &7+ &632 Golden Apples"
+      - "&8• &#7fdfff2x Glacial Shard &7+ &#b36bff2x Astral Crystal"
+      - "&8• &b2x Special Class Roll &7+ &b1x Class Upgrade Token"
+      - "&8• &#b36bffAstral Voucher"
+      - ""
+      - "&cNeeds 10 empty inventory slots"
+      - "&eRight-click to claim"
+    claim-title: "&#FFD700&l1ST PLACE"
+    claim-message: "&aYour Grave Lord 1st place rewards are in your inventory. GG!"
+    not-enough-space: "&cYou need &e{need} &cempty inventory slots to claim this. You have &e{free}&c."
+    commands:
+      - "ac key give {player} relic 3"
+      - "ac key give {player} finality 3"
+      - "minecraft:give {player} minecraft:enchanted_golden_apple 3"
+      - "minecraft:give {player} minecraft:golden_apple 32"
+      - "challenge give {player} glacial_shard 2"
+      - "challenge give {player} astral_crystal 2"
+      - "class roll give {player} 2"
+      - "class upgradetoken {player} 1 60-90"
+      - "challenge voucher give {player} astral_voucher 1"
+  grave_second:
+    type: bundle
+    required-slots: 8
+    material: PAPER
+    glow: true
+    name: "&#C0C0C0&l🥈 Grave Lord - 2nd Place"
+    lore:
+      - "&7Second-highest damage on the &fGrave Lord&7!"
+      - ""
+      - "&8• &d2x Relic Key &7+ &a2x Finality Key"
+      - "&8• &62x Enchanted Golden Apple &7+ &624 Golden Apples"
+      - "&8• &#7fdfff1x Glacial Shard &7+ &#b36bff1x Astral Crystal"
+      - "&8• &b1x Special Class Roll &7+ &b1x Class Upgrade Token"
+      - ""
+      - "&cNeeds 8 empty inventory slots"
+      - "&eRight-click to claim"
+    claim-title: "&#C0C0C0&l2ND PLACE"
+    claim-message: "&aYour Grave Lord 2nd place rewards are in your inventory. GG!"
+    not-enough-space: "&cYou need &e{need} &cempty inventory slots to claim this. You have &e{free}&c."
+    commands:
+      - "ac key give {player} relic 2"
+      - "ac key give {player} finality 2"
+      - "minecraft:give {player} minecraft:enchanted_golden_apple 2"
+      - "minecraft:give {player} minecraft:golden_apple 24"
+      - "challenge give {player} glacial_shard 1"
+      - "challenge give {player} astral_crystal 1"
+      - "class roll give {player} 1"
+      - "class upgradetoken {player} 1 50-80"
+  grave_third:
+    type: bundle
+    required-slots: 6
+    material: PAPER
+    glow: true
+    name: "&#CD7F32&l🥉 Grave Lord - 3rd Place"
+    lore:
+      - "&7Third-highest damage on the &fGrave Lord&7!"
+      - ""
+      - "&8• &d1x Relic Key &7+ &a2x Finality Key"
+      - "&8• &61x Enchanted Golden Apple &7+ &616 Golden Apples"
+      - "&8• &#7fdfff1x Glacial Shard"
+      - "&8• &b1x Special Class Roll"
+      - ""
+      - "&cNeeds 6 empty inventory slots"
+      - "&eRight-click to claim"
+    claim-title: "&#CD7F32&l3RD PLACE"
+    claim-message: "&aYour Grave Lord 3rd place rewards are in your inventory. GG!"
+    not-enough-space: "&cYou need &e{need} &cempty inventory slots to claim this. You have &e{free}&c."
+    commands:
+      - "ac key give {player} relic 1"
+      - "ac key give {player} finality 2"
+      - "minecraft:give {player} minecraft:enchanted_golden_apple 1"
+      - "minecraft:give {player} minecraft:golden_apple 16"
+      - "challenge give {player} glacial_shard 1"
+      - "class roll give {player} 1"

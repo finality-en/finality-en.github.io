@@ -114,8 +114,8 @@
         - {repair-voucher: true, amount: 1, count: 2, chance: 30}
     rewards:
       rank:
-        1: ['ac key give {player} finality 2', 'coins give {player} 350']
-        2: ['ac key give {player} finality 1', 'coins give {player} 250']
-        3: ['ac key give {player} finality 1', 'coins give {player} 150']
+        1: ['challenge voucher give {player} grave_first 1', 'coins give {player} 350']
+        2: ['challenge voucher give {player} grave_second 1', 'coins give {player} 250']
+        3: ['challenge voucher give {player} grave_third 1', 'coins give {player} 150']
       participation-min-percent: 2
       participation: ['coins give {player} 50', 'minecraft:xp add {player} 5000 points']
