@@ -8,12 +8,12 @@ import re, sys, shutil, time
 d = sys.argv[1]; ts = time.strftime('%Y%m%d-%H%M%S')
 MOTDS = {
     'main.conf': (
-        '               <gradient:#FFFFFF:#6EE7FF:#4F7BFF><bold>❄ FINALITY NETWORK ❄</bold></gradient>',
-        '       <gradient:#6EE7FF:#2F6BFF>Diamond SMP</gradient> <gray>launches</gray> <yellow>Sat 19 Dec</yellow> <dark_gray>·</dark_gray> <gray>1pm UK</gray>',
+        '                   <dark_gray><bold>▬▬▬</bold></dark_gray> <gradient:#FFE08A:#FFAA00:#FF7A00><bold>FINALITY</bold></gradient> <dark_gray><bold>▬▬▬</bold></dark_gray>',
+        '            <white>finalitymc.org</white>  <dark_gray>|</dark_gray>  <gold>EU · 1.21.11</gold>',
     ),
     'extra-configs/ffa.conf': (
-        '                   <gradient:#FF8A8A:#FF3B3B:#B30000><bold>⚔ FINALITY FFA ⚔</bold></gradient>',
-        '       <gradient:#6EE7FF:#2F6BFF>Diamond SMP</gradient> <gray>launches</gray> <yellow>Sat 19 Dec</yellow> <dark_gray>·</dark_gray> <gray>1pm UK</gray>',
+        '               <dark_gray><bold>▬▬▬</bold></dark_gray> <gradient:#FF8A8A:#FF3B3B:#B30000><bold>FINALITY FFA</bold></gradient> <dark_gray><bold>▬▬▬</bold></dark_gray>',
+        '            <white>finalitymc.org</white>  <dark_gray>|</dark_gray>  <red>EU · 1.21.11</red>',
     ),
 }
 def block_span(s):
