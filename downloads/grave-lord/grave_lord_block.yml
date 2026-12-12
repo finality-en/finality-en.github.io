@@ -8,7 +8,8 @@
     pvp: false                   # like the Evil Elf: warzone PvP goes OFF while he's alive (even on a manual /fboss spawn)
     no-knockback: true           # he, his arrows and his minions never push players
     spawn: {world: world, x: -13.98, y: 50, z: 125.54}
-    health: 3000
+    health: 2500
+    damage-to-players-multiplier: 3.0   # x3 on everything he does (melee, spikes, arrows, mites). Grave Smash is true damage on top.
     scale: 1.0                   # normal-sized skeleton (doesn't get stuck)
     movement-speed: 0.28
     knockback-resistance: 1.0
@@ -19,25 +20,36 @@
     leash-radius: 20
     idle-despawn-seconds: 300
     idle-range: 48
-    ability-interval-ticks: 60-95
+    ability-interval-ticks: 45-75
     phases: [50]
     melee: {damage: 12, reach: 2.8, cooldown-ticks: 20, knockback: 0}
-    enrage: {at-percent: 25, damage-multiplier: 1.3, speed-bonus: 0.2, ability-interval-ticks: 40-65}
+    enrage: {at-percent: 25, damage-multiplier: 1.5, speed-bonus: 0.08, ability-interval-ticks: 30-50}
     abilities:
-      bone-prison: {weight: 22, seconds: 6, mites: 3, mite-health: 6, mite-speed: 0.32, mite-reach: 2.3, poison-seconds: 4, poison-level: 2}
-      grave-archers:             # 8-12 skeletons rise evenly around the pit edge, bow-spam for a few seconds, then crumble
+      bone-prison: {weight: 20, seconds: 6, mites: 5, mite-health: 6, mite-speed: 0.32, mite-reach: 1.1, poison-seconds: 4, poison-level: 2}
+      grave-smash:               # red ring + roar, then TRUE damage (ignores armour) to everyone inside. Enraged = twice as often.
+        weight: 24
+        radius: 6
+        warning-ticks: 30        # 1.5s to get out
+        true-damage: 18          # 9 hearts
+        cooldown-ticks: 240
+      grave-archers:             # skeletons rise round the pit edge, look up slowly, fire into the sky -> arrow meteor shower
         weight: 16
         cooldown-ticks: 500
         center: {x: -12.24, y: 50, z: 126.53}
         radius: 10
         count: 8-12
-        seconds: 4
-        shot-interval-ticks: 10
-        damage: 4
+        shots: 5-10              # arrows each
+        look-up-ticks: 30
+        shot-interval-ticks: 4
+        fall-delay-ticks: 14
+        spread: 3.5              # how far from the player each arrow lands
+        height: 18               # max drop height (lower if the cave ceiling is in the way)
+        damage: 5
         health: 20
-      raise-dead: {weight: 18, count: 3, max-alive: 8, phase-bonus: 3, guard-health: 36}
-      bone-spikes: {weight: 20, damage: 9, radius: 2.0, warning-ticks: 25, max-targets: 6}
-      grave-slam: {weight: 14, damage: 11, radius: 5}
+      marrow-swarm: {weight: 16, count: 6, max-alive: 14, health: 6, speed: 0.34, damage: 2, life-seconds: 15}
+      grave-rush: {weight: 12, speed-bonus: 0.16, seconds: 5}
+      raise-dead: {weight: 12, count: 3, max-alive: 8, phase-bonus: 3, guard-health: 36}
+      bone-spikes: {weight: 16, damage: 9, radius: 2.0, warning-ticks: 25, max-targets: 8}
     sidebar: {title: '&f&lGRAVE LORD', range: 64}
     bossbar: {text: '{name} &8| &f{hp}&7/&f{max} ❤'}
     messages:
