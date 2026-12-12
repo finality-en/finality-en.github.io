@@ -12,9 +12,16 @@ mask = lambda l: IP.sub(lambda m: 'ip#' + hashlib.sha256(m.group().split(':')[0]
 T = re.compile(r'^\[(\d\d):(\d\d):(\d\d)')
 def secs(l):
     m = T.match(l); return int(m.group(1)) * 3600 + int(m.group(2)) * 60 + int(m.group(3)) if m else None
-L = open(S, errors='ignore').read().split('\n')
+import datetime as _dt
+today = _dt.date.today().isoformat()
+files = sorted(glob.glob(os.path.dirname(S) + f'/{today}-*.log.gz'), key=lambda f: int(re.search(r'-(\d+)\.log\.gz$', f).group(1))) + [S]
+L = []
+for f in files:   # today's earlier logs too (a restart starts a new latest.log)
+    try: L += (gzip.open(f, 'rt', errors='ignore') if f.endswith('.gz') else open(f, errors='ignore')).read().split('\n')
+    except Exception: pass
+print('== searched', len(files), 'log file(s) from today')
 n = NAME.lower()
-deaths = [i for i, l in enumerate(L) if n in l.lower() and re.search(r'(was (slain|killed|shot|blown|burnt|struck)|died|killed by)', l, re.I) and ' INFO]' in l]
+deaths = [i for i, l in enumerate(L) if n in l.lower() and re.search(r'(was (slain|killed|shot|blown|burnt|struck)|died|killed by|killstreak of \d+ was broken)', l, re.I)]
 if not deaths: print('no death of', NAME, 'in today\'s log'); sys.exit()
 d = deaths[-1]; t0 = secs(L[d])
 print('== last death:', mask(L[d])[:200])
