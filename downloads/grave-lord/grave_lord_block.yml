@@ -54,6 +54,7 @@
         health: 20
       marrow-swarm: {weight: 16, count: 6, max-alive: 14, health: 6, speed: 0.34, damage: 2, life-seconds: 15}
       wither-ambush: {weight: 14, count: 2, extra-per-players: 5, max-alive: 8, health: 20}   # plain wither skeletons pop in on the pit edge
+      lightning-storm: {weight: 10, strikes: 5, interval-ticks: 20, radius: 50, true-damage: 1, armor-wear: 3}   # hits EVERYONE within 50 blocks
       grave-rush: {weight: 12, speed-bonus: 0.16, seconds: 5}
       raise-dead: {weight: 12, count: 3, max-alive: 8, phase-bonus: 3, guard-health: 36}
       bone-spikes: {weight: 16, damage: 9, radius: 2.0, warning-ticks: 25, max-targets: 8}
