@@ -9,11 +9,11 @@ d = sys.argv[1]; ts = time.strftime('%Y%m%d-%H%M%S')
 MOTDS = {
     'main.conf': (
         '         <bold> </bold><dark_gray><st>        </st></dark_gray> <#6EE7FF><bold>FINALITY NETWORK</bold></#6EE7FF> <dark_gray><st>        </st></dark_gray>',
-        '       <bold> </bold><gold>ꜱᴘᴇᴀʀᴍᴀᴄᴇ ꜱᴍᴘ</gold>  <dark_gray>•</dark_gray>  <aqua>ᴅɪᴀᴍᴏɴᴅ ꜱᴍᴘ</aqua>  <dark_gray>•</dark_gray>  <red>ꜰꜰᴀ</red>',
+        ' <bold> </bold><gold>ꜱᴘᴇᴀʀᴍᴀᴄᴇ ꜱᴍᴘ</gold>  <dark_gray>•</dark_gray>  <aqua>ᴅɪᴀᴍᴏɴᴅ ꜱᴍᴘ</aqua>  <dark_gray>•</dark_gray>  <red>ꜰꜰᴀ</red>  <dark_gray>•</dark_gray>  <gray>1.21.11</gray>',
     ),
     'extra-configs/ffa.conf': (
         '              <dark_gray><st>        </st></dark_gray> <#FF5555><bold>FINALITY FFA</bold></#FF5555> <dark_gray><st>        </st></dark_gray>',
-        '              <red>/ᴅᴜᴇʟ</red>  <dark_gray>•</dark_gray>  <gray>ᴋɪᴛꜱ</gray>  <dark_gray>•</dark_gray>  <yellow>ʀᴀɴᴋᴇᴅ ᴇʟᴏ</yellow>',
+        '    <bold>   </bold><red>/ᴅᴜᴇʟ</red>  <dark_gray>•</dark_gray>  <gray>ᴋɪᴛꜱ</gray>  <dark_gray>•</dark_gray>  <yellow>ʀᴀɴᴋᴇᴅ ᴇʟᴏ</yellow>  <dark_gray>•</dark_gray>  <gray>1.21.11</gray>',
     ),
 }
 def block_span(s):
