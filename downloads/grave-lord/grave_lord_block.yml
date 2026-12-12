@@ -103,6 +103,10 @@
       ring-name: '&f&lBone Coffer'
       center-name: '&4&lGrave Lord''s Tomb'
       despawn-seconds: 75
+      jackpot:                   # rare JACKPOT chest (loot.yml grave_lord.jackpot) - replaces one Bone Coffer
+        chance: 12
+        name: '&6&l✦ JACKPOT ✦'
+        message: '&6&l✦ JACKPOT! &7A &6&lJackpot Chest &7has appeared in the pit!'
       guaranteed:
         - {crate-key: finality, amount: 1}
       spread:

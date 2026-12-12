@@ -1,21 +1,59 @@
 
 grave_lord:
+  # Bone Coffers (the ring)
   ring:
-    min-items: 2
+    min-items: 3
     entries:
-      - {material: GOLDEN_APPLE, amount: 2-5, chance: 70}
-      - {material: DIAMOND, amount: 2-6, chance: 50}
+      - {material: GOLDEN_APPLE, amount: 3-6, chance: 70}
+      - {material: COOKED_BEEF, amount: 8-16, chance: 70}
       - {material: EXPERIENCE_BOTTLE, amount: 16-32, chance: 60}
-      - {material: BONE_BLOCK, amount: 8-16, chance: 50}
-      - {material: SKELETON_SKULL, amount: 1, chance: 10}
-      - {material: NETHERITE_SCRAP, amount: 1, chance: 12}
-      - {material: TOTEM_OF_UNDYING, amount: 1, chance: 8}
+      - {material: TNT, amount: 2-6, chance: 30}
+      - {nexo: glacial_shard, amount: 1-2, chance: 18}
+      - {nexo: astral_crystal, amount: 1-2, chance: 15}
+      - {material: ECHO_SHARD, amount: 1-2, chance: 15}
+      - {material: NETHERITE_INGOT, amount: 1, chance: 8}
+      - {material: ENCHANTED_GOLDEN_APPLE, amount: 1, chance: 4}
+      - {crate-key: finality, amount: 1, chance: 6}
+      - {crate-key: relic, amount: 1, chance: 2}
+      - {class-item: roll, amount: 1, chance: 4}
+      - {class-item: reset, amount: 1, chance: 2}
+      - {class-item: upgrade, upgrade-chance: 60-90, amount: 1, chance: 1.5}
+  # Grave Lord's Tomb (the middle)
   center:
-    min-items: 4
+    min-items: 5
     entries:
-      - {material: ENCHANTED_GOLDEN_APPLE, amount: 1, chance: 35}
-      - {material: GOLDEN_APPLE, amount: 5-8, chance: 90}
-      - {material: DIAMOND, amount: 5-10, chance: 70}
-      - {material: NETHERITE_INGOT, amount: 1, chance: 18}
-      - {material: TOTEM_OF_UNDYING, amount: 1, chance: 25}
-      - {crate-key: finality, amount: 1, chance: 12}
+      - {material: GOLDEN_APPLE, amount: 6-10, chance: 90}
+      - {material: COOKED_BEEF, amount: 16-32, chance: 70}
+      - {material: EXPERIENCE_BOTTLE, amount: 32-64, chance: 70}
+      - {material: TNT, amount: 4-10, chance: 40}
+      - {nexo: glacial_shard, amount: 2-4, chance: 35}
+      - {nexo: astral_crystal, amount: 2-3, chance: 30}
+      - {material: ECHO_SHARD, amount: 2-4, chance: 30}
+      - {material: NETHERITE_INGOT, amount: 1-2, chance: 22}
+      - {material: ENCHANTED_GOLDEN_APPLE, amount: 1-2, chance: 18}
+      - {crate-key: finality, amount: 1, chance: 18}
+      - {crate-key: relic, amount: 1, chance: 7}
+      - {class-item: roll, amount: 1, chance: 12}
+      - {class-item: reset, amount: 1, chance: 6}
+      - {class-item: upgrade, upgrade-chance: 60-90, amount: 1, chance: 5}
+      - {voucher: astral_voucher, amount: 1, chance: 3}
+      - {class-item: extra, amount: 1, chance: 0.1}
+  # JACKPOT chest (rare - replaces one Bone Coffer)
+  jackpot:
+    min-items: 7
+    entries:
+      - {material: ENCHANTED_GOLDEN_APPLE, amount: 2-4, chance: 80}
+      - {material: NETHERITE_INGOT, amount: 2-4, chance: 70}
+      - {material: EXPERIENCE_BOTTLE, amount: 64, chance: 80}
+      - {material: GOLDEN_APPLE, amount: 12-16, chance: 70}
+      - {material: TNT, amount: 8-16, chance: 50}
+      - {nexo: glacial_shard, amount: 4-8, chance: 60}
+      - {nexo: astral_crystal, amount: 3-6, chance: 60}
+      - {material: ECHO_SHARD, amount: 4-8, chance: 50}
+      - {crate-key: finality, amount: 2-3, chance: 60}
+      - {crate-key: relic, amount: 1-2, chance: 30}
+      - {class-item: roll, amount: 1-2, chance: 50}
+      - {class-item: reset, amount: 1, chance: 30}
+      - {class-item: upgrade, upgrade-chance: 70-100, amount: 1, chance: 30}
+      - {voucher: astral_voucher, amount: 1, chance: 20}
+      - {class-item: extra, amount: 1, chance: 0.1}
