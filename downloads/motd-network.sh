@@ -8,12 +8,12 @@ import re, sys, shutil, time
 d = sys.argv[1]; ts = time.strftime('%Y%m%d-%H%M%S')
 MOTDS = {
     'main.conf': (
-        '                   <dark_gray><bold>▬▬▬</bold></dark_gray> <gradient:#FFE08A:#FFAA00:#FF7A00><bold>FINALITY</bold></gradient> <dark_gray><bold>▬▬▬</bold></dark_gray>',
-        '            <white>finalitymc.org</white>  <dark_gray>|</dark_gray>  <gold>EU · 1.21.11</gold>',
+        '               <dark_gray><st>          </st></dark_gray> <gradient:#FFE08A:#FFAA00:#FF7A00><bold>FINALITY</bold></gradient> <dark_gray><st>          </st></dark_gray>',
+        '              <gold>SpearMace</gold>  <dark_gray>•</dark_gray>  <aqua>Diamond SMP</aqua>  <dark_gray>•</dark_gray>  <red>FFA</red>',
     ),
     'extra-configs/ffa.conf': (
-        '               <dark_gray><bold>▬▬▬</bold></dark_gray> <gradient:#FF8A8A:#FF3B3B:#B30000><bold>FINALITY FFA</bold></gradient> <dark_gray><bold>▬▬▬</bold></dark_gray>',
-        '            <white>finalitymc.org</white>  <dark_gray>|</dark_gray>  <red>EU · 1.21.11</red>',
+        '           <dark_gray><st>          </st></dark_gray> <gradient:#FF8A8A:#FF3B3B:#B30000><bold>FINALITY FFA</bold></gradient> <dark_gray><st>          </st></dark_gray>',
+        '              <red>FFA</red>  <dark_gray>•</dark_gray>  <gold>SpearMace</gold>  <dark_gray>•</dark_gray>  <aqua>Diamond SMP</aqua>',
     ),
 }
 def block_span(s):
