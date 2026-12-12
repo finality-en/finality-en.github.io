@@ -10,6 +10,15 @@
     armor-wear-per-hit: 1        # near him, each hit costs every armour piece at most 1 durability (like a normal PvP hit)
     minion-kill-rewards: ['coins give {player} 25']   # every minion (guards, withered, archers, mites)
     minion-kill-message: '&6+25 coins'
+    minion-kill-chat: '&a+25 coins &7for killing one of the &fGrave Lord''s &7minions'
+    apple-sickness:              # eat a golden apple near him -> can't eat another for a while + Nausea/Hunger
+      enabled: true
+      cooldown-seconds: 15
+      enchanted-cooldown-seconds: 30
+      nausea-seconds: 5
+      hunger-seconds: 10
+      hunger-level: 2
+      message: '&2&lAPPLE SICKNESS &7- no more golden apples for &f{s}s'
     crowd:                       # so 20 players can't just melt him
       free-players: 10           # past this many players near him his abilities come faster (up to x2 at 20)
       crowd-smash-players: 6     # this many within smash range -> instant Grave Smash
@@ -25,7 +34,7 @@
     max-damage-per-hit: 30
     mace: no-smash
     mace-max-damage: 9
-    leash-radius: 20
+    leash-radius: 50
     idle-despawn-seconds: 300
     idle-range: 48
     ability-interval-ticks: 45-75
