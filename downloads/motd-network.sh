@@ -8,11 +8,11 @@ import re, sys, shutil, time
 d = sys.argv[1]; ts = time.strftime('%Y%m%d-%H%M%S')
 MOTDS = {
     'main.conf': (
-        '           <dark_gray><st>        </st></dark_gray> <gradient:#FFE08A:#FFAA00:#FF7A00><bold>FINALITY NETWORK</bold></gradient> <dark_gray><st>        </st></dark_gray>',
+        '           <dark_gray><st>        </st></dark_gray> <#6EE7FF><bold>FINALITY NETWORK</bold></#6EE7FF> <dark_gray><st>        </st></dark_gray>',
         '           <gold>ꜱᴘᴇᴀʀᴍᴀᴄᴇ</gold>  <dark_gray>•</dark_gray>  <aqua>ᴅɪᴀᴍᴏɴᴅ ꜱᴍᴘ</aqua>  <dark_gray>•</dark_gray>  <red>ꜰꜰᴀ</red>',
     ),
     'extra-configs/ffa.conf': (
-        '               <dark_gray><st>        </st></dark_gray> <gradient:#FF8A8A:#FF3B3B:#B30000><bold>FINALITY FFA</bold></gradient> <dark_gray><st>        </st></dark_gray>',
+        '               <dark_gray><st>        </st></dark_gray> <#FF5555><bold>FINALITY FFA</bold></#FF5555> <dark_gray><st>        </st></dark_gray>',
         '              <red>/ᴅᴜᴇʟ</red>  <dark_gray>•</dark_gray>  <gray>ᴋɪᴛꜱ</gray>  <dark_gray>•</dark_gray>  <yellow>ʀᴀɴᴋᴇᴅ ᴇʟᴏ</yellow>',
     ),
 }
