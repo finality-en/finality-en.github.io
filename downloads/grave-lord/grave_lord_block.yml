@@ -5,33 +5,43 @@
   grave_lord:
     display-name: '&f&lGrave Lord'
     icon: SKELETON_SKULL
-    pvp: true                    # keeps the warzone PvP toggle out of it (he lives in the pit, not the warzone)
+    pvp: false                   # like the Evil Elf: warzone PvP goes OFF while he's alive (even on a manual /fboss spawn)
+    no-knockback: true           # he, his arrows and his minions never push players
     spawn: {world: world, x: -13.98, y: 50, z: 125.54}
     health: 3000
-    scale: 2.2
+    scale: 1.0                   # normal-sized skeleton (doesn't get stuck)
     movement-speed: 0.28
     knockback-resistance: 1.0
     invulnerability-ticks: 10
     max-damage-per-hit: 30
     mace: no-smash
     mace-max-damage: 9
-    leash-radius: 30
+    leash-radius: 20
     idle-despawn-seconds: 300
     idle-range: 48
     ability-interval-ticks: 60-95
     phases: [50]
-    melee: {damage: 13, reach: 3.0, cooldown-ticks: 22, knockback: 0.6}
+    melee: {damage: 12, reach: 2.8, cooldown-ticks: 20, knockback: 0}
     enrage: {at-percent: 25, damage-multiplier: 1.3, speed-bonus: 0.2, ability-interval-ticks: 40-65}
     abilities:
-      bone-prison: {weight: 22, seconds: 3}
-      raise-dead: {weight: 22, count: 3, max-alive: 8, phase-bonus: 3, archer-health: 24, guard-health: 36}
+      bone-prison: {weight: 22, seconds: 6, mites: 3, mite-health: 6, mite-speed: 0.32, mite-reach: 2.3, poison-seconds: 4, poison-level: 2}
+      grave-archers:             # 8-12 skeletons rise evenly around the pit edge, bow-spam for a few seconds, then crumble
+        weight: 16
+        cooldown-ticks: 500
+        center: {x: -12.24, y: 50, z: 126.53}
+        radius: 10
+        count: 8-12
+        seconds: 4
+        shot-interval-ticks: 10
+        damage: 4
+        health: 20
+      raise-dead: {weight: 18, count: 3, max-alive: 8, phase-bonus: 3, guard-health: 36}
       bone-spikes: {weight: 20, damage: 9, radius: 2.0, warning-ticks: 25, max-targets: 6}
-      grave-slam: {weight: 18, damage: 11, radius: 6, push: 1.2}
-      bone-volley: {weight: 18, damage: 6}
+      grave-slam: {weight: 14, damage: 11, radius: 5}
     sidebar: {title: '&f&lGRAVE LORD', range: 64}
     bossbar: {text: '{name} &8| &f{hp}&7/&f{max} ❤'}
     messages:
-      spawn: '{name} &7has risen from the &8pit&7! Bring a team of &f5-10&7.'
+      spawn: '{name} &7has risen from the &8pit&7! &aPvP is OFF&7 in the warzone until he falls. Bring a team of &f5-10&7.'
       spawn-title: '&f&lGRAVE LORD'
       spawn-subtitle: '&7has risen from the pit'
       enrage: '{name} &c&lis ENRAGED!'
@@ -50,7 +60,7 @@
         skipped: '&7Not enough players online - the &fGrave Lord &7stays buried this time.'
       discord:
         timer-template: "# 💀 The Grave Lord\n{status}\n-# {schedule}"
-        spawn-boss: "💀 **THE GRAVE LORD HAS RISEN!**\nHe's in the **pit** - bring a team of 5-10. Bone prisons, the risen dead and a **2%** shot at **Marrowfang**."
+        spawn-boss: "💀 **THE GRAVE LORD HAS RISEN!**\nHe's in the **pit** - PvP is **OFF** in the warzone until he falls. Bring a team of 5-10. Bone prisons, the risen dead and a **2%** shot at **Marrowfang**."
         spawn-chat: "💀 **The Grave Lord has risen in the pit!**"
         kill-boss: "🦴 **THE GRAVE LORD HAS FALLEN!**"
         kill-boss-footer: "Loot chests are up in the pit for 75 seconds!"
