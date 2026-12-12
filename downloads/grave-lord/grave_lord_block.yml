@@ -8,11 +8,12 @@
     pvp: false                   # like the Evil Elf: warzone PvP goes OFF while he's alive (even on a manual /fboss spawn)
     no-knockback: true           # he, his arrows and his minions never push players
     armor-wear-per-hit: 1        # near him, each hit costs every armour piece at most 1 durability (like a normal PvP hit)
-    minion-kill-rewards: ['coins give {player} 25']   # every minion (guards, withered, archers, mites)
-    minion-kill-message: '&6+25 coins'
-    minion-kill-chat: '&a+25 coins &7for killing one of the &fGrave Lord''s &7minions'
+    minion-kill-rewards: ['coins give {player} 5']   # every minion (guards, withered, archers, mites)
+    minion-kill-message: '&6+5 coins'
+    minion-kill-chat: '&a+5 coins &7for killing one of the &fGrave Lord''s &7minions'
     apple-sickness:              # eat a golden apple near him -> can't eat another for a while + Nausea/Hunger
       enabled: true
+      chance: 50                 # % of golden apples that make you sick
       cooldown-seconds: 15
       enchanted-cooldown-seconds: 30
       nausea-seconds: 5
