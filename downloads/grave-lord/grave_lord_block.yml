@@ -8,6 +8,8 @@
     pvp: false                   # like the Evil Elf: warzone PvP goes OFF while he's alive (even on a manual /fboss spawn)
     no-knockback: true           # he, his arrows and his minions never push players
     armor-wear-per-hit: 1        # near him, each hit costs every armour piece at most 1 durability (like a normal PvP hit)
+    minion-kill-rewards: ['coins give {player} 25']   # every minion (guards, withered, archers, mites)
+    minion-kill-message: '&6+25 coins'
     crowd:                       # so 20 players can't just melt him
       free-players: 10           # past this many players near him his abilities come faster (up to x2 at 20)
       crowd-smash-players: 6     # this many within smash range -> instant Grave Smash
