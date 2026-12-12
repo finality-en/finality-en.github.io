@@ -8,12 +8,12 @@ import re, sys, shutil, time
 d = sys.argv[1]; ts = time.strftime('%Y%m%d-%H%M%S')
 MOTDS = {
     'main.conf': (
-        '                <gradient:#6EE7FF:#4F7BFF><bold>❄ FINALITY NETWORK ❄</bold></gradient>',
-        '  <gray>1.21.11 <dark_gray>◆</dark_gray> <gold><bold>SPEARMACE</bold></gold><dark_gray>|</dark_gray><aqua><bold>DIAMOND</bold></aqua><dark_gray>|</dark_gray><red><bold>FFA</bold></red> <dark_gray>◆</dark_gray> EU',
+        '                <gradient:#FFFFFF:#6EE7FF:#4F7BFF><bold>❄ FINALITY NETWORK ❄</bold></gradient>',
+        '    <gold>SpearMace</gold> <dark_gray>•</dark_gray> <aqua>Diamond</aqua> <yellow>19 Dec</yellow> <dark_gray>•</dark_gray> <red>FFA</red> <dark_gray>•</dark_gray> <gray>1.21.11</gray>',
     ),
     'extra-configs/ffa.conf': (
-        '         <red><bold>⚔ FINALITY FFA</bold></red> <dark_gray>|</dark_gray> <gradient:#6EE7FF:#4F7BFF><bold>NETWORK ⚔</bold></gradient>',
-        '  <gray>1.21.11 <dark_gray>◆</dark_gray> <red><bold>FFA</bold></red><dark_gray>|</dark_gray><gold><bold>SPEARMACE</bold></gold><dark_gray>|</dark_gray><aqua><bold>DIAMOND</bold></aqua> <dark_gray>◆</dark_gray> EU',
+        '                   <gradient:#FF8A8A:#FF3B3B:#B30000><bold>⚔ FINALITY FFA ⚔</bold></gradient>',
+        '     <gray>Ranked</gray> <red>FFA</red> <dark_gray>•</dark_gray> <yellow>ELO</yellow> <dark_gray>•</dark_gray> <gray>Kits</gray> <dark_gray>•</dark_gray> <aqua>Finality Network</aqua>',
     ),
 }
 def block_span(s):
