@@ -1,0 +1,34 @@
+# Finality fair pickup: /pickupreset [time] (default 60 seconds)
+# Pickup order normally follows who connected first. While fair mode is on, a player who just picked up
+# an item has to wait a moment before the next one, so drops rotate between everyone standing on them.
+options:
+	gap: 0.5 seconds
+
+command /pickupreset [<timespan>]:
+	permission: finality.pickupreset
+	permission message: &cYou don't have permission.
+	aliases: /fairpickup
+	trigger:
+		set {_t} to arg-1 ? 60 seconds
+		set {-fairpickup::until} to now
+		add {_t} to {-fairpickup::until}
+		clear {-fairpickup::last::*}
+		broadcast "&8&m                                            "
+		broadcast "&a&l✔ PICKUP PRIORITY RESET"
+		broadcast "&7Everyone has an equal chance to grab drops for the next &f%{_t}%&7!"
+		broadcast "&8&m                                            "
+		loop all players:
+			play sound "entity.experience_orb.pickup" with volume 0.6 and pitch 1.4 to loop-player
+		wait {_t}
+		if now is after {-fairpickup::until}:
+			broadcast "&7Fair pickup mode has ended."
+
+on pick up:
+	{-fairpickup::until} is set
+	now is before {-fairpickup::until}
+	set {_u} to uuid of player
+	if {-fairpickup::last::%{_u}%} is set:
+		if difference between now and {-fairpickup::last::%{_u}%} is less than {@gap}:
+			cancel event
+			stop
+	set {-fairpickup::last::%{_u}%} to now
