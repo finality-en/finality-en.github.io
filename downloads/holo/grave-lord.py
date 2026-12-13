@@ -38,7 +38,8 @@ STYLES = {
   "&b&l2% &fchance at &d&lMarrowfang Sword"]),
  # 3: blood & bone - near-solid dark panel, hex colours
  "3": (200, [
-  "{#FF3B3B>}&l☠ GRAVE LORD ☠{#FFD27F<}", "{#D9D9D9}The pit boss of {#5CE1FF}Diamond SMP", "{#D9D9D9}Next rise: {#FFD27F}%finalitybosses_next_grave_lord%", " ",
+  "{#FF3B3B>}&l☠ GRAVE LORD ☠{#FFD27F<}", "{#D9D9D9}The pit boss of {#5CE1FF}Diamond SMP", "{#D9D9D9}Next rise: {#FFD27F}%finalitybosses_next_grave_lord%",
+  "{#D9D9D9}Last winner: {#FFD700}%finalitybosses_last_grave_lord_winner%", " ",
   "{#FFFFFF}Bring a team {#BFBFBF}(5-10+ players)", "{#FF4D4D}PvP is OFF {#D9D9D9}in the warzone while he lives", " ",
   "{#FF4D4D}&lHIS ATTACKS",
   "{#FF4D4D}» {#FFFFFF}Iron Cage {#BFBFBF}- lava + Marrow Mites, kill them",
@@ -49,11 +50,7 @@ STYLES = {
   "{#FFC23D}&lREWARDS",
   "{#FFC23D}Top 3 damage {#D9D9D9}win reward vouchers {#BFBFBF}(relic + finality keys)",
   "{#D9D9D9}Loot chests for everyone + rare {#FFC23D}JACKPOT {#D9D9D9}chests",
-  "{#5CE1FF}2% {#D9D9D9}chance at {#FFFFFF}Marrowfang Sword", " ",
-  "{#FF3B3B}&lLAST WINNERS",
-  "{#FFD700}#1 {#FFFFFF}%finalitybosses_last_grave_lord_1_name% {#BFBFBF}- {#FF4D4D}%finalitybosses_last_grave_lord_1_damage% {#BFBFBF}dmg",
-  "{#D9D9D9}#2 {#FFFFFF}%finalitybosses_last_grave_lord_2_name% {#BFBFBF}- {#FF4D4D}%finalitybosses_last_grave_lord_2_damage% {#BFBFBF}dmg",
-  "{#CD7F32}#3 {#FFFFFF}%finalitybosses_last_grave_lord_3_name% {#BFBFBF}- {#FF4D4D}%finalitybosses_last_grave_lord_3_damage% {#BFBFBF}dmg"]),
+  "{#5CE1FF}2% {#D9D9D9}chance at {#FFFFFF}Marrowfang Sword"]),
 }
 if style not in STYLES: print("usage: grave-lord.py <1|2|3|restore>"); sys.exit(1)
 alpha, lines = STYLES[style]
