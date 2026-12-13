@@ -39,7 +39,7 @@ STYLES = {
  # 3: blood & bone - near-solid dark panel, hex colours
  "3": (200, [
   "{#FF3B3B>}&l☠ GRAVE LORD ☠{#FFD27F<}", "{#D9D9D9}The pit boss of {#5CE1FF}Diamond SMP", "{#D9D9D9}Next rise: {#FFD27F}%finalitybosses_next_grave_lord%",
-  "{#D9D9D9}Last winner: {#FFD700}%finalitybosses_last_grave_lord_winner%", " ",
+  "{#D9D9D9}Last winner: {#FFD700}%finalitybosses_last_grave_lord_1_name% {#BFBFBF}- {#FF4D4D}%finalitybosses_last_grave_lord_1_damage% {#BFBFBF}dmg", " ",
   "{#FFFFFF}Bring a team {#BFBFBF}(5-10+ players)", "{#FF4D4D}PvP is OFF {#D9D9D9}in the warzone while he lives", " ",
   "{#FF4D4D}&lHIS ATTACKS",
   "{#FF4D4D}» {#FFFFFF}Iron Cage {#BFBFBF}- lava + Marrow Mites, kill them",
