@@ -2,7 +2,7 @@
   emerald_netherite_helmet:
     material: LEATHER_HELMET
     name: '&#00EA2B&lEMERALD HELMET'
-    lore: ['&7Exclusive to the &#00EA2B&lEMERALD &7rank.', '&7Netherite-strength armour.']
+    lore: ['&7Exclusive to the &#00EA2B&lEMERALD &7rank.', '&7Netherite protection, &f1.5x &7durability.']
     enchants: {protection: 4, unbreaking: 3, mending: 1, respiration: 3, aqua_affinity: 1}
     attributes:
       - 'armor 3 add_number head'
@@ -15,7 +15,7 @@
   emerald_netherite_chestplate:
     material: LEATHER_CHESTPLATE
     name: '&#00EA2B&lEMERALD CHESTPLATE'
-    lore: ['&7Exclusive to the &#00EA2B&lEMERALD &7rank.', '&7Netherite-strength armour.']
+    lore: ['&7Exclusive to the &#00EA2B&lEMERALD &7rank.', '&7Netherite protection, &f1.5x &7durability.']
     enchants: {protection: 4, unbreaking: 3, mending: 1}
     attributes:
       - 'armor 8 add_number chest'
@@ -28,7 +28,7 @@
   emerald_netherite_pants:
     material: LEATHER_LEGGINGS
     name: '&#00EA2B&lEMERALD PANTS'
-    lore: ['&7Exclusive to the &#00EA2B&lEMERALD &7rank.', '&7Netherite-strength armour.']
+    lore: ['&7Exclusive to the &#00EA2B&lEMERALD &7rank.', '&7Netherite protection, &f1.5x &7durability.']
     enchants: {protection: 4, unbreaking: 3, mending: 1, swift_sneak: 3}
     attributes:
       - 'armor 6 add_number legs'
@@ -41,7 +41,7 @@
   emerald_netherite_boots:
     material: LEATHER_BOOTS
     name: '&#00EA2B&lEMERALD BOOTS'
-    lore: ['&7Exclusive to the &#00EA2B&lEMERALD &7rank.', '&7Netherite-strength armour.']
+    lore: ['&7Exclusive to the &#00EA2B&lEMERALD &7rank.', '&7Netherite protection, &f1.5x &7durability.']
     enchants: {protection: 4, unbreaking: 3, mending: 1, feather_falling: 4, depth_strider: 3, soul_speed: 3}
     attributes:
       - 'armor 3 add_number feet'
@@ -54,7 +54,7 @@
   obsidian_netherite_helmet:
     material: LEATHER_HELMET
     name: '&#955BCF&lOBSIDIAN HELMET'
-    lore: ['&7Exclusive to the &#955BCF&lOBSIDIAN &7rank.', '&7Netherite-strength armour.']
+    lore: ['&7Exclusive to the &#955BCF&lOBSIDIAN &7rank.', '&7Netherite protection, &f1.5x &7durability.']
     enchants: {protection: 4, unbreaking: 3, mending: 1, respiration: 3, aqua_affinity: 1}
     attributes:
       - 'armor 3 add_number head'
@@ -67,7 +67,7 @@
   obsidian_netherite_chestplate:
     material: LEATHER_CHESTPLATE
     name: '&#955BCF&lOBSIDIAN CHESTPLATE'
-    lore: ['&7Exclusive to the &#955BCF&lOBSIDIAN &7rank.', '&7Netherite-strength armour.']
+    lore: ['&7Exclusive to the &#955BCF&lOBSIDIAN &7rank.', '&7Netherite protection, &f1.5x &7durability.']
     enchants: {protection: 4, unbreaking: 3, mending: 1}
     attributes:
       - 'armor 8 add_number chest'
@@ -80,7 +80,7 @@
   obsidian_netherite_pants:
     material: LEATHER_LEGGINGS
     name: '&#955BCF&lOBSIDIAN PANTS'
-    lore: ['&7Exclusive to the &#955BCF&lOBSIDIAN &7rank.', '&7Netherite-strength armour.']
+    lore: ['&7Exclusive to the &#955BCF&lOBSIDIAN &7rank.', '&7Netherite protection, &f1.5x &7durability.']
     enchants: {protection: 4, unbreaking: 3, mending: 1, swift_sneak: 3}
     attributes:
       - 'armor 6 add_number legs'
@@ -93,7 +93,7 @@
   obsidian_netherite_boots:
     material: LEATHER_BOOTS
     name: '&#955BCF&lOBSIDIAN BOOTS'
-    lore: ['&7Exclusive to the &#955BCF&lOBSIDIAN &7rank.', '&7Netherite-strength armour.']
+    lore: ['&7Exclusive to the &#955BCF&lOBSIDIAN &7rank.', '&7Netherite protection, &f1.5x &7durability.']
     enchants: {protection: 4, unbreaking: 3, mending: 1, feather_falling: 4, depth_strider: 3, soul_speed: 3}
     attributes:
       - 'armor 3 add_number feet'
