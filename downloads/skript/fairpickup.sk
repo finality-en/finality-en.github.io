@@ -1,34 +1,33 @@
-# Finality fair pickup: /pickupreset [time] (default 60 seconds)
+# Finality fair pickup: /pickupreset [seconds] (default 60)
 # Pickup order normally follows who connected first. While fair mode is on, a player who just picked up
 # an item has to wait a moment before the next one, so drops rotate between everyone standing on them.
 options:
-	gap: 0.5 seconds
+	gap: 0.5
 
-command /pickupreset [<timespan>]:
+command /pickupreset [<integer=60>]:
 	permission: finality.pickupreset
-	permission message: &cYou don't have permission.
 	aliases: /fairpickup
 	trigger:
-		set {_t} to arg-1 ? 60 seconds
-		set {-fairpickup::until} to now
-		add {_t} to {-fairpickup::until}
+		set {_s} to arg-1
+		set {-fairpickup::until} to (unix timestamp of now) + {_s}
 		clear {-fairpickup::last::*}
 		broadcast "&8&m                                            "
 		broadcast "&a&l✔ PICKUP PRIORITY RESET"
-		broadcast "&7Everyone has an equal chance to grab drops for the next &f%{_t}%&7!"
+		broadcast "&7Everyone has an equal chance to grab drops for the next &f%{_s}% seconds&7!"
 		broadcast "&8&m                                            "
 		loop all players:
 			play sound "entity.experience_orb.pickup" with volume 0.6 and pitch 1.4 to loop-player
-		wait {_t}
-		if now is after {-fairpickup::until}:
+		wait "%{_s}% seconds" parsed as timespan
+		if (unix timestamp of now) >= {-fairpickup::until}:
 			broadcast "&7Fair pickup mode has ended."
 
 on pick up:
 	{-fairpickup::until} is set
-	now is before {-fairpickup::until}
+	(unix timestamp of now) < {-fairpickup::until}
 	set {_u} to uuid of player
+	set {_now} to unix timestamp of now
 	if {-fairpickup::last::%{_u}%} is set:
-		if difference between now and {-fairpickup::last::%{_u}%} is less than {@gap}:
+		if {_now} - {-fairpickup::last::%{_u}%} < {@gap}:
 			cancel event
 			stop
-	set {-fairpickup::last::%{_u}%} to now
+	set {-fairpickup::last::%{_u}%} to {_now}
