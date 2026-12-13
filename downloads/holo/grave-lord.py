@@ -49,7 +49,11 @@ STYLES = {
   "{#FFC23D}&lREWARDS",
   "{#FFC23D}Top 3 damage {#D9D9D9}win reward vouchers {#BFBFBF}(relic + finality keys)",
   "{#D9D9D9}Loot chests for everyone + rare {#FFC23D}JACKPOT {#D9D9D9}chests",
-  "{#5CE1FF}2% {#D9D9D9}chance at {#FFFFFF}Marrowfang Sword"]),
+  "{#5CE1FF}2% {#D9D9D9}chance at {#FFFFFF}Marrowfang Sword", " ",
+  "{#FF3B3B}&lLAST WINNERS",
+  "{#FFD700}#1 {#FFFFFF}%finalitybosses_last_grave_lord_1_name% {#BFBFBF}- {#FF4D4D}%finalitybosses_last_grave_lord_1_damage% {#BFBFBF}dmg",
+  "{#D9D9D9}#2 {#FFFFFF}%finalitybosses_last_grave_lord_2_name% {#BFBFBF}- {#FF4D4D}%finalitybosses_last_grave_lord_2_damage% {#BFBFBF}dmg",
+  "{#CD7F32}#3 {#FFFFFF}%finalitybosses_last_grave_lord_3_name% {#BFBFBF}- {#FF4D4D}%finalitybosses_last_grave_lord_3_damage% {#BFBFBF}dmg"]),
 }
 if style not in STYLES: print("usage: grave-lord.py <1|2|3|restore>"); sys.exit(1)
 alpha, lines = STYLES[style]
