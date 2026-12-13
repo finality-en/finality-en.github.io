@@ -1,0 +1,105 @@
+  # --- Emerald / Obsidian rank armour, NETHERITE tier (dyed leather) ---
+  emerald_netherite_helmet:
+    material: LEATHER_HELMET
+    name: '&#00EA2B&lEMERALD HELMET'
+    lore: ['&7Exclusive to the &#00EA2B&lEMERALD &7rank.', '&7Netherite-strength armour.']
+    enchants: {protection: 4, unbreaking: 3, mending: 1, respiration: 3, aqua_affinity: 1}
+    attributes:
+      - 'armor 3 add_number head'
+      - 'armor_toughness 3 add_number head'
+      - 'knockback_resistance 0.1 add_number head'
+    color: '#00FF2F'
+    max-damage: 611
+    repair-with: minecraft:netherite_ingot
+    fire-resistant: true
+  emerald_netherite_chestplate:
+    material: LEATHER_CHESTPLATE
+    name: '&#00EA2B&lEMERALD CHESTPLATE'
+    lore: ['&7Exclusive to the &#00EA2B&lEMERALD &7rank.', '&7Netherite-strength armour.']
+    enchants: {protection: 4, unbreaking: 3, mending: 1}
+    attributes:
+      - 'armor 8 add_number chest'
+      - 'armor_toughness 3 add_number chest'
+      - 'knockback_resistance 0.1 add_number chest'
+    color: '#00FF2F'
+    max-damage: 888
+    repair-with: minecraft:netherite_ingot
+    fire-resistant: true
+  emerald_netherite_pants:
+    material: LEATHER_LEGGINGS
+    name: '&#00EA2B&lEMERALD PANTS'
+    lore: ['&7Exclusive to the &#00EA2B&lEMERALD &7rank.', '&7Netherite-strength armour.']
+    enchants: {protection: 4, unbreaking: 3, mending: 1, swift_sneak: 3}
+    attributes:
+      - 'armor 6 add_number legs'
+      - 'armor_toughness 3 add_number legs'
+      - 'knockback_resistance 0.1 add_number legs'
+    color: '#00FF2F'
+    max-damage: 833
+    repair-with: minecraft:netherite_ingot
+    fire-resistant: true
+  emerald_netherite_boots:
+    material: LEATHER_BOOTS
+    name: '&#00EA2B&lEMERALD BOOTS'
+    lore: ['&7Exclusive to the &#00EA2B&lEMERALD &7rank.', '&7Netherite-strength armour.']
+    enchants: {protection: 4, unbreaking: 3, mending: 1, feather_falling: 4, depth_strider: 3, soul_speed: 3}
+    attributes:
+      - 'armor 3 add_number feet'
+      - 'armor_toughness 3 add_number feet'
+      - 'knockback_resistance 0.1 add_number feet'
+    color: '#00FF2F'
+    max-damage: 722
+    repair-with: minecraft:netherite_ingot
+    fire-resistant: true
+  obsidian_netherite_helmet:
+    material: LEATHER_HELMET
+    name: '&#955BCF&lOBSIDIAN HELMET'
+    lore: ['&7Exclusive to the &#955BCF&lOBSIDIAN &7rank.', '&7Netherite-strength armour.']
+    enchants: {protection: 4, unbreaking: 3, mending: 1, respiration: 3, aqua_affinity: 1}
+    attributes:
+      - 'armor 3 add_number head'
+      - 'armor_toughness 3 add_number head'
+      - 'knockback_resistance 0.1 add_number head'
+    color: '#A263E1'
+    max-damage: 611
+    repair-with: minecraft:netherite_ingot
+    fire-resistant: true
+  obsidian_netherite_chestplate:
+    material: LEATHER_CHESTPLATE
+    name: '&#955BCF&lOBSIDIAN CHESTPLATE'
+    lore: ['&7Exclusive to the &#955BCF&lOBSIDIAN &7rank.', '&7Netherite-strength armour.']
+    enchants: {protection: 4, unbreaking: 3, mending: 1}
+    attributes:
+      - 'armor 8 add_number chest'
+      - 'armor_toughness 3 add_number chest'
+      - 'knockback_resistance 0.1 add_number chest'
+    color: '#A263E1'
+    max-damage: 888
+    repair-with: minecraft:netherite_ingot
+    fire-resistant: true
+  obsidian_netherite_pants:
+    material: LEATHER_LEGGINGS
+    name: '&#955BCF&lOBSIDIAN PANTS'
+    lore: ['&7Exclusive to the &#955BCF&lOBSIDIAN &7rank.', '&7Netherite-strength armour.']
+    enchants: {protection: 4, unbreaking: 3, mending: 1, swift_sneak: 3}
+    attributes:
+      - 'armor 6 add_number legs'
+      - 'armor_toughness 3 add_number legs'
+      - 'knockback_resistance 0.1 add_number legs'
+    color: '#A263E1'
+    max-damage: 833
+    repair-with: minecraft:netherite_ingot
+    fire-resistant: true
+  obsidian_netherite_boots:
+    material: LEATHER_BOOTS
+    name: '&#955BCF&lOBSIDIAN BOOTS'
+    lore: ['&7Exclusive to the &#955BCF&lOBSIDIAN &7rank.', '&7Netherite-strength armour.']
+    enchants: {protection: 4, unbreaking: 3, mending: 1, feather_falling: 4, depth_strider: 3, soul_speed: 3}
+    attributes:
+      - 'armor 3 add_number feet'
+      - 'armor_toughness 3 add_number feet'
+      - 'knockback_resistance 0.1 add_number feet'
+    color: '#A263E1'
+    max-damage: 722
+    repair-with: minecraft:netherite_ingot
+    fire-resistant: true
