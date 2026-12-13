@@ -1,0 +1,97 @@
+  # --- Emerald / Obsidian rank armour (diamond-strength dyed leather) ---
+  emerald_helmet:
+    material: LEATHER_HELMET
+    name: '&#00EA2B&lEMERALD HELMET'
+    lore: ['&7Exclusive to the &#00EA2B&lEMERALD &7rank.', '&7Diamond-strength armour.']
+    enchants: {protection: 4, unbreaking: 3, mending: 1, respiration: 3, aqua_affinity: 1}
+    attributes:
+      - 'armor 3 add_number head'
+      - 'armor_toughness 2 add_number head'
+    color: '#00FF2F'
+    max-damage: 363
+    repair-with: minecraft:diamond
+    fire-resistant: false
+  emerald_chestplate:
+    material: LEATHER_CHESTPLATE
+    name: '&#00EA2B&lEMERALD CHESTPLATE'
+    lore: ['&7Exclusive to the &#00EA2B&lEMERALD &7rank.', '&7Diamond-strength armour.']
+    enchants: {protection: 4, unbreaking: 3, mending: 1}
+    attributes:
+      - 'armor 8 add_number chest'
+      - 'armor_toughness 2 add_number chest'
+    color: '#00FF2F'
+    max-damage: 528
+    repair-with: minecraft:diamond
+    fire-resistant: false
+  emerald_pants:
+    material: LEATHER_LEGGINGS
+    name: '&#00EA2B&lEMERALD PANTS'
+    lore: ['&7Exclusive to the &#00EA2B&lEMERALD &7rank.', '&7Diamond-strength armour.']
+    enchants: {protection: 4, unbreaking: 3, mending: 1, swift_sneak: 3}
+    attributes:
+      - 'armor 6 add_number legs'
+      - 'armor_toughness 2 add_number legs'
+    color: '#00FF2F'
+    max-damage: 495
+    repair-with: minecraft:diamond
+    fire-resistant: false
+  emerald_boots:
+    material: LEATHER_BOOTS
+    name: '&#00EA2B&lEMERALD BOOTS'
+    lore: ['&7Exclusive to the &#00EA2B&lEMERALD &7rank.', '&7Diamond-strength armour.']
+    enchants: {protection: 4, unbreaking: 3, mending: 1, feather_falling: 4, depth_strider: 3, soul_speed: 3}
+    attributes:
+      - 'armor 3 add_number feet'
+      - 'armor_toughness 2 add_number feet'
+    color: '#00FF2F'
+    max-damage: 429
+    repair-with: minecraft:diamond
+    fire-resistant: false
+  obsidian_helmet:
+    material: LEATHER_HELMET
+    name: '&#955BCF&lOBSIDIAN HELMET'
+    lore: ['&7Exclusive to the &#955BCF&lOBSIDIAN &7rank.', '&7Diamond-strength armour.']
+    enchants: {protection: 4, unbreaking: 3, mending: 1, respiration: 3, aqua_affinity: 1}
+    attributes:
+      - 'armor 3 add_number head'
+      - 'armor_toughness 2 add_number head'
+    color: '#A263E1'
+    max-damage: 363
+    repair-with: minecraft:diamond
+    fire-resistant: false
+  obsidian_chestplate:
+    material: LEATHER_CHESTPLATE
+    name: '&#955BCF&lOBSIDIAN CHESTPLATE'
+    lore: ['&7Exclusive to the &#955BCF&lOBSIDIAN &7rank.', '&7Diamond-strength armour.']
+    enchants: {protection: 4, unbreaking: 3, mending: 1}
+    attributes:
+      - 'armor 8 add_number chest'
+      - 'armor_toughness 2 add_number chest'
+    color: '#A263E1'
+    max-damage: 528
+    repair-with: minecraft:diamond
+    fire-resistant: false
+  obsidian_pants:
+    material: LEATHER_LEGGINGS
+    name: '&#955BCF&lOBSIDIAN PANTS'
+    lore: ['&7Exclusive to the &#955BCF&lOBSIDIAN &7rank.', '&7Diamond-strength armour.']
+    enchants: {protection: 4, unbreaking: 3, mending: 1, swift_sneak: 3}
+    attributes:
+      - 'armor 6 add_number legs'
+      - 'armor_toughness 2 add_number legs'
+    color: '#A263E1'
+    max-damage: 495
+    repair-with: minecraft:diamond
+    fire-resistant: false
+  obsidian_boots:
+    material: LEATHER_BOOTS
+    name: '&#955BCF&lOBSIDIAN BOOTS'
+    lore: ['&7Exclusive to the &#955BCF&lOBSIDIAN &7rank.', '&7Diamond-strength armour.']
+    enchants: {protection: 4, unbreaking: 3, mending: 1, feather_falling: 4, depth_strider: 3, soul_speed: 3}
+    attributes:
+      - 'armor 3 add_number feet'
+      - 'armor_toughness 2 add_number feet'
+    color: '#A263E1'
+    max-damage: 429
+    repair-with: minecraft:diamond
+    fire-resistant: false
