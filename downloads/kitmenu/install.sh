@@ -4,8 +4,8 @@ set -e
 V=/var/lib/pterodactyl/volumes/${1:?usage: install.sh <server volume id>}/plugins
 K=$(find $V/CMI -iname kits.yml | head -1); [ -n "$K" ] || { echo "CMI kits file not found"; exit 1; }
 W=/tmp/kitmenu-$1; rm -rf $W; mkdir -p $W
-curl -fsSL https://raw.githubusercontent.com/finality-en/finality-en.github.io/4084485/downloads/kitmenu/kitmenu-gen-3.tgz -o /tmp/kitmenu-gen.tgz
-echo "0bca8343124649f0a87fd77256fcf222b1df71de0d48bfd72fd275f258f90012  /tmp/kitmenu-gen.tgz" | sha256sum -c -
+curl -fsSL https://raw.githubusercontent.com/finality-en/finality-en.github.io/8140267/downloads/kitmenu/kitmenu-gen-4.tgz -o /tmp/kitmenu-gen.tgz
+echo "65eb22d0881859d8fb76fd77b146c6ee72bbb27d2b191c5f90a50789bc976088  /tmp/kitmenu-gen.tgz" | sha256sum -c -
 tar xzf /tmp/kitmenu-gen.tgz -C $W
 cp "$K" $W/kits.yml
 (cd $W/tools && npm install --silent --no-audit --no-fund >/dev/null && node generate.mjs)
