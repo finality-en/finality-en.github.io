@@ -1,0 +1,91 @@
+# ============================================================
+# No Instant Harming (Diamond SMP)
+# Harming potions (drink / splash / lingering, I + II) and tipped
+# arrows of Harming vanish the moment a player has them - nothing
+# is dropped. Villager trades for them are blocked, and they can't
+# be thrown or drunk. Always on. Toggle: /harmingcleanup on|off
+# ============================================================
+
+function isHarming(i: item) :: boolean:
+	if {_i} is air:
+		return false
+	set {_s} to "%full nbt compound of {_i}%"
+	if {_s} contains "minecraft:harming":
+		return true
+	if {_s} contains "minecraft:strong_harming":
+		return true
+	if {_s} contains "minecraft:instant_damage":
+		return true
+	return false
+
+function removeHarming(p: player):
+	if {harmingcleanup::off} is true:
+		stop
+	loop 41 times:
+		set {_slot} to loop-number - 1
+		set {_item} to slot {_slot} of {_p}
+		if isHarming({_item}) is true:
+			set slot {_slot} of {_p} to air
+			set {_gone} to true
+	if {_gone} is true:
+		send action bar "&cInstant Harming is disabled on Diamond SMP." to {_p}
+
+command /harmingcleanup [<text>]:
+	permission: spearcleanup.admin
+	trigger:
+		if arg-1 is "on":
+			delete {harmingcleanup::off}
+			send "&aHarming cleanup enabled."
+			loop all players:
+				removeHarming(loop-player)
+		else if arg-1 is "off":
+			set {harmingcleanup::off} to true
+			send "&cHarming cleanup disabled."
+		else:
+			if {harmingcleanup::off} is true:
+				send "&7Harming cleanup is &cOFF&7. Use /harmingcleanup on|off"
+			else:
+				send "&7Harming cleanup is &aON&7. Use /harmingcleanup on|off"
+
+# villager / wandering trader: can't take a Harming result
+on inventory click:
+	if {harmingcleanup::off} is not true:
+		if isHarming(event-item) is true:
+			cancel event
+			send action bar "&cInstant Harming is disabled on Diamond SMP." to player
+	wait 1 tick
+	removeHarming(player)
+
+# can't drink or throw one even for a moment
+on right click:
+	{harmingcleanup::off} is not true
+	isHarming(player's tool) is true
+	cancel event
+	removeHarming(player)
+
+on consume:
+	{harmingcleanup::off} is not true
+	isHarming(event-item) is true
+	cancel event
+	removeHarming(player)
+
+on pickup:
+	wait 1 tick
+	removeHarming(player)
+
+on inventory drag:
+	wait 1 tick
+	removeHarming(player)
+
+on join:
+	wait 1 tick
+	removeHarming(player)
+
+on respawn:
+	wait 1 tick
+	removeHarming(player)
+
+every 1 second:
+	{harmingcleanup::off} is not true
+	loop all players:
+		removeHarming(loop-player)
