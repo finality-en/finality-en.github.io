@@ -1,6 +1,6 @@
 # ============================================================
 # Helper mutes (Finality)
-#   /hmute <player> <minutes> [reason]  - mute for up to {@max} minutes
+#   /hmute <player> <time> [reason]     - e.g. 10m or 1h, up to {@max} minutes
 #   /hunmute <player>                   - only undoes a mute YOU made
 # Runs CMI's own mute, so mods see and can manage every mute.
 # Every helper mute is logged to plugins/Skript/logs/helper-mutes.log
@@ -9,16 +9,29 @@ options:
 	max: 60
 	prefix: &8[<##5DADE2>&lʜᴇʟᴘᴇʀ&8]
 
-command /hmute <offline player> <integer> [<text>]:
+command /hmute <offline player> <text> [<text>]:
 	permission: finality.helper.mute
 	aliases: /helpermute
-	usage: &c/hmute <player> <minutes> [reason]
+	usage: &c/hmute <player> <time, e.g. 10m or 1h> [reason]
 	trigger:
-		if arg-2 < 1:
-			send "{@prefix} &cMinutes must be 1 or more."
+		# time like 10m, 1h or just 10 (minutes)
+		set {_raw} to lowercase arg-2
+		set {_mult} to 1
+		if {_raw} ends with "h":
+			set {_mult} to 60
+			replace all "h" with "" in {_raw}
+		else if {_raw} ends with "m":
+			replace all "m" with "" in {_raw}
+		set {_n} to {_raw} parsed as integer
+		if {_n} is not set:
+			send "{@prefix} &cUse a time like &f10m &cor &f1h&c. Example: &f/hmute Steve 10m spam"
 			stop
-		if arg-2 > {@max}:
-			send "{@prefix} &cHelpers can mute for up to &f{@max} minutes&c. Ask a mod for anything longer."
+		set {_mins} to {_n} * {_mult}
+		if {_mins} < 1:
+			send "{@prefix} &cThe time must be at least &f1m&c."
+			stop
+		if {_mins} > {@max}:
+			send "{@prefix} &cHelpers can mute for up to &f{@max}m&c. Ask a mod for anything longer."
 			stop
 		if arg-1 is player:
 			send "{@prefix} &cYou can't mute yourself."
@@ -27,15 +40,19 @@ command /hmute <offline player> <integer> [<text>]:
 			if arg-1 has permission "finality.helper.mute" or "cmi.command.mute":
 				send "{@prefix} &cYou can't mute staff."
 				stop
+		set {_time} to "%{_mins}%m"
+		if {_mult} is 60:
+			set {_time} to "%{_n}%h"
 		set {_reason} to arg-3 ? "No reason given"
-		execute console command "cmi mute %arg-1% %arg-2%m %{_reason}%"
+		execute console command "cmi mute %arg-1% %{_mins}%m %{_reason}%"
 		set {hmute::%uuid of arg-1%} to uuid of player
-		log "%player% muted %arg-1% for %arg-2%m: %{_reason}%" to "helper-mutes"
-		send "{@prefix} &7Muted &f%arg-1% &7for &f%arg-2% min&7: &f%{_reason}%"
+		log "%player% muted %arg-1% for %{_time}%: %{_reason}%" to "helper-mutes"
+		set {_msg} to "{@prefix} &f%player% &7muted &f%arg-1% &7for &f%{_time}% &7for &f%{_reason}%"
+		send {_msg}
 		loop all players:
 			loop-player is not player
 			loop-player has permission "finality.helper.mute" or "cmi.command.mute"
-			send "{@prefix} &f%player% &7muted &f%arg-1% &7for &f%arg-2% min &8(%{_reason}%)" to loop-player
+			send {_msg} to loop-player
 
 command /hunmute <offline player>:
 	permission: finality.helper.mute
