@@ -7,7 +7,7 @@
 # ============================================================
 options:
 	max: 60
-	prefix: &8[&#5DADE2&lʜᴇʟᴘᴇʀ&8]
+	prefix: &8[<##5DADE2>&lʜᴇʟᴘᴇʀ&8]
 
 command /hmute <offline player> <integer> [<text>]:
 	permission: finality.helper.mute
