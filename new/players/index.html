@@ -25,12 +25,13 @@
 </div></section>
 <script src="../assets/a.js"></script>
 <script>
-let P=[],F={},W=[];const $=s=>document.querySelector(s),esc=FN.esc,kd=p=>p.d?p.k/p.d:p.k;
+let P=[],F={},W=[];const STAFF={parsleyjosh:"Admin",mxrcei:"Admin",yozinhoo:"Mod",numbnessyt:"Mod",jasekflare:"Mod",the_mocros:"Mod"};
+const rankOf=p=>{const s=STAFF[p.n.toLowerCase()];if(s)return s;return p.r&&!/^(owner|admin|mod|helper|default)$/i.test(p.r)?p.r:""};const $=s=>document.querySelector(s),esc=FN.esc,kd=p=>p.d?p.k/p.d:p.k;
 const show=n=>{const r=$("#res"),k=String(n||"").trim().toLowerCase();if(!k){r.innerHTML="";return}
   const p=P.find(x=>x.n.toLowerCase()===k),f=F[k];
   if(!p&&!f){const near=P.filter(x=>x.n.toLowerCase().includes(k)).slice(0,8);r.innerHTML='<div class="panel note">No player called <b>'+esc(n)+'</b>.'+(near.length?'<div class="pills" style="margin-top:12px">'+near.map(x=>'<a class="pill" href="#'+encodeURIComponent(x.n)+'">'+esc(x.n)+'</a>').join("")+'</div>':"")+'</div>';return}
   const u=(p||f[0]).u,nm=(p||f[0]).n,rank=p?P.slice().sort((a,b)=>b.k-a.k).indexOf(p)+1:0;
-  r.innerHTML='<div class="panel prof" style="margin-bottom:50px"><img src="'+FN.body(u)+'" alt="'+esc(nm)+'"><div><div class="pills">'+(p&&p.r&&p.r!=="Default"?'<span class="pill gold">'+esc(p.r)+'</span>':"")+(p&&p.t?'<span class="pill">Team '+esc(p.t)+'</span>':"")+(rank?'<span class="pill green">#'+rank+' in kills</span>':"")+'</div>'+
+  r.innerHTML='<div class="panel prof" style="margin-bottom:50px"><img src="'+FN.body(u)+'" alt="'+esc(nm)+'"><div><div class="pills">'+(p&&rankOf(p)?'<span class="pill '+(STAFF[p.n.toLowerCase()]?"red":"gold")+'">'+esc(rankOf(p))+'</span>':"")+(p&&p.t?'<span class="pill">Team '+esc(p.t)+'</span>':"")+(rank?'<span class="pill green">#'+rank+' in kills</span>':"")+'</div>'+
   '<h2>'+esc(nm)+'</h2>'+(p?'<div style="color:var(--mute)">Last seen '+(p.ls?FN.ago(p.ls*1000):"a while ago")+'</div><div class="kpis"><div><small>Kills</small><b>'+p.k+'</b></div><div><small>Deaths</small><b>'+p.d+'</b></div><div><small>K/D</small><b>'+kd(p).toFixed(2)+'</b></div><div><small>Best streak</small><b>'+p.bs+'</b></div></div>':'<div style="color:var(--mute)">No SMP stats yet.</div>')+
   (f?'<div class="kpis">'+f.map(x=>'<div><small>'+(x.w==="FFA"?"FFA":"FFA · "+esc(x.w))+' ELO</small><b>'+x.e+'</b></div>').join("")+'</div>':"")+'</div></div>';
   r.scrollIntoView({behavior:"smooth",block:"start"})};

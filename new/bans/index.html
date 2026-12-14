@@ -19,18 +19,36 @@
 </div></section>
 <section class="sec" style="padding-top:44px"><div class="w">
   <div class="nums" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:26px"><div class="r"><b id="k1">–</b><span>Players banned</span></div><div><b id="k2">–</b><span>Last 7 days</span></div><div><b id="k3">–</b><span>Ban waves</span></div></div>
+  <div class="tabs" id="tabs" style="margin:0 0 18px"></div>
   <div class="board" id="list"><div class="empty">Loading…</div></div>
   <p class="lead" style="margin-top:22px">Think you were banned by mistake? <a href="https://discord.gg/tmEXFTuJkz" style="color:var(--gold)" target="_blank" rel="noopener">Open a ticket in Discord</a>.</p>
 </div></section>
 <script src="../assets/a.js"></script>
 <script>
-let B=[];const ord=n=>n+(["th","st","nd","rd"][(n%100>10&&n%100<14)?0:n%10]||"th");
-const draw=()=>{const q=document.getElementById("q").value.trim().toLowerCase(),x=B.filter(b=>!q||b.n.toLowerCase().includes(q));
-  document.getElementById("list").innerHTML=x.length?x.map(b=>{const end=b.x&&b.x<Date.now();
-  return '<div><span class="n">'+FN.ago(b.t)+'</span><img src="'+FN.head(b.u,32)+'" alt="" loading="lazy"><span>'+FN.esc(b.n)+'<span class="sub">'+FN.esc(b.r||b.c||"Rule breaking")+(b.w?" · wave #"+b.w:"")+(b.o?" · "+ord(b.o)+" offence":"")+'</span></span>'+
-  '<span class="pill '+(end?"green":"red")+'">'+(end?"Ended":b.x?"Until "+FN.date(b.x):"Permanent")+'</span></div>'}).join(""):'<div class="empty">'+(q?"No bans match that name.":"No bans yet.")+'</div>'};
-FN.json("/data/bans.json").then(d=>{B=(d.bans||[]).sort((a,b)=>b.t-a.t);k1.textContent=B.length;k2.textContent=B.filter(b=>Date.now()-b.t<6048e5).length;k3.textContent=d.waves||0;draw()});
-document.getElementById("q").oninput=draw;
+let B=[],cur="All";const $=s=>document.querySelector(s),esc=FN.esc;
+const ord=n=>n+(["th","st","nd","rd"][(n%100>10&&n%100<14)?0:n%10]||"th");
+const CATS=[["Hacked client","#c8312b"],["Combat cheats","#d9611a"],["Movement cheats","#b8860b"],["X-Ray","#2f8fbf"],["ESP","#7b4fd1"],["Ban evasion","#5a6270"],["Screenshare tampering","#9c2b6b"],["Rule breaking","#3d7a3d"],["Cheating","#8a3b33"]];
+const clean=s=>String(s||"").replace(/§./g,"").trim();
+const cat=b=>{const r=clean(b.r).toLowerCase(),c=String(b.c||"").toLowerCase();
+  if(/alt\b|evasion/.test(r))return"Ban evasion";
+  if(/screenshare|defrag|erase/.test(r))return"Screenshare tampering";
+  if(c==="x-ray"||/x-?ray|ores/.test(r))return"X-Ray";
+  if(c==="esp"||/esp|base finding/.test(r))return"ESP";
+  if(c==="pvp"||/killaura|combat|badpackets/.test(r))return"Combat cheats";
+  if(c==="movement"||/movement|timer|boatfly|strafe|airplace|\bfly/.test(r))return"Movement cheats";
+  if(/hacked client|meteor|wurst|client/.test(r))return"Hacked client";
+  if(/rules/.test(r))return"Rule breaking";return"Cheating"};
+const col=k=>(CATS.find(x=>x[0]===k)||["","#555"])[1];
+const tabs=()=>{const n={};B.forEach(b=>n[b.k]=(n[b.k]||0)+1);
+  $("#tabs").innerHTML=[["All",B.length]].concat(CATS.filter(c=>n[c[0]]).map(c=>[c[0],n[c[0]]])).map(([k,v])=>'<button class="mc sm'+(k===cur?" on":"")+'" data-k="'+k+'">'+k+' <span style="opacity:.7">'+v+'</span></button>').join("")};
+const draw=()=>{const q=$("#q").value.trim().toLowerCase(),x=B.filter(b=>(cur==="All"||b.k===cur)&&(!q||b.n.toLowerCase().includes(q)));
+  $("#list").innerHTML=x.length?x.map(b=>{const end=b.x&&b.x<Date.now();
+  return '<div><span class="n">'+FN.ago(b.t)+'</span><img src="'+FN.head(b.u,32)+'" alt="" loading="lazy"><span>'+esc(b.n)+' <span class="pill" style="background:'+col(b.k)+';font-size:11px;padding:2px 7px;margin-left:6px;vertical-align:2px">'+b.k+'</span><span class="sub">'+esc(clean(b.r)||"No reason given")+(b.w?" · wave #"+b.w:"")+(b.o?" · "+ord(b.o)+" offence":"")+'</span></span>'+
+  '<span class="pill '+(end?"green":"red")+'">'+(end?"Ended":b.x?"Until "+FN.date(b.x):"Permanent")+'</span></div>'}).join(""):'<div class="empty">'+(q?"No bans match that name.":"No bans in this category.")+'</div>'};
+FN.json("/data/bans.json").then(d=>{B=(d.bans||[]).map(b=>Object.assign(b,{k:cat(b)})).sort((a,b)=>b.t-a.t);
+  $("#k1").textContent=B.length;$("#k2").textContent=B.filter(b=>Date.now()-b.t<6048e5).length;$("#k3").textContent=d.waves||0;tabs();draw()});
+$("#q").oninput=draw;
+$("#tabs").onclick=e=>{const t=e.target.closest("[data-k]");if(!t)return;cur=t.dataset.k;tabs();draw()};
 </script>
 </body>
 </html>
