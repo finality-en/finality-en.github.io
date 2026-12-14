@@ -45,16 +45,11 @@ command /hmute <offline player> <text> [<text>]:
 			set {_time} to "%{_n}%h"
 		set {_reason} to arg-3 ? "No reason given"
 		# capital first letter
-		set {_reason} to "%uppercase first character of {_reason}%%subtext of {_reason} from characters 2 to length of {_reason}%"
+		set {_reason} to "%uppercase (first character of {_reason})%%subtext of {_reason} from characters 2 to (length of {_reason})%"
 		execute console command "cmi mute %arg-1% %{_mins}%m %{_reason}%"
 		set {hmute::%uuid of arg-1%} to uuid of player
 		log "%player% muted %arg-1% for %{_time}%: %{_reason}%" to "helper-mutes"
-		set {_msg} to "{@prefix} &f%player% &7muted &f%arg-1% &7for &f%{_time}% &7for &f%{_reason}%"
-		send {_msg}
-		loop all players:
-			loop-player is not player
-			loop-player has permission "finality.helper.mute" or "cmi.command.mute"
-			send {_msg} to loop-player
+		broadcast "{@prefix} &f%player% &7muted &f%arg-1% &7for &f%{_time}% &7for &f%{_reason}%"
 
 command /hunmute <offline player>:
 	permission: finality.helper.mute
