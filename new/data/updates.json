@@ -1,96 +1,147 @@
 {
-  "updates": [
+ "version": 2,
+ "updates": [
+  {
+   "id": "2026-12-14-combat",
+   "date": "2026-12-14",
+   "title": "Finality Combat Update",
+   "servers": [
+    "SpearMace",
+    "Diamond"
+   ],
+   "summary": "Bloodlust has been reworked: hit chains now lock onto one target and break when they hit you back, and kill stacks go up to double damage.",
+   "parts": [
     {
-      "id": "bloodlust-rework",
-      "date": "2026-12-14",
-      "title": "Bloodlust Rework",
-      "servers": ["SpearMace", "Diamond"],
-      "summary": "Hit chains now work on one target and break when they hit you back. Kill stacks are +20% each, up to double damage.",
-      "sections": [
-        { "title": "🩸 Hit Chains", "items": [
-          "Chains now work on ONE target: hit the same player 3 times in a row to start a chain",
-          "Each chain hit gives +10% damage for as long as you keep the combo going",
-          "Hitting a different player starts your chain again on them",
-          "If the player you're chaining hits you back, your chain breaks",
-          "Only real hits break it (melee or arrows); potions and poison don't",
-          "Hitting your teammates no longer builds a chain",
-          "Every chain hit still costs you ½ heart, so long combos come at a price"
-        ]},
-        { "title": "💀 Kill Stacks", "items": [
-          "Each kill gives +20% damage, up to a max of +100% (double damage)",
-          "Stacks last 15 seconds",
-          "Kills only count on players wearing full armour",
-          "Killing the same player again within 2 minutes, or killing a teammate, gives no stack"
-        ]}
-      ]
-    },
-    {
-      "id": "webwalker-cobwebs",
-      "date": "2026-12-13",
-      "title": "Smoother Webwalker & Cobweb Limit",
-      "servers": ["SpearMace", "Diamond"],
-      "summary": "Webwalker glides through webs smoothly and 10% faster, and cobweb spam in the warzone is limited.",
-      "sections": [
-        { "title": "🕸️ Webwalker", "items": [
-          "Walking through cobwebs is now smooth instead of jumpy",
-          "Webwalker is 10% faster in cobwebs (Level II stays 10% faster than Level I)"
-        ]},
-        { "title": "🕸️ Cobweb Limit", "items": [
-          "In the warzone you can place 3 cobwebs, then wait before placing more (10s on SpearMace, 5s on Diamond)",
-          "Your remaining cooldown shows on your action bar"
-        ]}
-      ]
-    },
-    {
-      "id": "network-upgrade",
-      "date": "2026-12-13",
-      "title": "Network Upgrade",
-      "servers": ["All servers"],
-      "summary": "A big behind-the-scenes networking upgrade for smoother, more responsive gameplay.",
-      "sections": [
-        { "title": "🚀 What's improved", "items": [
-          "Smoother, more responsive gameplay",
-          "Steadier connection, with fewer lag spikes and less rubber-banding",
-          "Better stability during busy fights and events",
-          "Faster world and chunk loading",
-          "Players further from our servers and on less stable connections should notice the biggest difference"
-        ]}
-      ]
-    },
-    {
-      "id": "bans-hub",
-      "date": "2026-12-13",
-      "title": "Network Bans & Banned Players in the Hub",
-      "servers": ["All servers"],
-      "summary": "Bans now apply across the whole network, and banned players can still hang out in the hub.",
-      "sections": [
-        { "title": "🔨 Bans", "items": [
-          "Bans now apply across the whole network: SpearMace, Diamond and FFA",
-          "Banned players can still join the hub instead of being kicked off completely",
-          "You'll see why you were banned and how long is left",
-          "Appeal on Discord or buy an unban straight from the hub",
-          "Once your ban ends or you're unbanned, you can play again straight away"
-        ]},
-        { "title": "🛡️ Anti-cheat", "items": [
-          "Joining the network is now smoother, with fewer interruptions when you log in",
-          "Our cheat detection has been upgraded across SpearMace, Diamond and FFA"
-        ]}
-      ]
-    },
-    {
-      "id": "boss-fixes",
-      "date": "2026-12-13",
-      "title": "Boss Fixes",
-      "servers": ["SpearMace", "Diamond"],
-      "summary": "Bosses no longer vanish when the warzone regenerates, and boss timers count down to the second.",
-      "sections": [
-        { "title": "👑 Bosses", "items": [
-          "Bosses no longer disappear when the warzone regenerates",
-          "Boss timers now count down to the second",
-          "Boss holograms show the last winner and their damage",
-          "Every boss now announces itself with its own name"
-        ]}
-      ]
+     "title": "Bloodlust Rework",
+     "summary": "Hit chains now work on one target and break when they hit you back. Kill stacks are +20% each, up to double damage.",
+     "servers": [
+      "SpearMace",
+      "Diamond"
+     ],
+     "sections": [
+      {
+       "title": "Hit Chains",
+       "items": [
+        "Chains now work on ONE target: hit the same player 3 times in a row to start a chain",
+        "Each chain hit gives +10% damage for as long as you keep the combo going",
+        "Hitting a different player starts your chain again on them",
+        "If the player you're chaining hits you back, your chain breaks",
+        "Only real hits break it (melee or arrows); potions and poison don't",
+        "Hitting your teammates no longer builds a chain",
+        "Every chain hit still costs you ½ heart, so long combos come at a price"
+       ]
+      },
+      {
+       "title": "Kill Stacks",
+       "items": [
+        "Each kill gives +20% damage, up to a max of +100% (double damage)",
+        "Stacks last 15 seconds",
+        "Kills only count on players wearing full armour",
+        "Killing the same player again within 2 minutes, or killing a teammate, gives no stack"
+       ]
+      }
+     ]
     }
-  ]
+   ]
+  },
+  {
+   "id": "2026-12-13-network",
+   "date": "2026-12-13",
+   "title": "Finality Network Update",
+   "servers": [
+    "All servers"
+   ],
+   "summary": "Network-wide bans, a big networking upgrade, smoother Webwalker, a warzone cobweb limit and boss fixes.",
+   "parts": [
+    {
+     "title": "Network Upgrade",
+     "summary": "A big behind-the-scenes networking upgrade for smoother, more responsive gameplay.",
+     "servers": [
+      "All servers"
+     ],
+     "sections": [
+      {
+       "title": "What's improved",
+       "items": [
+        "Smoother, more responsive gameplay",
+        "Steadier connection, with fewer lag spikes and less rubber-banding",
+        "Better stability during busy fights and events",
+        "Faster world and chunk loading",
+        "Players further from our servers and on less stable connections should notice the biggest difference"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Network Bans & Banned Players in the Hub",
+     "summary": "Bans now apply across the whole network, and banned players can still hang out in the hub.",
+     "servers": [
+      "All servers"
+     ],
+     "sections": [
+      {
+       "title": "Bans",
+       "items": [
+        "Bans now apply across the whole network: SpearMace, Diamond and FFA",
+        "Banned players can still join the hub instead of being kicked off completely",
+        "You'll see why you were banned and how long is left",
+        "Appeal on Discord or buy an unban straight from the hub",
+        "Once your ban ends or you're unbanned, you can play again straight away"
+       ]
+      },
+      {
+       "title": "Anti-cheat",
+       "items": [
+        "Joining the network is now smoother, with fewer interruptions when you log in",
+        "Our cheat detection has been upgraded across SpearMace, Diamond and FFA"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Smoother Webwalker & Cobweb Limit",
+     "summary": "Webwalker glides through webs smoothly and 10% faster, and cobweb spam in the warzone is limited.",
+     "servers": [
+      "SpearMace",
+      "Diamond"
+     ],
+     "sections": [
+      {
+       "title": "Webwalker",
+       "items": [
+        "Walking through cobwebs is now smooth instead of jumpy",
+        "Webwalker is 10% faster in cobwebs (Level II stays 10% faster than Level I)"
+       ]
+      },
+      {
+       "title": "Cobweb Limit",
+       "items": [
+        "In the warzone you can place 3 cobwebs, then wait before placing more (10s on SpearMace, 5s on Diamond)",
+        "Your remaining cooldown shows on your action bar"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Boss Fixes",
+     "summary": "Bosses no longer vanish when the warzone regenerates, and boss timers count down to the second.",
+     "servers": [
+      "SpearMace",
+      "Diamond"
+     ],
+     "sections": [
+      {
+       "title": "Bosses",
+       "items": [
+        "Bosses no longer disappear when the warzone regenerates",
+        "Boss timers now count down to the second",
+        "Boss holograms show the last winner and their damage",
+        "Every boss now announces itself with its own name"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
 }

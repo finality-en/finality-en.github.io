@@ -20,10 +20,12 @@
 <section class="sec" style="padding-top:44px"><div class="w" id="list"></div></section>
 <script src="../assets/a.js"></script>
 <script>
-let all=[],f="All";const L=document.getElementById("list"),T=document.getElementById("tabs");
-const draw=()=>{const x=all.filter(u=>f==="All"||u.servers.some(s=>s===f||s==="All servers"));
-  L.innerHTML=x.length?x.map(u=>'<article class="panel note" id="'+u.id+'"><span class="d">'+FN.date(Date.parse(u.date),1)+' · <em>'+u.servers.join(" · ")+'</em></span><h3>'+FN.esc(u.title)+'</h3><p>'+FN.esc(u.summary)+'</p>'+
-  u.sections.map(s=>'<h4>'+FN.esc(s.title.replace(/^[^A-Za-z0-9]+/,""))+'</h4><ul>'+s.items.map(i=>'<li>'+FN.esc(i)+'</li>').join("")+'</ul>').join("")+'</article>').join(""):'<div class="panel note">No updates for this server yet.</div>';
+let all=[],f="All";const L=document.getElementById("list"),T=document.getElementById("tabs"),esc=FN.esc;
+const srv=u=>{const s=[...new Set([...(u.servers||[]),...(u.parts||[]).flatMap(p=>p.servers||[])])];return s.includes("All servers")?["All servers"]:s};
+const secs=ss=>(ss||[]).map(s=>'<h5>'+esc(s.title)+'</h5><ul>'+s.items.map(i=>'<li>'+esc(i)+'</li>').join("")+'</ul>').join("");
+const draw=()=>{const x=all.filter(u=>f==="All"||srv(u).some(s=>s===f||s==="All servers"));
+  L.innerHTML=x.length?x.map(u=>'<article class="panel note" id="'+esc(u.id)+'"><span class="d">'+FN.date(Date.parse(u.date),1)+' · <em>'+srv(u).join(" · ")+'</em></span><h3>'+esc(u.title)+'</h3><p>'+esc(u.summary)+'</p>'+
+   (u.parts?(u.parts.length<2?'':'<nav class="toc">'+u.parts.map((p,i)=>'<a href="#'+esc(u.id)+'-'+i+'">'+esc(p.title)+'</a>').join("")+'</nav>')+u.parts.map((p,i)=>'<section class="part" id="'+esc(u.id)+'-'+i+'"><h4>'+esc(p.title)+'</h4>'+(p.summary?'<p class="ps">'+esc(p.summary)+'</p>':"")+secs(p.sections)+'</section>').join(""):secs(u.sections))+'</article>').join(""):'<div class="panel note">No updates for this server yet.</div>';
   if(location.hash){const e=document.getElementById(location.hash.slice(1));if(e)e.scrollIntoView()}};
 FN.json("../data/updates.json").then(d=>{all=d.updates;T.innerHTML=["All","SpearMace","Diamond","FFA"].map(s=>'<button class="mc sm'+(s==="All"?" on":"")+'" data-f="'+s+'">'+s+'</button>').join("");
   T.onclick=e=>{const b=e.target.closest("[data-f]");if(!b)return;f=b.dataset.f;T.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));draw()};draw()});
