@@ -3,117 +3,49 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Player Lookup &amp; Stats · Finality Network | FinalityMC.org</title>
-<meta name="description" content="Look up any Finality player: SMP kills, deaths, best streak, team and FFA ELO. Plus the top players on the Finality Minecraft network.">
+<title>Player Stats & Leaderboards · Finality Network | FinalityMC.org</title>
+<meta name="description" content="Look up any Finality player: SMP kills, deaths, K/D, best streak, team and FFA ELO, plus the season leaderboards.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://finalitymc.org/players/">
-<meta property="og:title" content="Finality Network · Player Lookup">
-<meta property="og:image" content="https://finalitymc.org/img/og-banner.jpg">
-<meta name="theme-color" content="#060b16">
+<meta property="og:title" content="Player Stats & Leaderboards · Finality Network"><meta property="og:image" content="https://finalitymc.org/new/img/temple.webp">
+<meta name="theme-color" content="#0c0d11">
 <link rel="icon" type="image/png" href="/img/finality-logo.png">
 <link rel="preconnect" href="https://mc-heads.net">
-<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/a.css">
 </head>
 <body data-page="players" data-root="/new/">
-<section class="page-head"><div class="wrap">
-  <span class="eyebrow">🔎 Stats</span>
-  <h1>Player lookup</h1>
-  <p>Search any player who has joined Finality to see their SMP and FFA stats.</p>
-  <form class="search" id="f" style="margin-top:20px;max-width:620px" autocomplete="off">
-    <input id="q" list="names" placeholder="Type a Minecraft name…" aria-label="Player name" spellcheck="false">
-    <datalist id="names"></datalist>
-    <button class="btn btn-primary">Search</button>
-  </form>
+<section class="banner"><div class="bg" style="background-image:url(../img/ffa.webp)"></div><div class="w">
+  <div class="kick">Stats</div><h1>Players</h1><p>Search anyone who has played on Finality to see their SMP and FFA stats.</p><form class="search" id="f" autocomplete="off"><input id="q" list="names" placeholder="Minecraft name…" aria-label="Player name" spellcheck="false"><datalist id="names"></datalist><button class="mc red">Search</button></form>
 </div></section>
-
-<section class="block" style="padding-top:8px"><div class="wrap" id="result"></div></section>
-
-<section class="block" style="padding-top:8px"><div class="wrap">
-  <div class="sec-head"><div><h2>Leaderboards</h2><p id="upd">SMP stats for this season.</p></div>
-    <div class="hero-actions" id="tabs" style="margin:0">
-      <button class="btn btn-sm btn-primary" data-s="k">Kills</button>
-      <button class="btn btn-sm" data-s="kd">K/D</button>
-      <button class="btn btn-sm" data-s="bs">Best streak</button>
-      <button class="btn btn-sm" data-s="elo">FFA ELO</button>
-    </div></div>
-  <div class="grid2" id="board"><div class="card empty">Loading…</div></div>
+<section class="sec" style="padding-top:44px"><div class="w">
+  <div id="res"></div>
+  <div class="head-row" style="margin-top:10px"><div><div class="kick" id="upd">This season</div><h2>Leaderboards</h2></div></div>
+  <div class="tabs" id="tabs" style="margin:0 0 20px"><button class="mc sm on" data-s="k">Kills</button><button class="mc sm" data-s="kd">K/D</button><button class="mc sm" data-s="bs">Best streak</button><button class="mc sm" data-s="elo">FFA ELO</button></div>
+  <div class="grid2" id="lb"><div class="board"><div class="empty">Loading…</div></div></div>
 </div></section>
-
-<script src="../assets/site.js"></script>
+<script src="../assets/a.js"></script>
 <script>
-(function () {
-  let P = [], F = {}, ffaWorlds = [];
-  const kd = (p) => (p.d ? p.k / p.d : p.k);
-  const fmtKd = (p) => kd(p).toFixed(2);
-
-  const show = (name) => {
-    const box = document.getElementById("result");
-    const key = String(name || "").trim().toLowerCase();
-    if (!key) { box.innerHTML = ""; return; }
-    const p = P.find((x) => x.n.toLowerCase() === key);
-    const f = F[key];
-    if (!p && !f) {
-      const near = P.filter((x) => x.n.toLowerCase().includes(key)).slice(0, 8);
-      box.innerHTML = '<div class="card empty">No player called <b>' + FN.esc(name) + '</b> found.' +
-        (near.length ? '<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center">' + near.map((x) => '<a class="pill ice" href="#' + encodeURIComponent(x.n) + '">' + FN.esc(x.n) + '</a>').join("") + '</div>' : "") + '</div>';
-      return;
-    }
-    const u = (p && p.u) || (f && f[0].u), n = (p && p.n) || (f && f[0].n);
-    const rankOf = p ? P.slice().sort((a, b) => b.k - a.k).indexOf(p) + 1 : 0;
-    box.innerHTML =
-      '<div class="card profile">' +
-      '<img class="body3d" src="' + FN.body(u) + '" alt="' + FN.esc(n) + ' skin" width="120" height="240" loading="lazy">' +
-      '<div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">' +
-      (p && p.r && p.r !== "Default" ? '<span class="pill ice">' + FN.esc(p.r) + '</span>' : "") +
-      (p && p.t ? '<span class="pill">Team ' + FN.esc(p.t) + '</span>' : "") +
-      (rankOf ? '<span class="pill green">#' + rankOf + ' in kills</span>' : "") + '</div>' +
-      '<h2>' + FN.esc(n) + '</h2>' +
-      (p ? '<div class="sub">Last seen ' + (p.ls ? FN.ago(p.ls * 1000) : "a while ago") + '</div>' +
-        '<div class="kpis"><div class="kpi"><small>Kills</small><b>' + p.k.toLocaleString() + '</b></div><div class="kpi"><small>Deaths</small><b>' + p.d.toLocaleString() + '</b></div>' +
-        '<div class="kpi"><small>K/D</small><b>' + fmtKd(p) + '</b></div><div class="kpi"><small>Best streak</small><b>' + p.bs + '</b></div></div>' : '<div class="sub">No SMP stats yet.</div>') +
-      (f ? '<h4 style="margin:18px 0 8px;color:var(--ice)">FFA</h4><div class="kpis">' + f.map((x) =>
-        '<div class="kpi"><small>' + FN.esc(x.world) + ' ELO</small><b>' + x.e + '</b><span class="sub">' + x.k + ' kills · ' + x.d + ' deaths</span></div>').join("") + '</div>' : "") +
-      '</div></div>';
-    box.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
-
-  const board = (s) => {
-    let rows;
-    if (s === "elo") {
-      const best = {};
-      ffaWorlds.forEach((w) => w.players.forEach((x) => { if (!best[x.u] || best[x.u].e < x.e) best[x.u] = Object.assign({ world: w.name }, x); }));
-      rows = Object.values(best).sort((a, b) => b.e - a.e).slice(0, 20).map((x) => [x, x.e, "ELO · " + x.world]);
-    } else {
-      const pool = s === "kd" ? P.filter((p) => p.k >= 25) : P;
-      const val = s === "kd" ? kd : (p) => p[s];
-      rows = pool.slice().sort((a, b) => val(b) - val(a)).slice(0, 20).map((p) => [p, s === "kd" ? fmtKd(p) : val(p).toLocaleString(), s === "kd" ? "K/D (25+ kills)" : s === "bs" ? "best streak" : "kills"]);
-    }
-    const half = Math.ceil(rows.length / 2);
-    const col = (list, off) => '<div class="list">' + list.map(([p, v, l], i) =>
-      '<a class="card row-card" href="#' + encodeURIComponent(p.n) + '" style="color:inherit"><span class="rank r' + (i + off + 1) + '">' + (i + off + 1) + '</span>' +
-      '<img class="head" src="' + FN.head(p.u, 64) + '" alt="" loading="lazy" width="38" height="38"><div><div class="name">' + FN.esc(p.n) + '</div><div class="sub">' + (p.t ? FN.esc(p.t) : "&nbsp;") + '</div></div>' +
-      '<div class="stat">' + v + '<small>' + l + '</small></div></a>').join("") + '</div>';
-    document.getElementById("board").innerHTML = rows.length ? col(rows.slice(0, half), 0) + col(rows.slice(half), half) : '<div class="card empty">No stats yet.</div>';
-  };
-
-  Promise.all([FN.json("/data/players.json"), FN.json("/data/ffa.json").catch(() => ({ worlds: [] }))]).then(([pd, fd]) => {
-    P = pd.players;
-    ffaWorlds = fd.worlds || [];
-    ffaWorlds.forEach((w) => w.players.forEach((x) => { const k = x.n.toLowerCase(); (F[k] = F[k] || []).push(Object.assign({ world: w.name }, x)); }));
-    document.getElementById("names").innerHTML = P.slice().sort((a, b) => b.k - a.k).slice(0, 300).map((p) => '<option value="' + FN.esc(p.n) + '">').join("");
-    if (pd.updated) document.getElementById("upd").textContent = "SMP stats for this season · updated " + FN.ago(pd.updated > 1e12 ? pd.updated : pd.updated * 1000) + ".";
-    board("k");
-    if (location.hash) show(decodeURIComponent(location.hash.slice(1)));
-  }).catch(() => { document.getElementById("board").innerHTML = '<div class="card empty">Couldn\'t load stats.</div>'; });
-
-  document.getElementById("f").addEventListener("submit", (e) => { e.preventDefault(); const v = document.getElementById("q").value.trim(); if (v) location.hash = encodeURIComponent(v); });
-  addEventListener("hashchange", () => show(decodeURIComponent(location.hash.slice(1))));
-  document.getElementById("tabs").addEventListener("click", (e) => {
-    const b = e.target.closest("[data-s]"); if (!b) return;
-    document.querySelectorAll("#tabs button").forEach((x) => x.classList.toggle("btn-primary", x === b));
-    board(b.dataset.s);
-  });
-})();
+let P=[],F={},W=[];const $=s=>document.querySelector(s),esc=FN.esc,kd=p=>p.d?p.k/p.d:p.k;
+const show=n=>{const r=$("#res"),k=String(n||"").trim().toLowerCase();if(!k){r.innerHTML="";return}
+  const p=P.find(x=>x.n.toLowerCase()===k),f=F[k];
+  if(!p&&!f){const near=P.filter(x=>x.n.toLowerCase().includes(k)).slice(0,8);r.innerHTML='<div class="panel note">No player called <b>'+esc(n)+'</b>.'+(near.length?'<div class="pills" style="margin-top:12px">'+near.map(x=>'<a class="pill" href="#'+encodeURIComponent(x.n)+'">'+esc(x.n)+'</a>').join("")+'</div>':"")+'</div>';return}
+  const u=(p||f[0]).u,nm=(p||f[0]).n,rank=p?P.slice().sort((a,b)=>b.k-a.k).indexOf(p)+1:0;
+  r.innerHTML='<div class="panel prof" style="margin-bottom:50px"><img src="'+FN.body(u)+'" alt="'+esc(nm)+'"><div><div class="pills">'+(p&&p.r&&p.r!=="Default"?'<span class="pill gold">'+esc(p.r)+'</span>':"")+(p&&p.t?'<span class="pill">Team '+esc(p.t)+'</span>':"")+(rank?'<span class="pill green">#'+rank+' in kills</span>':"")+'</div>'+
+  '<h2>'+esc(nm)+'</h2>'+(p?'<div style="color:var(--mute)">Last seen '+(p.ls?FN.ago(p.ls*1000):"a while ago")+'</div><div class="kpis"><div><small>Kills</small><b>'+p.k+'</b></div><div><small>Deaths</small><b>'+p.d+'</b></div><div><small>K/D</small><b>'+kd(p).toFixed(2)+'</b></div><div><small>Best streak</small><b>'+p.bs+'</b></div></div>':'<div style="color:var(--mute)">No SMP stats yet.</div>')+
+  (f?'<div class="kpis">'+f.map(x=>'<div><small>'+(x.w==="FFA"?"FFA":"FFA · "+esc(x.w))+' ELO</small><b>'+x.e+'</b></div>').join("")+'</div>':"")+'</div></div>';
+  r.scrollIntoView({behavior:"smooth",block:"start"})};
+const lb=s=>{let rows;if(s==="elo"){const b={};W.forEach(w=>w.players.forEach(x=>{if(!b[x.u]||b[x.u].e<x.e)b[x.u]=Object.assign({w:w.name},x)}));rows=Object.values(b).sort((a,c)=>c.e-a.e).slice(0,20).map(x=>[x,x.e+" ELO"])}
+  else{const pool=s==="kd"?P.filter(p=>p.k>=25):P,v=s==="kd"?kd:p=>p[s];rows=pool.slice().sort((a,c)=>v(c)-v(a)).slice(0,20).map(p=>[p,s==="kd"?kd(p).toFixed(2)+" K/D":s==="bs"?p.bs+" streak":p.k+" kills"])}
+  const col=(L,o)=>'<div class="board">'+L.map(([p,v],i)=>'<a href="#'+encodeURIComponent(p.n)+'"><span class="n g'+(i+o+1)+'">#'+(i+o+1)+'</span><img src="'+FN.head(p.u,32)+'" alt="" loading="lazy"><span>'+esc(p.n)+(p.t?'<span class="sub">'+esc(p.t)+'</span>':"")+'</span><span class="k">'+v+'</span></a>').join("")+'</div>';
+  $("#lb").innerHTML=col(rows.slice(0,10),0)+col(rows.slice(10),10)};
+Promise.all([FN.json("/data/players.json"),FN.json("/data/ffa.json").catch(()=>({worlds:[]}))]).then(([pd,fd])=>{P=pd.players;W=fd.worlds||[];
+  W.forEach(w=>w.players.forEach(x=>{const k=x.n.toLowerCase();(F[k]=F[k]||[]).push(Object.assign({w:w.name},x))}));
+  $("#names").innerHTML=P.slice().sort((a,b)=>b.k-a.k).slice(0,300).map(p=>'<option value="'+esc(p.n)+'">').join("");
+  if(pd.updated)$("#upd").textContent="This season · updated "+FN.ago(pd.updated>1e12?pd.updated:pd.updated*1000);
+  lb("k");if(location.hash)show(decodeURIComponent(location.hash.slice(1)))});
+$("#f").onsubmit=e=>{e.preventDefault();const v=$("#q").value.trim();if(v)location.hash=encodeURIComponent(v)};
+addEventListener("hashchange",()=>show(decodeURIComponent(location.hash.slice(1))));
+$("#tabs").onclick=e=>{const b=e.target.closest("[data-s]");if(!b)return;$("#tabs").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));lb(b.dataset.s)};
 </script>
 </body>
 </html>

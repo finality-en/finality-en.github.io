@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Staff · Finality Network | FinalityMC.org</title>
+<meta name="description" content="Meet the Finality staff team: the admins and moderators who run SpearMace SMP, Diamond SMP and FFA.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://finalitymc.org/staff/">
+<meta property="og:title" content="Staff · Finality Network"><meta property="og:image" content="https://finalitymc.org/new/img/temple.webp">
+<meta name="theme-color" content="#0c0d11">
+<link rel="icon" type="image/png" href="/img/finality-logo.png">
+<link rel="preconnect" href="https://mc-heads.net">
+<link rel="stylesheet" href="../assets/a.css">
+</head>
+<body data-page="staff" data-root="/new/">
+<section class="banner"><div class="bg" style="background-image:url(../img/ffa2.webp)"></div><div class="w">
+  <div class="kick">The team</div><h1>Staff</h1><p>The people keeping Finality fair and running. Need help? Open a ticket in our Discord rather than messaging staff directly.</p><div class="cta" style="justify-content:flex-start;margin-top:22px"><a class="mc blurple" href="https://discord.gg/tmEXFTuJkz" target="_blank" rel="noopener">Open a ticket</a></div>
+</div></section>
+<section class="sec" style="padding-top:50px"><div class="w">
+  <div class="rv"><h2>Admins</h2></div><div class="staff" id="admins"></div>
+  <div class="rv" style="margin-top:60px"><h2>Moderators</h2></div><div class="staff" id="mods"></div>
+</div></section>
+<script src="../assets/a.js"></script>
+<script>
+const S={admins:["parsleyjosh","mxrceI"],mods:["yozinhoo","NumbnessYT","JasekFlare","The_Mocros"]};
+const card=(n,r)=>'<a class="panel mem rv" href="../players/#'+encodeURIComponent(n)+'"><img src="'+FN.body(n)+'" alt="'+n+'" loading="lazy"><b>'+n+'</b><span class="rank '+r+'">'+(r==="admin"?"ADMIN":"MOD")+'</span></a>';
+document.getElementById("admins").innerHTML=S.admins.map(n=>card(n,"admin")).join("");
+document.getElementById("mods").innerHTML=S.mods.map(n=>card(n,"mod")).join("");
+FN.reveal();
+</script>
+</body>
+</html>

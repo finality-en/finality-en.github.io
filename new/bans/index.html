@@ -4,58 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ban List · Finality Network | FinalityMC.org</title>
-<meta name="description" content="The public ban list for the Finality Minecraft network. See who was banned for cheating, when, and how to appeal.">
+<meta name="description" content="The public ban list for the Finality Minecraft network. Cheaters are banned network-wide.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://finalitymc.org/bans/">
-<meta property="og:title" content="Finality Network · Ban List">
-<meta property="og:image" content="https://finalitymc.org/img/og-banner.jpg">
-<meta name="theme-color" content="#060b16">
+<meta property="og:title" content="Ban List · Finality Network"><meta property="og:image" content="https://finalitymc.org/new/img/temple.webp">
+<meta name="theme-color" content="#0c0d11">
 <link rel="icon" type="image/png" href="/img/finality-logo.png">
 <link rel="preconnect" href="https://mc-heads.net">
-<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/a.css">
 </head>
 <body data-page="bans" data-root="/new/">
-<section class="page-head"><div class="wrap">
-  <span class="eyebrow">🔨 Fair play</span>
-  <h1>Ban list</h1>
-  <p>Cheaters get removed. Bans apply across the whole network, and banned players can still visit the hub to appeal or buy an unban.</p>
-  <div class="grid4" style="margin-top:22px">
-    <div class="card kpi"><small>Players banned</small><b id="k-total">–</b></div>
-    <div class="card kpi"><small>Last 7 days</small><b id="k-week">–</b></div>
-    <div class="card kpi"><small>Ban waves</small><b id="k-waves">–</b></div>
-    <div class="card kpi"><small>Appeals</small><b><a href="https://discord.gg/tmEXFTuJkz" target="_blank" rel="noopener" style="font-size:17px">Open a ticket →</a></b></div>
-  </div>
+<section class="banner"><div class="bg" style="background-image:url(../img/koth.webp)"></div><div class="w">
+  <div class="kick">Fair play</div><h1>Ban list</h1><p>Cheaters get removed from the whole network. Banned players can still visit the hub to appeal or buy an unban.</p><div class="search"><input id="q" placeholder="Search a name…" aria-label="Search bans" spellcheck="false"></div>
 </div></section>
-<section class="block" style="padding-top:8px"><div class="wrap">
-  <div class="search" style="margin-bottom:16px;max-width:520px"><input id="q" placeholder="Search a name…" aria-label="Search bans" spellcheck="false"></div>
-  <div class="list" id="bans"><div class="card empty">Loading…</div></div>
+<section class="sec" style="padding-top:44px"><div class="w">
+  <div class="nums" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:26px"><div class="r"><b id="k1">–</b><span>Players banned</span></div><div><b id="k2">–</b><span>Last 7 days</span></div><div><b id="k3">–</b><span>Ban waves</span></div></div>
+  <div class="board" id="list"><div class="empty">Loading…</div></div>
+  <p class="lead" style="margin-top:22px">Think you were banned by mistake? <a href="https://discord.gg/tmEXFTuJkz" style="color:var(--gold)" target="_blank" rel="noopener">Open a ticket in Discord</a>.</p>
 </div></section>
-<script src="../assets/site.js"></script>
+<script src="../assets/a.js"></script>
 <script>
-(function () {
-  let B = [];
-  const ord = (n) => n + (["th", "st", "nd", "rd"][(n % 100 > 10 && n % 100 < 14) ? 0 : n % 10] || "th");
-  const draw = () => {
-    const q = document.getElementById("q").value.trim().toLowerCase();
-    const list = B.filter((b) => !q || b.n.toLowerCase().includes(q));
-    document.getElementById("bans").innerHTML = list.length ? list.map((b) => {
-      const ended = b.x && b.x < Date.now();
-      const status = ended ? '<span class="pill green">Ban ended</span>' : b.x ? '<span class="pill red">Until ' + FN.date(b.x) + '</span>' : '<span class="pill red">Permanent</span>';
-      return '<div class="card row-card"><img class="head" src="' + FN.head(b.u, 64) + '" alt="" loading="lazy" width="38" height="38">' +
-        '<div style="min-width:0"><div class="name">' + FN.esc(b.n) + '</div><div class="sub">' + FN.esc(b.r || b.c || "Rule breaking") +
-        (b.w ? ' · Wave #' + b.w : "") + (b.o ? ' · ' + ord(b.o) + ' offence' : "") + '</div></div>' +
-        '<div class="stat" style="font-weight:600">' + status + '<small>' + FN.ago(b.t) + '</small></div></div>';
-    }).join("") : '<div class="card empty">' + (q ? "No bans match that name." : "No bans yet.") + '</div>';
-  };
-  FN.json("/data/bans.json").then((d) => {
-    B = (d.bans || []).slice().sort((a, b) => b.t - a.t);
-    document.getElementById("k-total").textContent = B.length;
-    document.getElementById("k-week").textContent = B.filter((b) => Date.now() - b.t < 7 * 864e5).length;
-    document.getElementById("k-waves").textContent = d.waves || 0;
-    draw();
-  }).catch(() => { document.getElementById("bans").innerHTML = '<div class="card empty">Couldn\'t load bans.</div>'; });
-  document.getElementById("q").addEventListener("input", draw);
-})();
+let B=[];const ord=n=>n+(["th","st","nd","rd"][(n%100>10&&n%100<14)?0:n%10]||"th");
+const draw=()=>{const q=document.getElementById("q").value.trim().toLowerCase(),x=B.filter(b=>!q||b.n.toLowerCase().includes(q));
+  document.getElementById("list").innerHTML=x.length?x.map(b=>{const end=b.x&&b.x<Date.now();
+  return '<div><span class="n">'+FN.ago(b.t)+'</span><img src="'+FN.head(b.u,32)+'" alt="" loading="lazy"><span>'+FN.esc(b.n)+'<span class="sub">'+FN.esc(b.r||b.c||"Rule breaking")+(b.w?" · wave #"+b.w:"")+(b.o?" · "+ord(b.o)+" offence":"")+'</span></span>'+
+  '<span class="pill '+(end?"green":"red")+'">'+(end?"Ended":b.x?"Until "+FN.date(b.x):"Permanent")+'</span></div>'}).join(""):'<div class="empty">'+(q?"No bans match that name.":"No bans yet.")+'</div>'};
+FN.json("/data/bans.json").then(d=>{B=(d.bans||[]).sort((a,b)=>b.t-a.t);k1.textContent=B.length;k2.textContent=B.filter(b=>Date.now()-b.t<6048e5).length;k3.textContent=d.waves||0;draw()});
+document.getElementById("q").oninput=draw;
 </script>
 </body>
 </html>
