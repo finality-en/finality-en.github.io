@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0c0d11">
 <link rel="icon" type="image/png" href="/img/finality-logo.png">
-<link rel="preload" as="image" href="vid/spawn-poster.jpg">
+<link rel="preload" as="image" href="vid/spearmace-poster.jpg">
 <link rel="stylesheet" href="assets/a.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[
 {"@type":"Organization","@id":"https://finalitymc.org/#org","name":"Finality Network","alternateName":["Finality","FinalityMC","Finality SMP"],"url":"https://finalitymc.org/","logo":"https://finalitymc.org/img/finality-logo.png","sameAs":["https://discord.gg/tmEXFTuJkz","https://store.finalitymc.org/"]},
@@ -22,7 +22,7 @@
 <body data-page="home" data-root="/">
 
 <header class="hero">
-  <video class="bg" id="herovid" muted loop playsinline preload="none" poster="vid/spawn-poster.jpg" aria-hidden="true"></video>
+  <video class="bg hv" id="hvA" muted playsinline preload="none" poster="vid/spearmace-poster.jpg" aria-hidden="true"></video><video class="bg hv" id="hvB" muted playsinline preload="none" aria-hidden="true" style="opacity:0"></video>
   <div class="in">
     <h1 class="word">FINALITY</h1>
     <div class="tagline">SpearMace SMP · Diamond SMP · FFA</div>
@@ -30,7 +30,7 @@
     <div class="cta"><a class="mc" href="#servers"><img src="/img/items/netherite_sword.png" alt="">Pick a server</a><a class="mc blurple" href="https://discord.gg/tmEXFTuJkz" target="_blank" rel="noopener">Join Discord</a></div>
   </div>
   <div class="scroll">▼ scroll</div>
-  <div class="vidtag">Diamond SMP spawn</div>
+  <div class="vidtag" id="hvtag">SpearMace SMP</div>
 </header>
 
 <section class="words"><div class="w rv">
@@ -42,7 +42,7 @@
   <div class="rv"><div class="kick">Choose your fight</div><h2>Three servers. One IP.</h2><p class="lead">Log in to finalitymc.org and walk up to an NPC in the hub.</p></div>
   <div class="mgrid">
     <a class="mode sm rv" href="guide/">
-      <div class="art" style="background-image:url(img/spearmace-sm.webp)"></div>
+      <div class="art" style="background-image:url(img/spearmace-sm.webp)"><video muted loop playsinline preload="none" data-src="vid/spearmace-sm.mp4"></video></div>
       <span class="st"><i></i>Live</span>
       <div class="body"><h3>SpearMace SMP</h3>
       <p>Survival with spears, maces and custom gear. Raid bosses, KOTH and seasonal classes.</p>
@@ -50,7 +50,7 @@
       <span class="mc red">Play now</span></div>
     </a>
     <a class="mode dm rv" href="https://discord.gg/tmEXFTuJkz" target="_blank" rel="noopener">
-      <div class="art" style="background-image:url(img/diamond-sm.webp)"></div>
+      <div class="art" style="background-image:url(img/diamond-sm.webp)"><video muted loop playsinline preload="none" data-src="vid/diamond-sm.mp4"></video></div>
       <span class="st soon"><i></i>Opens Sat 19 Dec · 1pm UK</span>
       <div class="body"><h3>Diamond SMP</h3>
       <p>Diamond gear, no maces, no netherite armour. Pure skill PvP on a fresh map.</p>
@@ -58,7 +58,7 @@
       <span class="mc">Get notified</span></div>
     </a>
     <a class="mode ffa rv" href="/ffa/">
-      <div class="art" style="background-image:url(img/ffa-sm.webp)"></div>
+      <div class="art" style="background-image:url(img/ffa-sm.webp)"><video muted loop playsinline preload="none" data-src="vid/ffa2-sm.mp4"></video></div>
       <span class="st"><i></i>24/7</span>
       <div class="body"><h3>Finality FFA</h3>
       <p>No grinding. Spawn with a kit, fight, climb the ELO leaderboard. Type /ffa from anywhere.</p>
@@ -132,12 +132,20 @@
 <script>
 (function(){
 const $=s=>document.querySelector(s),esc=FN.esc;
-// videos: small file on phones, none when reduced motion is on, load only when visible
-const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
-const sm=innerWidth<760;
-const vids=[[$("#herovid"),sm?"vid/spawn-sm.mp4":"vid/spawn.mp4"],[$("#kothvid"),"vid/koth.mp4"]];
-if(!still){const vo=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()}),{threshold:.1});
-  vids.forEach(([v,s])=>{if(sm&&v.id==="kothvid")return;v.dataset.src=s;vo.observe(v)})}
+// videos: hero cycles the three servers; phones get the 1280 files; nothing autoplays with reduced motion
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches,sm=innerWidth<760;
+const HV=[["spearmace","SpearMace SMP"],["diamond","Diamond SMP spawn"],["ffa","Finality FFA"]].map(([n,l])=>({src:"vid/"+n+(sm?"-sm":"")+".mp4",poster:"vid/"+n+"-poster.jpg",label:l}));
+if(!still){let cur=$("#hvA"),nxt=$("#hvB"),i=0,vis=true;
+  const load=(v,k)=>{v.src=HV[k].src;v.poster=HV[k].poster;v.preload="auto";v.load()};
+  load(cur,0);cur.play().catch(()=>{});load(nxt,1);
+  const swap=()=>{i=(i+1)%HV.length;nxt.style.opacity=1;cur.style.opacity=0;nxt.currentTime=0;if(vis)nxt.play().catch(()=>{});$("#hvtag").textContent=HV[i].label;
+    [cur,nxt]=[nxt,cur];load(nxt,(i+1)%HV.length)};
+  $("#hvA").addEventListener("ended",swap);$("#hvB").addEventListener("ended",swap);
+  new IntersectionObserver(es=>{vis=es[0].isIntersecting;vis?cur.play().catch(()=>{}):cur.pause()}).observe($(".hero"));
+  if(!sm){const kv=$("#kothvid");kv.dataset.src="vid/koth.mp4";new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){if(!kv.src)kv.src=kv.dataset.src;kv.play().catch(()=>{})}else kv.pause()}),{threshold:.1}).observe(kv)}
+  if(matchMedia("(hover: hover)").matches)document.querySelectorAll(".mode .art video").forEach(v=>{const card=v.closest(".mode");
+    card.addEventListener("mouseenter",()=>{if(!v.src)v.src=v.dataset.src;v.play().then(()=>v.classList.add("on")).catch(()=>{})});
+    card.addEventListener("mouseleave",()=>{v.classList.remove("on");v.pause()})})}
 // countdowns
 const pad=n=>String(n).padStart(2,"0");
 const box=(el,s)=>{const d=Math.floor(s/86400),h=Math.floor(s/3600)%24,m=Math.floor(s/60)%60,x=s%60;el.innerHTML=(d?"<div><b>"+d+"</b><small>DAYS</small></div>":"")+[[h,"HRS"],[m,"MIN"],[x,"SEC"]].map(([v,l])=>"<div><b>"+pad(v)+"</b><small>"+l+"</small></div>").join("")};
