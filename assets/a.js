@@ -1,7 +1,7 @@
 /* Finality Network – shared script (Concept A): top bar, phone menu, footer, IP copy, helpers. */
 (function () {
   const body = document.body;
-  const R = body.dataset.root || "/";           // "/new/" while previewing, "/" when live
+  const R = body.dataset.root || "/";           // "/" while previewing, "/" when live
   const PAGE = body.dataset.page || "";
   const IP = "finalitymc.org", DISCORD = "https://discord.gg/tmEXFTuJkz", STORE = "https://store.finalitymc.org/";
   const links = [["servers", "Servers", R + "#servers"], ["updates", "Updates", R + "updates/"], ["players", "Players", R + "players/"],

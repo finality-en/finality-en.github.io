@@ -83,8 +83,8 @@ code{background:#000;padding:1px 6px;font-size:13px}
 <script>
 (function(){
 const REPO="finality-en/finality-en.github.io",BR="main";
-const PUB="new/data/updates.json",DRF="new/data/drafts.json";       // move both to data/ at go-live
-const SITE=location.origin+"/new/updates/";
+const PUB="data/updates.json",DRF="data/drafts.json";
+const SITE=location.origin+"/updates/";
 const $=s=>document.querySelector(s),esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const store={get:k=>{try{return localStorage.getItem(k)||""}catch(e){return""}},set:(k,v)=>{try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}}};
 let TOK=store.get("fa_tok"),HOOK=store.get("fa_hook"),pub=null,drf=null;
