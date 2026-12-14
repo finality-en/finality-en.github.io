@@ -44,6 +44,8 @@ command /hmute <offline player> <text> [<text>]:
 		if {_mult} is 60:
 			set {_time} to "%{_n}%h"
 		set {_reason} to arg-3 ? "No reason given"
+		# capital first letter
+		set {_reason} to "%uppercase first character of {_reason}%%subtext of {_reason} from characters 2 to length of {_reason}%"
 		execute console command "cmi mute %arg-1% %{_mins}%m %{_reason}%"
 		set {hmute::%uuid of arg-1%} to uuid of player
 		log "%player% muted %arg-1% for %{_time}%: %{_reason}%" to "helper-mutes"
@@ -71,7 +73,7 @@ command /hunmute <offline player>:
 on tab complete of "/hmute" or "/helpermute":
 	set tab completions for position 1 to names of all players
 	set tab completions for position 2 to "5m", "10m", "15m", "30m" and "1h"
-	set tab completions for position 3 to "spam", "toxicity", "advertising", "caps", "harassment" and "inappropriate"
+	set tab completions for position 3 to "Spam", "Toxicity", "Advertising", "Caps", "Harassment" and "Inappropriate"
 
 on tab complete of "/hunmute" or "/helperunmute":
 	set tab completions for position 1 to names of all players
