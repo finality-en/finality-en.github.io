@@ -49,7 +49,7 @@ command /hmute <offline player> <text> [<text>]:
 		execute console command "cmi mute %arg-1% %{_mins}%m %{_reason}%"
 		set {hmute::%uuid of arg-1%} to uuid of player
 		log "%player% muted %arg-1% for %{_time}%: %{_reason}%" to "helper-mutes"
-		broadcast "{@prefix} &f%player% &7muted &f%arg-1% &7for &f%{_time}% &7for &f%{_reason}%"
+		broadcast "{@prefix} &f%player% &7muted &c%arg-1% &7for &f%{_time}% &8- &7Reason: &f%{_reason}%"
 
 command /hunmute <offline player>:
 	permission: finality.helper.mute
