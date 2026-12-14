@@ -1,0 +1,51 @@
+# ============================================================
+# Helper mutes (Finality)
+#   /hmute <player> <minutes> [reason]  - mute for up to {@max} minutes
+#   /hunmute <player>                   - only undoes a mute YOU made
+# Runs CMI's own mute, so mods see and can manage every mute.
+# Every helper mute is logged to plugins/Skript/logs/helper-mutes.log
+# ============================================================
+options:
+	max: 60
+	prefix: &8[&#5DADE2&lʜᴇʟᴘᴇʀ&8]
+
+command /hmute <offline player> <integer> [<text>]:
+	permission: finality.helper.mute
+	aliases: /helpermute
+	usage: &c/hmute <player> <minutes> [reason]
+	trigger:
+		if arg-2 < 1:
+			send "{@prefix} &cMinutes must be 1 or more."
+			stop
+		if arg-2 > {@max}:
+			send "{@prefix} &cHelpers can mute for up to &f{@max} minutes&c. Ask a mod for anything longer."
+			stop
+		if arg-1 is player:
+			send "{@prefix} &cYou can't mute yourself."
+			stop
+		if arg-1 is online:
+			if arg-1 has permission "finality.helper.mute" or "cmi.command.mute":
+				send "{@prefix} &cYou can't mute staff."
+				stop
+		set {_reason} to arg-3 ? "No reason given"
+		execute console command "cmi mute %arg-1% %arg-2%m %{_reason}%"
+		set {hmute::%uuid of arg-1%} to uuid of player
+		log "%player% muted %arg-1% for %arg-2%m: %{_reason}%" to "helper-mutes"
+		send "{@prefix} &7Muted &f%arg-1% &7for &f%arg-2% min&7: &f%{_reason}%"
+		loop all players:
+			loop-player is not player
+			loop-player has permission "finality.helper.mute" or "cmi.command.mute"
+			send "{@prefix} &f%player% &7muted &f%arg-1% &7for &f%arg-2% min &8(%{_reason}%)" to loop-player
+
+command /hunmute <offline player>:
+	permission: finality.helper.mute
+	aliases: /helperunmute
+	usage: &c/hunmute <player>
+	trigger:
+		if {hmute::%uuid of arg-1%} is not uuid of player:
+			send "{@prefix} &cYou can only unmute players you muted. Ask a mod for this one."
+			stop
+		execute console command "cmi unmute %arg-1%"
+		delete {hmute::%uuid of arg-1%}
+		log "%player% unmuted %arg-1%" to "helper-mutes"
+		send "{@prefix} &7Unmuted &f%arg-1%&7."
