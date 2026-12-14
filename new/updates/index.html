@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Updates &amp; Changelogs · Finality Network | FinalityMC.org</title>
+<meta name="description" content="Every update to the Finality Minecraft network: new features, balance changes and fixes for SpearMace SMP, Diamond SMP and FFA.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://finalitymc.org/updates/">
+<meta property="og:title" content="Finality Network · Updates">
+<meta property="og:image" content="https://finalitymc.org/img/og-banner.jpg">
+<meta name="theme-color" content="#060b16">
+<link rel="icon" type="image/png" href="/img/finality-logo.png">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-page="updates" data-root="/new/">
+<section class="page-head"><div class="wrap">
+  <span class="eyebrow">📢 Changelogs</span>
+  <h1>Updates</h1>
+  <p>Everything new on Finality, newest first. Want them the moment they drop? They're posted in our Discord too.</p>
+  <div class="hero-actions" id="filters" style="margin-top:18px"></div>
+</div></section>
+<section class="block" style="padding-top:10px"><div class="wrap"><div class="list" id="updates"><div class="card empty">Loading…</div></div></div></section>
+<script src="../assets/site.js"></script>
+<script>
+(function () {
+  let all = [], filter = "All";
+  const draw = () => {
+    const list = all.filter((u) => filter === "All" || (u.servers || []).some((s) => s === filter || s === "All servers"));
+    document.getElementById("updates").innerHTML = list.length ? list.map((u) =>
+      '<article class="card update" id="' + FN.esc(u.id) + '">' +
+      '<div class="meta"><span>' + FN.date(Date.parse(u.date)) + '</span>' + (u.servers || []).map((s) => '<span class="pill ice">' + FN.esc(s) + '</span>').join("") + '</div>' +
+      '<h3>' + FN.esc(u.title) + '</h3><p style="margin:0 0 4px;color:var(--muted)">' + FN.esc(u.summary) + '</p>' +
+      (u.sections || []).map((s) => '<h4>' + FN.esc(s.title) + '</h4><ul>' + s.items.map((i) => '<li>' + FN.esc(i) + '</li>').join("") + '</ul>').join("") +
+      '</article>').join("") : '<div class="card empty">No updates for this server yet.</div>';
+    if (location.hash) { const el = document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView(); }
+  };
+  FN.json(FN.ROOT + "data/updates.json").then((d) => {
+    all = d.updates;
+    const servers = ["All", "SpearMace", "Diamond", "FFA"];
+    const f = document.getElementById("filters");
+    f.innerHTML = servers.map((s) => '<button class="btn btn-sm' + (s === "All" ? " btn-primary" : "") + '" data-f="' + s + '">' + s + '</button>').join("");
+    f.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-f]"); if (!b) return;
+      filter = b.dataset.f;
+      f.querySelectorAll("button").forEach((x) => x.classList.toggle("btn-primary", x === b));
+      draw();
+    });
+    draw();
+  }).catch(() => { document.getElementById("updates").innerHTML = '<div class="card empty">Couldn\'t load updates.</div>'; });
+})();
+</script>
+</body>
+</html>

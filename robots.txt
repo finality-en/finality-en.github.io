@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /backup/
+Disallow: /new/
 Disallow: /downloads/
 
 Sitemap: https://finalitymc.org/sitemap.xml
