@@ -66,3 +66,12 @@ command /hunmute <offline player>:
 		delete {hmute::%uuid of arg-1%}
 		log "%player% unmuted %arg-1%" to "helper-mutes"
 		send "{@prefix} &7Unmuted &f%arg-1%&7."
+
+# Tab auto-fill (SkBee)
+on tab complete of "/hmute" or "/helpermute":
+	set tab completions for position 1 to names of all players
+	set tab completions for position 2 to "5m", "10m", "15m", "30m" and "1h"
+	set tab completions for position 3 to "spam", "toxicity", "advertising", "caps", "harassment" and "inappropriate"
+
+on tab complete of "/hunmute" or "/helperunmute":
+	set tab completions for position 1 to names of all players
