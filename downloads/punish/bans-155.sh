@@ -14,7 +14,7 @@ L=lambda x:'[1h, 4h, 1d, 3d, 5d, 7d]' if x=='m' else '[1d, 3d, 7d, 2w, 30d]'
 new="  presets:\n    mute:\n"+"".join("      %s: %s\n"%(k,L('m')) for k in ['Spam','Caps','Toxicity','Advertising','Harassment','Inappropriate'])
 new+="    ban:\n"+"".join("      %s: %s\n"%(k,L('b')) for k in ['Griefing','Toxicity','Advertising','Exploiting','Scamming'])+"      Ban_Evasion: [perm]\n      Inappropriate_Build: %s\n"%L('b')
 s=s[:a]+new+s[b:]
-s=re.sub(r"(?m)^  ban-screen: .*$", "  ban-screen: '&c&lYOU ARE BANNED\\n&7from the Finality network\\n\\n&7Reason: &f{reason}\\n&7Banned by: &f{by}\\n&7Time left: &f{length}\\n\\n&7Appeal in our &9Discord &7or buy an unban in the hub.'", s)
+NL=chr(92)+"n"; BS="  ban-screen: '&c&lYOU ARE BANNED"+NL+"&7from the Finality network"+NL+NL+"&7Reason: &f{reason}"+NL+"&7Banned by: &f{by}"+NL+"&7Time left: &f{length}"+NL+NL+"&7Appeal in our &9Discord &7or buy an unban in the hub.'"; s=re.sub(r"(?m)^  ban-screen: .*\$", lambda m: BS, s)
 open(f,'w',encoding='utf-8').write(s)
 PY
   fi
