@@ -2,6 +2,67 @@
  "version": 2,
  "updates": [
   {
+   "id": "2026-12-15-network-update",
+   "date": "2026-12-15",
+   "title": "Finality Network Update",
+   "servers": [
+    "All servers"
+   ],
+   "summary": "Voice chat connection upgrade, Stronger network protection and New bans channel.",
+   "parts": [
+    {
+     "title": "Voice chat connection upgrade",
+     "summary": "Proximity voice chat now connects through a new, more secure relay.",
+     "servers": [
+      "All servers"
+     ],
+     "sections": [
+      {
+       "title": "Voice chat",
+       "items": [
+        "Voice chat on SpearMace, Diamond, FFA and the hub now connects through a new relay.",
+        "Nothing to change on your side. If your voice icon is crossed out, rejoin the server.",
+        "If voice feels delayed, let staff know in a ticket."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Stronger network protection",
+     "summary": "The network is now better protected against attacks and bots.",
+     "servers": [
+      "All servers"
+     ],
+     "sections": [
+      {
+       "title": "Protection",
+       "items": [
+        "We've strengthened the network's protection against attacks and bot traffic.",
+        "Nothing changes for players. Keep joining with finalitymc.org as normal."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "New bans channel",
+     "summary": "Ban waves and instant bans are now posted in a dedicated bans channel on our Discord.",
+     "servers": [
+      "All servers"
+     ],
+     "sections": [
+      {
+       "title": "Bans",
+       "items": [
+        "Every ban wave and instant ban is now posted automatically in the new bans channel on Discord.",
+        "Ban wave announcements in-game have been tidied up.",
+        "Banned players can still join the hub to see their reason and appeal."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "2026-12-14-combat",
    "date": "2026-12-14",
    "title": "Finality Combat Update",
