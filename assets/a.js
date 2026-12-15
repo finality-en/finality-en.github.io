@@ -14,6 +14,7 @@
     '<nav class="links" aria-label="Main">' + links.map(([id, t, h]) => '<a href="' + h + '"' + (id === PAGE ? ' class="on"' : "") + '>' + t + '</a>').join("") + '</nav>' +
     '<div class="r"><a class="mc sm" href="' + DISCORD + '" target="_blank" rel="noopener">Discord</a><a class="mc sm gold" href="' + STORE + '" target="_blank" rel="noopener">Store</a>' +
     '<button class="mc burger" aria-label="Menu"><span></span></button></div></div>';
+  if (body.dataset.nav === "solid") nav.classList.add("solid");
   body.prepend(nav);
   const dr = document.createElement("div");
   dr.className = "drawer";

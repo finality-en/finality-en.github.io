@@ -1,0 +1,23 @@
+/* Bridge: gives the older detail pages (classes, kill effects, FFA, recipes) the new Finality look. Loaded last. */
+html,html[data-skin]{--bg:#0c0d11;--panel:#14161c;--panel-2:#1b1e26;--line:#262a33;--text:#ecedf0;--muted:#9aa0ab;--faint:#7c828d;--accent:#ffc23d;--accent-ink:#2a1a00;--default:#7fe1ff;--special:#ffc23d;--fc-page:#0c0d11;--fz-sky-1:#0c0d11;--fz-sky-2:#0c0d11;--fz-glow:transparent}
+html,body{background:#0c0d11!important}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif!important;color:#ecedf0}
+.fc-top,#fz-snow,.fz-snow,canvas.snow,[data-fz-snow],#fc-theme,.fz-loginbtn{display:none!important}
+.fc-guide{background:transparent!important}
+.fc-wrap{max-width:1200px!important}
+h1,h2,.fc-guide h1,.fc-guide h2,.fz-title{font-family:"Lilita One","Arial Black",Impact,sans-serif!important;font-weight:400!important;letter-spacing:1px;text-shadow:0 4px 0 #000}
+.fc-guide h3,.fc-guide h4{font-family:Inter,system-ui,sans-serif;font-weight:800}
+.fc-card,.fc-section,.fz-hero,.fc-recipe,.fc-ability,.fc-note,.fc-chip,.fc-stat,.fc-panel,.fc-nav,.fc-search,.fz-stat,table{border-radius:0!important}
+.fc-card,.fc-recipe,.fz-hero,.fc-panel{background:#14161c!important;border:2px solid #000!important;box-shadow:inset 0 0 0 2px #23262e!important;backdrop-filter:none!important}
+.fc-btn{font-family:"Pixelify Sans","Courier New",monospace!important;font-weight:600!important;border-radius:0!important;background:#6f6f6f!important;color:#fff!important;border:2px solid #000!important;box-shadow:inset 2px 2px 0 #a9a9a9,inset -2px -3px 0 #4a4a4a!important;text-shadow:2px 2px 0 #3f3f3f}
+.fc-btn:hover{background:#7b86c2!important}
+.fc-btn.primary{background:#a8241f!important;box-shadow:inset 2px 2px 0 #e5605a,inset -2px -3px 0 #6c1411!important}
+.fc-nav a.on,.fc-nav a:hover{color:#fff!important}
+.fc-chip{border:2px solid #000!important;background:#1b1e26!important}
+a{color:#ffc23d}
+.nav.solid{position:relative;background:#0c0d11;border-bottom:2px solid #000}
+body::before,body::after,html::before,html::after,.fc-guide::before,.fc-guide::after{display:none!important;background:none!important}
+body,html,.fc-guide{background-image:none!important}
+.fc-hero{border-radius:0!important;background:#14161c!important;border:2px solid #000!important;box-shadow:inset 0 0 0 2px #23262e!important}
+.nav a.logo{color:#fff!important}.nav .links a{color:#e6e6e6}
+.fz-sky,.stars{display:none!important}
