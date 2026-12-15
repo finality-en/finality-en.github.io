@@ -1,3 +1,49 @@
 {
- "drafts": []
+ "drafts": [
+  {
+   "id": "2026-12-19-diamond-unlocks",
+   "date": "2026-12-19",
+   "tags": [
+    "events",
+    "economy"
+   ],
+   "servers": [
+    "Diamond"
+   ],
+   "title": "Season unlocks and community fund",
+   "summary": "New features unlock all season on Diamond SMP, and the server can fund boosts together.",
+   "sections": [
+    {
+     "title": "Season unlocks",
+     "items": [
+      "Something new unlocks throughout the season. Type /unlocks to see what's open and what's coming.",
+      "Some unlocks are a mystery until 24 hours before.",
+      "Be online when something unlocks to get a reward.",
+      "The Nether opens on day 3 and the End on 9 January, with a big dragon fight."
+     ]
+    },
+    {
+     "title": "Community fund",
+     "items": [
+      "Use /fund to put coins towards a server-wide goal. One goal at a time.",
+      "Goals include unlocking the Evil Elf, Double Coins, Haste II and Double XP.",
+      "The top 3 funders of each goal get coins back plus keys."
+     ]
+    },
+    {
+     "title": "Season firsts",
+     "items": [
+      "First into the Nether, first Ancient Debris, first Blaze Rod, first Fortress, first Bastion and first into the End each win a Finality Key."
+     ]
+    },
+    {
+     "title": "Dragon fight",
+     "items": [
+      "Everyone who helps kill the first dragon gets a Finality Key.",
+      "The top damagers win special End elytras."
+     ]
+    }
+   ]
+  }
+ ]
 }
