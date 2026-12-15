@@ -142,7 +142,7 @@ if(!still){let cur=$("#hvA"),nxt=$("#hvB"),i=0,vis=true;
     [cur,nxt]=[nxt,cur];load(nxt,(i+1)%HV.length)};
   $("#hvA").addEventListener("ended",swap);$("#hvB").addEventListener("ended",swap);
   new IntersectionObserver(es=>{vis=es[0].isIntersecting;vis?cur.play().catch(()=>{}):cur.pause()}).observe($(".hero"));
-  if(!sm){const kv=$("#kothvid");kv.dataset.src="vid/koth.mp4";new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){if(!kv.src)kv.src=kv.dataset.src;kv.play().catch(()=>{})}else kv.pause()}),{threshold:.1}).observe(kv)}
+  {const kv=$("#kothvid");kv.dataset.src=sm?"vid/koth-sm.mp4":"vid/koth.mp4";new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){if(!kv.src)kv.src=kv.dataset.src;kv.play().catch(()=>{})}else kv.pause()}),{threshold:.1}).observe(kv)}
   if(matchMedia("(hover: hover)").matches)document.querySelectorAll(".mode .art video").forEach(v=>{const card=v.closest(".mode");
     card.addEventListener("mouseenter",()=>{if(!v.src)v.src=v.dataset.src;v.play().then(()=>v.classList.add("on")).catch(()=>{})});
     card.addEventListener("mouseleave",()=>{v.classList.remove("on");v.pause()})})}
