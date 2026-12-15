@@ -18,31 +18,35 @@
 </div></section>
 <section class="sec" style="padding-top:44px"><div class="w">
   <div id="res"></div>
-  <div class="head-row" style="margin-top:10px"><div><div class="kick" id="upd">This season</div><h2>Leaderboards</h2></div></div>
+  <div class="head-row" style="margin-top:10px"><div><div class="kick" id="upd">This season</div><h2>Leaderboards</h2></div><div class="seg" id="seg" role="tablist" aria-label="Server"><button class="on sm" data-v="spearmace">SpearMace SMP</button><button class="dm" data-v="diamond">Diamond SMP</button></div></div>
   <div class="tabs" id="tabs" style="margin:0 0 20px"><button class="mc sm on" data-s="k">Kills</button><button class="mc sm" data-s="kd">K/D</button><button class="mc sm" data-s="bs">Best streak</button><button class="mc sm" data-s="elo">FFA ELO</button></div>
-  <div class="grid2" id="lb"><div class="board"><div class="empty">Loading…</div></div></div>
+  <div class="grid2 swap" id="lb"><div class="board"><div class="empty">Loading…</div></div></div>
 </div></section>
 <script src="../assets/a.js"></script>
 <script>
-let P=[],F={},W=[];const STAFF={parsleyjosh:"Admin",mxrcei:"Admin",yozinhoo:"Mod",numbnessyt:"Mod",jasekflare:"Mod",the_mocros:"Mod"};
+let P=[],F={},W=[],SV=(new URLSearchParams(location.search).get("s")==="diamond")?"diamond":"spearmace",UPD=null;const DATA={};const SRC={spearmace:"/data/players.json",diamond:"/data/players-diamond.json"},SN={spearmace:"SpearMace SMP",diamond:"Diamond SMP"};const STAFF={parsleyjosh:"Admin",mxrcei:"Admin",octaurro:"Media",yozinhoo:"Mod",numbnessyt:"Mod",jasekflare:"Mod",the_mocros:"Mod"};
 const rankOf=p=>{const s=STAFF[p.n.toLowerCase()];if(s)return s;return p.r&&!/^(owner|admin|mod|helper|default)$/i.test(p.r)?p.r:""};const $=s=>document.querySelector(s),esc=FN.esc,kd=p=>p.d?p.k/p.d:p.k;
-const show=n=>{const r=$("#res"),k=String(n||"").trim().toLowerCase();if(!k){r.innerHTML="";return}
+const show=(n,auto)=>{const r=$("#res"),k=String(n||"").trim().toLowerCase();if(!k){r.innerHTML="";return}
   const p=P.find(x=>x.n.toLowerCase()===k),f=F[k];
-  if(!p&&!f){const near=P.filter(x=>x.n.toLowerCase().includes(k)).slice(0,8);r.innerHTML='<div class="panel note">No player called <b>'+esc(n)+'</b>.'+(near.length?'<div class="pills" style="margin-top:12px">'+near.map(x=>'<a class="pill" href="#'+encodeURIComponent(x.n)+'">'+esc(x.n)+'</a>').join("")+'</div>':"")+'</div>';return}
+  if(!p&&!f){const near=P.filter(x=>x.n.toLowerCase().includes(k)).slice(0,8);r.innerHTML='<div class="panel note">No player called <b>'+esc(n)+'</b>.'+(near.length?'<div class="pills" style="margin-top:12px">'+near.map(x=>'<a class="pill" href="#'+encodeURIComponent(x.n)+'">'+esc(x.n)+'</a>').join("")+'</div>':"")+'<p style="color:var(--mute);margin:10px 0 0">Showing '+SN[SV]+'. Try the other server with the switch below.</p></div>';return}
   const u=(p||f[0]).u,nm=(p||f[0]).n,rank=p?P.slice().sort((a,b)=>b.k-a.k).indexOf(p)+1:0;
   r.innerHTML='<div class="panel prof" style="margin-bottom:50px"><img src="'+FN.body(u)+'" alt="'+esc(nm)+'"><div><div class="pills">'+(p&&rankOf(p)?'<span class="pill '+(STAFF[p.n.toLowerCase()]?"red":"gold")+'">'+esc(rankOf(p))+'</span>':"")+(p&&p.t?'<span class="pill">Team '+esc(p.t)+'</span>':"")+(rank?'<span class="pill green">#'+rank+' in kills</span>':"")+'</div>'+
-  '<h2>'+esc(nm)+'</h2>'+(p?'<div style="color:var(--mute)">Last seen '+(p.ls?FN.ago(p.ls*1000):"a while ago")+'</div><div class="kpis"><div><small>Kills</small><b>'+p.k+'</b></div><div><small>Deaths</small><b>'+p.d+'</b></div><div><small>K/D</small><b>'+kd(p).toFixed(2)+'</b></div><div><small>Best streak</small><b>'+p.bs+'</b></div></div>':'<div style="color:var(--mute)">No SMP stats yet.</div>')+
+  '<h2>'+esc(nm)+'</h2>'+(p?'<div style="color:var(--mute)">'+SN[SV]+' · last seen '+(p.ls?FN.ago(p.ls*1000):"a while ago")+'</div><div class="kpis"><div><small>Kills</small><b>'+p.k+'</b></div><div><small>Deaths</small><b>'+p.d+'</b></div><div><small>K/D</small><b>'+kd(p).toFixed(2)+'</b></div><div><small>Best streak</small><b>'+p.bs+'</b></div></div>':'<div style="color:var(--mute)">No '+SN[SV]+' stats yet.</div>')+
   (f?'<div class="kpis">'+f.map(x=>'<div><small>'+(x.w==="FFA"?"FFA":"FFA · "+esc(x.w))+' ELO</small><b>'+x.e+'</b></div>').join("")+'</div>':"")+'</div></div>';
-  r.scrollIntoView({behavior:"smooth",block:"start"})};
-const lb=s=>{let rows;if(s==="elo"){const b={};W.forEach(w=>w.players.forEach(x=>{if(!b[x.u]||b[x.u].e<x.e)b[x.u]=Object.assign({w:w.name},x)}));rows=Object.values(b).sort((a,c)=>c.e-a.e).slice(0,20).map(x=>[x,x.e+" ELO"])}
+  if(!auto)r.scrollIntoView({behavior:"smooth",block:"start"})};
+const lb=s=>{cur=s;let rows;if(s==="elo"){const b={};W.forEach(w=>w.players.forEach(x=>{if(!b[x.u]||b[x.u].e<x.e)b[x.u]=Object.assign({w:w.name},x)}));rows=Object.values(b).sort((a,c)=>c.e-a.e).slice(0,20).map(x=>[x,x.e+" ELO"])}
   else{const pool=s==="kd"?P.filter(p=>p.k>=25):P,v=s==="kd"?kd:p=>p[s];rows=pool.slice().sort((a,c)=>v(c)-v(a)).slice(0,20).map(p=>[p,s==="kd"?kd(p).toFixed(2)+" K/D":s==="bs"?p.bs+" streak":p.k+" kills"])}
   const col=(L,o)=>'<div class="board">'+L.map(([p,v],i)=>'<a href="#'+encodeURIComponent(p.n)+'"><span class="n g'+(i+o+1)+'">#'+(i+o+1)+'</span><img src="'+FN.head(p.u,32)+'" alt="" loading="lazy"><span>'+esc(p.n)+(p.t?'<span class="sub">'+esc(p.t)+'</span>':"")+'</span><span class="k">'+v+'</span></a>').join("")+'</div>';
-  $("#lb").innerHTML=col(rows.slice(0,10),0)+col(rows.slice(10),10)};
-Promise.all([FN.json("/data/players.json"),FN.json("/data/ffa.json").catch(()=>({worlds:[]}))]).then(([pd,fd])=>{P=pd.players;W=fd.worlds||[];
-  W.forEach(w=>w.players.forEach(x=>{const k=x.n.toLowerCase();(F[k]=F[k]||[]).push(Object.assign({w:w.name},x))}));
-  $("#names").innerHTML=P.slice().sort((a,b)=>b.k-a.k).slice(0,300).map(p=>'<option value="'+esc(p.n)+'">').join("");
-  if(pd.updated)$("#upd").textContent="This season · updated "+FN.ago(pd.updated>1e12?pd.updated:pd.updated*1000);
-  lb("k");if(location.hash)show(decodeURIComponent(location.hash.slice(1)))});
+  $("#lb").innerHTML=rows.length?col(rows.slice(0,10),0)+col(rows.slice(10),10):'<div class="board" style="grid-column:1/-1"><div class="empty">'+(SV==="diamond"&&s!=="elo"?"Diamond SMP opens Saturday 19 December at 1pm UK. Stats show here from the first kill.":"No stats yet.")+'</div></div>'};
+const setSV=(k,first)=>{SV=k;document.querySelectorAll("#seg button").forEach(b=>b.classList.toggle("on",b.dataset.v===k));
+  const lbEl=$("#lb");if(!first)lbEl.classList.add("out");
+  (DATA[k]?Promise.resolve(DATA[k]):FN.json(SRC[k]).catch(()=>({players:[]})).then(d=>DATA[k]=d)).then(d=>setTimeout(()=>{if(SV!==k)return;P=d.players||[];
+    $("#names").innerHTML=P.slice().sort((a,b)=>b.k-a.k).slice(0,300).map(p=>'<option value="'+esc(p.n)+'">').join("");
+    $("#upd").textContent=SN[k]+" · this season"+(d.updated?" · updated "+FN.ago(d.updated>1e12?d.updated:d.updated*1000):"");
+    lb(cur);lbEl.classList.remove("out");if(location.hash)show(decodeURIComponent(location.hash.slice(1)),true)},first?0:180))};
+let cur="k";
+FN.json("/data/ffa.json").catch(()=>({worlds:[]})).then(fd=>{W=fd.worlds||[];W.forEach(w=>w.players.forEach(x=>{const k=x.n.toLowerCase();(F[k]=F[k]||[]).push(Object.assign({w:w.name},x))}));setSV(SV,true)});
+$("#seg").onclick=e=>{const b=e.target.closest("[data-v]");if(b&&b.dataset.v!==SV){history.replaceState(null,"",(b.dataset.v==="diamond"?"?s=diamond":location.pathname)+location.hash);setSV(b.dataset.v)}};
 $("#f").onsubmit=e=>{e.preventDefault();const v=$("#q").value.trim();if(v)location.hash=encodeURIComponent(v)};
 addEventListener("hashchange",()=>show(decodeURIComponent(location.hash.slice(1))));
 $("#tabs").onclick=e=>{const b=e.target.closest("[data-s]");if(!b)return;$("#tabs").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));lb(b.dataset.s)};

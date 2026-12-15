@@ -80,19 +80,22 @@
   <div class="vidtag">Diamond SMP KOTH</div>
 </section>
 
-<section class="sec" style="padding-top:30px"><div class="w sgrid">
+<section class="sec" style="padding-top:30px" id="season"><div class="w">
+  <div class="head-row rv"><div><div class="kick" id="s-kick">This season · SpearMace SMP</div><h2>Blood on the board.</h2></div>
+    <div class="seg" id="s-seg" role="tablist" aria-label="Server"><button class="on sm" data-s="spearmace" role="tab" aria-selected="true">SpearMace SMP</button><button class="dm" data-s="diamond" role="tab" aria-selected="false">Diamond SMP</button></div></div>
+  <div class="sgrid swap" id="s-body">
   <div class="rv">
-    <div class="kick">This season</div><h2>Blood on the board.</h2>
     <div class="nums">
       <div class="r"><b id="s-kills">–</b><span>Player kills</span></div>
       <div><b id="s-players">–</b><span>Players</span></div>
       <div><b id="s-teams">–</b><span>Teams</span></div>
-      <div class="r"><b id="s-bans">–</b><span>Cheaters banned</span></div>
+      <div class="r"><b id="s-bans">–</b><span>Banned · all servers</span></div>
     </div>
   </div>
   <div class="rv">
     <div class="spot" id="spot"></div>
     <div class="board" id="board" style="margin-top:18px"></div>
+  </div>
   </div>
 </div></section>
 
@@ -153,13 +156,22 @@ const uk=()=>{const p=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/London",
 const DIA=Date.parse("2026-12-19T13:00:00Z");
 (function tick(){const n=uk(),sl=[63000,72000],nx=sl.find(s=>s>n);box($("#koth"),nx!=null?nx-n:86400-n+sl[0]);
   const dl=Math.max(0,Math.floor((DIA-Date.now())/1000));$("#dcd").textContent=dl?"Opens in "+Math.floor(dl/86400)+"d "+Math.floor(dl/3600)%24+"h "+Math.floor(dl/60)%60+"m "+dl%60+"s":"Open now!";setTimeout(tick,1000)})();
-// stats
-FN.json("/data/players.json").then(d=>{const P=d.players,kills=P.reduce((a,p)=>a+p.k,0),teams=new Set(P.map(p=>p.t).filter(Boolean)).size;
-  const count=(el,to)=>{let s=null;const f=t=>{s=s||t;const k=Math.min(1,(t-s)/1400);el.textContent=Math.round(to*(1-Math.pow(1-k,3))).toLocaleString();if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
-  const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){count($("#s-kills"),kills);count($("#s-players"),P.length);count($("#s-teams"),teams);io.disconnect()}});io.observe($("#s-kills"));
+// stats: SpearMace / Diamond switch (cached, fades between)
+const SRC={spearmace:"/data/players.json",diamond:"/data/players-diamond.json"},NAME={spearmace:"SpearMace SMP",diamond:"Diamond SMP"},cache={};let seen=false,curS="spearmace";
+const count=(el,to)=>{if(!seen){el.textContent=to.toLocaleString();return}let s=null;const f=t=>{s=s||t;const k=Math.min(1,(t-s)/900);el.textContent=Math.round(to*(1-Math.pow(1-k,3))).toLocaleString();if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+const fill=(k,d)=>{const P=d.players||[];$("#s-kick").textContent="This season · "+NAME[k];
+  if(!P.length){["#s-kills","#s-players","#s-teams"].forEach(x=>$(x).textContent="–");
+    $("#spot").innerHTML='<div style="grid-column:1/-1;padding:30px 4px"><div class="tag">'+NAME[k]+'</div><h3>Stats start soon</h3><div class="team">'+(k==="diamond"?"Diamond SMP opens Saturday 19 December at 1pm UK. The leaderboard fills up from the first kill.":"No stats yet.")+'</div></div>';
+    $("#board").innerHTML='<div class="empty">Nobody on the board yet. Be the first.</div>';return}
+  count($("#s-kills"),P.reduce((a,p)=>a+p.k,0));count($("#s-players"),P.length);count($("#s-teams"),new Set(P.map(p=>p.t).filter(Boolean)).size);
   const top=P.slice().sort((a,b)=>b.k-a.k),t=top[0];
-  $("#spot").innerHTML='<img src="'+FN.body(t.u)+'" alt="'+esc(t.n)+'"><div><div class="tag">★ Top killer</div><h3>'+esc(t.n)+'</h3><div class="team">'+(t.t?"Team "+esc(t.t):"Solo")+'</div><div class="row"><span><b>'+t.k+'</b>kills</span><span><b>'+(t.d?(t.k/t.d).toFixed(2):t.k)+'</b>K/D</span><span><b>'+t.bs+'</b>best streak</span></div></div>';
-  $("#board").innerHTML=top.slice(1,6).map((p,i)=>'<a href="players/#'+encodeURIComponent(p.n)+'"><span class="n">#'+(i+2)+'</span><img src="'+FN.head(p.u,32)+'" alt=""><span>'+esc(p.n)+'</span><span class="k">'+p.k+' kills</span></a>').join("")});
+  $("#spot").innerHTML='<img src="'+FN.body(t.u)+'" alt="'+esc(t.n)+'"><div><div class="tag">★ Top killer · '+NAME[k]+'</div><h3>'+esc(t.n)+'</h3><div class="team">'+(t.t?"Team "+esc(t.t):"Solo")+'</div><div class="row"><span><b>'+t.k+'</b>kills</span><span><b>'+(t.d?(t.k/t.d).toFixed(2):t.k)+'</b>K/D</span><span><b>'+t.bs+'</b>best streak</span></div></div>';
+  $("#board").innerHTML=top.slice(1,6).map((p,i)=>'<a href="players/?s='+k+'#'+encodeURIComponent(p.n)+'"><span class="n">#'+(i+2)+'</span><img src="'+FN.head(p.u,32)+'" alt=""><span>'+esc(p.n)+'</span><span class="k">'+p.k+' kills</span></a>').join("")};
+const show=k=>{curS=k;const body=$("#s-body");body.classList.add("out");
+  (cache[k]?Promise.resolve(cache[k]):FN.json(SRC[k]).catch(()=>({players:[]})).then(d=>cache[k]=d)).then(d=>setTimeout(()=>{if(curS!==k)return;fill(k,d);body.classList.remove("out")},seen?180:0))};
+$("#s-seg").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(!b||b.dataset.s===curS)return;$("#s-seg").querySelectorAll("button").forEach(x=>{x.classList.toggle("on",x===b);x.setAttribute("aria-selected",x===b)});show(b.dataset.s)});
+show("spearmace");
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){seen=true;o.disconnect();if(cache[curS])fill(curS,cache[curS])}}).observe($("#s-body"));
 FN.json("/data/bans.json").then(d=>$("#s-bans").textContent=(d.bans||[]).length);
 FN.json("data/updates.json").then(d=>{$("#ups").innerHTML=d.updates.slice(0,3).map(u=>'<a class="panel u rv in" href="updates/#'+u.id+'"><span class="d">'+FN.date(Date.parse(u.date))+' · <em>'+u.servers.join(" · ")+'</em></span><h4>'+esc(u.title)+'</h4><p>'+esc(u.summary)+'</p><span class="more">Read more »</span></a>').join("")});
 // discord widget (works once the server widget is enabled)
