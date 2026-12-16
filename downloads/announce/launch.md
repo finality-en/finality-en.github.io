@@ -21,7 +21,7 @@ Join the hub → pick **Diamond SMP** in the server selector
 `/class` — pick your class
 `/team` — team up
 
-:shopping_cart: The **Diamond store** is open: https://store.finalitymc.org
+:shopping_cart: The **Diamond store** is open: <https://store.finalitymc.org>
 :globe_with_meridians: Guides and updates: https://finalitymc.org
 
 **Good luck. See you in game.** :gem:
