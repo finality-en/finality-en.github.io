@@ -152,7 +152,7 @@ if os.path.isfile(uc):
         m = re.search(r'(\n  launch:\n(?:    .*\n)*?    commands: \[[^\n]*\][^\n]*\n)', s)
         if m:
             ins = ('    config-set:   # warzone regen stays off until launch\n'
-                   '      - {plugin: CMI, file: Settings/Schedules.yml, path-ends-with: "WarzoneRegeneration.Enabled", unlocked: true, locked: false}\n'
+                   '      - {plugin: CMI, file: Settings/Schedules.yml, cmi-schedule: WarzoneRegeneration, unlocked: true, locked: false}\n'
                    '    after-config: ["cmi reload"]\n')
             s = s[:m.end()] + ins + s[m.end():]
             open(uc, 'w', encoding='utf-8').write(s); print('Unlocks: warzone regen switches back ON at launch')

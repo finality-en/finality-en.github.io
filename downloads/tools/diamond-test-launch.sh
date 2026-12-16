@@ -43,7 +43,7 @@ def edit(path, fn, label):
         print('  ' + label)
     else: print('  (no change) ' + label)
 REGEN = ('    config-set:   # warzone regen stays off until launch\n'
-         '      - {plugin: CMI, file: Settings/Schedules.yml, path-ends-with: "WarzoneRegeneration.Enabled", unlocked: true, locked: false}\n'
+         '      - {plugin: CMI, file: Settings/Schedules.yml, cmi-schedule: WarzoneRegeneration, unlocked: true, locked: false}\n'
          '    after-config: ["cmi reload"]\n')
 uc = pl + '/FinalityUnlocks/config.yml'; bc = pl + '/FinalityBosses/config.yml'; sc = pl + '/CMI/Settings/Schedules.yml'
 if not restore:
@@ -71,6 +71,7 @@ else:
         s = re.sub(r'(?m)^launch:.*$', 'launch: "2026-12-19 13:00"', s, count=1)
         s = re.sub(r'(?m)^(  channel-id:).*$', r'\1 "1578837181349503048"', s, count=1)
         s = re.sub(r'(\n  launch:\n(?:    .*\n)*?    commands: )\[[^\n\]]*\]', r'\1["whitelist off"]', s)
+        s = s.replace('path-ends-with: "WarzoneRegeneration.Enabled"', 'cmi-schedule: WarzoneRegeneration')
         if 'WarzoneRegeneration' not in s:
             m = re.search(r'(\n  launch:\n(?:    .*\n)*?    commands: \[[^\n]*\][^\n]*\n)', s)
             if m: s = s[:m.end()] + REGEN + s[m.end():]
