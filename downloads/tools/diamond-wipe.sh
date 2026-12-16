@@ -45,11 +45,18 @@ P = [
  ('plugins/finality-classes/players.yml', 'classes'),
  ('plugins/FinalityBosses/last-fights.yml', 'boss fight leaderboards'),
  ('plugins/FinalityUnlocks/data.yml', 'unlocks test progress'),
+ ('plugins/FinalityPvP/data.yml', 'PvP stats'), ('plugins/FinalityPvP/playtime.yml', 'playtime'),
+ ('plugins/PlayerVaults/newvaults', 'player vaults'),
+ ('plugins/pvpstats/pvpstats.yml', 'PvP stats'),
+ ('plugins/ajLeaderboards/past-resets', 'old leaderboards'),
+ ('plugins/FinalityAdvent/data.yml', 'advent calendar claims'),
+ ('plugins/ChristmasMelodies/volumes.yml', 'music volume settings'),
+ ('plugins/Skript/backups', 'old Skript backups'),
 ]
 for pat, why in P: add(pat, why)
 listed = {os.path.realpath(p) for p, _ in wipe}
 # ---- anything else that holds player data? (report only)
-keep = {'LuckPerms', 'FinalityBans', 'ChatSentry', 'SVCMute', 'CoreProtect', 'FinalityRankSync', 'DiscordSRV', 'CMILib', 'spark', '.paper-remapped', 'bStats', 'FancyAnalytics'}
+keep = {'FancyNpcs', 'Vulcan', 'TeamEvents', 'LuckPerms', 'FinalityBans', 'ChatSentry', 'SVCMute', 'CoreProtect', 'FinalityRankSync', 'DiscordSRV', 'CMILib', 'spark', '.paper-remapped', 'bStats', 'FancyAnalytics'}
 uuids = {os.path.splitext(f)[0].lower() for f in os.listdir(v + '/world/playerdata') if f.endswith('.dat')} if os.path.isdir(v + '/world/playerdata') else set()
 ure = re.compile(r'[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}', re.I)
 unknown = []
@@ -72,6 +79,15 @@ grp = {}
 for p, why in wipe: grp.setdefault(why, []).append(p)
 for why, ps in grp.items():
     print(f'  {why}: ' + (f'{len(ps)} files' if len(ps) > 3 else ', '.join(rel(p) for p in ps)))
+skv = pl + '/Skript/variables.csv'
+skrows = []
+if os.path.isfile(skv):
+    skrows = [l for l in open(skv, encoding='utf-8', errors='replace').read().split('\n') if ure.search(l.split(',')[0] if l else '')]
+    print(f'  Skript player variables: {len(skrows)} rows (other Skript variables kept)')
+listed.add(os.path.realpath(skv))
+for x in ('plugins/CMI/Saves/SkinsCache.yml', 'plugins/FinalityItems/santa-grants.yml', 'plugins/FinalityPvP/names.yml'):
+    listed.add(os.path.realpath(os.path.join(v, x)))
+unknown = [(p, w) for p, w in unknown if os.path.realpath(p) not in listed and not any(os.path.realpath(p).startswith(x + os.sep) for x in listed)]
 print('===== ALSO HOLDS PLAYER DATA (NOT wiped yet - tell Claude which to add)')
 for p, why in unknown: print(f'  {rel(p)}  ({why})')
 if not unknown: print('  nothing else found')
@@ -84,13 +100,18 @@ if not GO:
 B = f'/root/diamond-wipe-backup-{time.strftime("%Y%m%d-%H%M")}.tar.gz'
 with tarfile.open(B, 'w:gz') as t:
     for p, _ in wipe: t.add(p, arcname=rel(p))
-    for extra in (sch, pl + '/FinalityUnlocks/config.yml'):
+    for extra in (sch, pl + '/FinalityUnlocks/config.yml', pl + '/Skript/variables.csv'):
         if os.path.exists(extra): t.add(extra, arcname=rel(extra))
 print(f'\nBackup: {B}')
 for p, _ in wipe:
     if os.path.isdir(p) and not os.path.islink(p): shutil.rmtree(p)
     elif os.path.exists(p): os.remove(p)
 print(f'Wiped {len(wipe)} items.')
+if skrows:
+    shutil.copy2(skv, skv + '.bak-wipe')
+    keep_rows = [l for l in open(skv, encoding='utf-8', errors='replace').read().split('\n') if not (l and ure.search(l.split(',')[0]))]
+    open(skv, 'w', encoding='utf-8').write('\n'.join(keep_rows)); os.chown(skv, os.stat(pl).st_uid, os.stat(pl).st_gid)
+    print(f'Skript: removed {len(skrows)} player variables')
 # ---- warzone regen off now
 if os.path.isfile(sch):
     lines = open(sch, encoding='utf-8').read().split('\n'); inb = False; done = False
