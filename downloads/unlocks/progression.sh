@@ -88,8 +88,8 @@ def nexo(s):
         if not m: continue
         b = m.group(1)
         b = re.sub(r'(?m)^    mending: \d+\n', '', b)
-        if re.search(r'(?m)^    durability:', b): b = re.sub(r'(?m)^(    durability:).*$', r'\g<1> ' + str(dura), b)
-        else: b = re.sub(r'(?m)^(  Components:\n)', r'\1    durability: ' + str(dura) + '\n', b, count=1)
+        if re.search(r'(?m)^    (?:durability|max_damage):', b): b = re.sub(r'(?m)^(    (?:durability|max_damage):).*$', r'\g<1> ' + str(dura), b)
+        else: b = re.sub(r'(?m)^(  Components:\n)', r"\1    max_damage: " + str(dura) + '\n', b, count=1)
         s = s[:m.start(1)] + b + s[m.end(1):]
     return s
 edit('Nexo/items/tools.yml', nexo, 'Glacier Pickaxe: no built-in Mending, durability I 1300 / II 1650 / III 2031')
