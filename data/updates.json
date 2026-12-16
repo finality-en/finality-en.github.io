@@ -2,6 +2,51 @@
  "version": 2,
  "updates": [
   {
+   "id": "2026-12-19-event-update",
+   "date": "2026-12-19",
+   "title": "Finality Event Update",
+   "servers": [
+    "Diamond"
+   ],
+   "summary": "Diamond SMP: Season Unlocks.",
+   "parts": [
+    {
+     "title": "Diamond SMP: Season Unlocks",
+     "summary": "A new season where features unlock as it goes.",
+     "servers": [
+      "Diamond"
+     ],
+     "sections": [
+      {
+       "title": "Season unlocks",
+       "items": [
+        "New features unlock all season. See them with /unlocks.",
+        "Kits open at 14:30 on launch day, and the Nether on Mon 21 Dec. The End opens on Sat 9 Jan.",
+        "Glacier gear unlocks on Thu 24 Dec and Astral on Sun 27 Dec. Their recipes are tougher too.",
+        "Be online for an unlock, or join within 10 minutes, to get 250 coins."
+       ]
+      },
+      {
+       "title": "Community fund",
+       "items": [
+        "Put coins into /fund to unlock the Evil Elf, Double Coins, Haste II and Double XP.",
+        "The top 3 funders get coins back and keys."
+       ]
+      },
+      {
+       "title": "Events",
+       "items": [
+        "The Grave Lord now spawns 4 times a day: 13:30, 16:30, 20:00 and 22:30.",
+        "First into the Nether, the End and more each win a Finality Key.",
+        "The dragon's top 3 damagers win the Fungal Drift Elytra.",
+        "The Mega KOTH finale is on Fri 15 Jan at 20:00."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "2026-12-15-network-update",
    "date": "2026-12-15",
    "title": "Finality Network Update",
