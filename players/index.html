@@ -28,7 +28,7 @@
 </div></section>
 <script src="../assets/a.js"></script>
 <script>
-let P=[],F={},W=[],SV=(new URLSearchParams(location.search).get("s")==="diamond")?"diamond":"spearmace",UPD=null;const DATA={};const SRC={spearmace:"/data/players.json",diamond:"/data/players-diamond.json"},SN={spearmace:"SpearMace SMP",diamond:"Diamond SMP"};const STAFF={parsleyjosh:"Admin",mxrcei:"Admin",octaurro:"Media",yozinhoo:"Mod",jasekflare:"Mod",the_mocro:"Mod",bigmanmao1:"Helper",_phantomize:"Helper",veltra_m:"Helper"};
+let P=[],F={},W=[],SV=(new URLSearchParams(location.search).get("s")==="diamond")?"diamond":"spearmace",UPD=null;const DATA={};const SRC={spearmace:"/data/players.json",diamond:"/data/players-diamond.json"},SN={spearmace:"SpearMace SMP",diamond:"Diamond SMP"};let STAFF={parsleyjosh:"Admin",mxrcei:"Admin",octaurro:"Media",yozinhoo:"Mod",jasekflare:"Mod",the_mocro:"Mod",bigmanmao1:"Helper",_phantomize:"Helper",veltra_m:"Helper"};
 const rankOf=p=>{const s=STAFF[p.n.toLowerCase()];if(s)return s;return p.r&&!/^(owner|admin|mod|helper|default)$/i.test(p.r)?p.r:""};const $=s=>document.querySelector(s),esc=FN.esc,kd=p=>p.d?p.k/p.d:p.k;
 const show=(n,auto)=>{const r=$("#res"),k=String(n||"").trim().toLowerCase();if(!k){r.innerHTML="";return}
   const p=P.find(x=>x.n.toLowerCase()===k),f=F[k];
@@ -54,6 +54,7 @@ $("#seg").onclick=e=>{const b=e.target.closest("[data-v]");if(b&&b.dataset.v!==S
 $("#f").onsubmit=e=>{e.preventDefault();const v=$("#q").value.trim();if(v)location.hash=encodeURIComponent(v)};
 addEventListener("hashchange",()=>show(decodeURIComponent(location.hash.slice(1))));
 $("#tabs").onclick=e=>{const b=e.target.closest("[data-s]");if(!b)return;$("#tabs").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));lb(b.dataset.s)};
+fetch("/data/staff.json?t="+Date.now()).then(r=>r.ok?r.json():null).then(d=>{if(!d||!Array.isArray(d.admins)||!d.admins.length)return;const m={};[["admins","Admin"],["mods","Mod"],["helpers","Helper"],["media","Media"]].forEach(([k,r])=>(d[k]||[]).forEach(n=>{if(/^\.?[A-Za-z0-9_]{1,17}$/.test(n))m[n.toLowerCase()]=r}));STAFF=m}).catch(()=>{});
 </script>
 </body>
 </html>

@@ -28,13 +28,13 @@
 </div></section>
 <script src="../assets/a.js"></script>
 <script>
-const S={admins:["parsleyjosh","mxrceI"],mods:["JasekFlare","The_Mocro","yozinhoo"],helpers:["BigManMao1","_phantomize","Veltra_m"],media:["octaurro"]};
+const S0={admins:["parsleyjosh","mxrceI"],mods:["JasekFlare","The_Mocro","yozinhoo"],helpers:["BigManMao1","_phantomize","Veltra_m"],media:["octaurro"]};
+const ok=n=>/^\.?[A-Za-z0-9_]{1,17}$/.test(n);
 const card=(n,r)=>'<a class="panel mem rv" href="../players/#'+encodeURIComponent(n)+'"><img src="'+FN.body(n)+'" alt="'+n+'" loading="lazy"><b>'+n+'</b><span class="rank '+r+'">'+r.toUpperCase()+'</span></a>';
-document.getElementById("admins").innerHTML=S.admins.map(n=>card(n,"admin")).join("");
-document.getElementById("mods").innerHTML=S.mods.map(n=>card(n,"mod")).join("");
-document.getElementById("helpers").innerHTML=S.helpers.map(n=>card(n,"helper")).join("");
-document.getElementById("media").innerHTML=S.media.map(n=>card(n,"media")).join("");
-FN.reveal();
+const R=S=>{[["admins","admin"],["mods","mod"],["helpers","helper"],["media","media"]].forEach(([k,r])=>{document.getElementById(k).innerHTML=(S[k]||[]).filter(ok).map(n=>card(n,r)).join("")});FN.reveal();};
+R(S0);
+// live list: read from LuckPerms every hour by the store server (data/staff.json)
+fetch("/data/staff.json?t="+Date.now()).then(r=>r.ok?r.json():null).then(d=>{if(d&&Array.isArray(d.admins)&&d.admins.length)R(d)}).catch(()=>{});
 </script>
 </body>
 </html>
