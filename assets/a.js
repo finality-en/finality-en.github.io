@@ -10,7 +10,7 @@
 
   const nav = document.createElement("header");
   nav.className = "nav";
-  nav.innerHTML = '<div class="w"><a class="logo" href="' + R + '"><img src="/img/finality-logo.png" alt="">FINALITY</a>' +
+  nav.innerHTML = '<div class="w"><a class="logo" href="' + R + '"><img src="/img/finality-logo.png" alt="Finality SMP logo">FINALITY</a>' +
     '<nav class="links" aria-label="Main">' + links.map(([id, t, h]) => '<a href="' + h + '"' + (id === PAGE ? ' class="on"' : "") + '>' + t + '</a>').join("") + '</nav>' +
     '<div class="r"><a class="mc sm" href="' + DISCORD + '" target="_blank" rel="noopener">Discord</a><a class="mc sm gold" href="' + STORE + '" target="_blank" rel="noopener">Store</a>' +
     '<button class="mc burger" aria-label="Menu"><span></span></button></div></div>';
