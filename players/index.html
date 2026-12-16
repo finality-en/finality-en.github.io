@@ -28,7 +28,7 @@
 </div></section>
 <script src="../assets/a.js"></script>
 <script>
-let P=[],F={},W=[],SV=(new URLSearchParams(location.search).get("s")==="diamond")?"diamond":"spearmace",UPD=null;const DATA={};const SRC={spearmace:"/data/players.json",diamond:"/data/players-diamond.json"},SN={spearmace:"SpearMace SMP",diamond:"Diamond SMP"};const STAFF={parsleyjosh:"Admin",mxrcei:"Admin",octaurro:"Media",yozinhoo:"Mod",numbnessyt:"Mod",jasekflare:"Mod",the_mocros:"Mod"};
+let P=[],F={},W=[],SV=(new URLSearchParams(location.search).get("s")==="diamond")?"diamond":"spearmace",UPD=null;const DATA={};const SRC={spearmace:"/data/players.json",diamond:"/data/players-diamond.json"},SN={spearmace:"SpearMace SMP",diamond:"Diamond SMP"};const STAFF={parsleyjosh:"Admin",mxrcei:"Admin",octaurro:"Media",yozinhoo:"Mod",jasekflare:"Mod",the_mocro:"Mod",bigmanmao1:"Helper",_phantomize:"Helper",veltra_m:"Helper"};
 const rankOf=p=>{const s=STAFF[p.n.toLowerCase()];if(s)return s;return p.r&&!/^(owner|admin|mod|helper|default)$/i.test(p.r)?p.r:""};const $=s=>document.querySelector(s),esc=FN.esc,kd=p=>p.d?p.k/p.d:p.k;
 const show=(n,auto)=>{const r=$("#res"),k=String(n||"").trim().toLowerCase();if(!k){r.innerHTML="";return}
   const p=P.find(x=>x.n.toLowerCase()===k),f=F[k];

@@ -23,14 +23,16 @@
 <section class="sec" style="padding-top:50px"><div class="w">
   <div class="rv"><h2>Admins</h2></div><div class="staff" id="admins"></div>
   <div class="rv" style="margin-top:60px"><h2>Moderators</h2></div><div class="staff" id="mods"></div>
+  <div class="rv" style="margin-top:60px"><h2>Helpers</h2><p class="lead">New to Finality? Helpers are here to show you the ropes. Just ask in chat.</p></div><div class="staff" id="helpers"></div>
   <div class="rv" style="margin-top:60px"><h2>Media</h2><p class="lead">Content creators who make videos and streams on Finality.</p></div><div class="staff" id="media"></div>
 </div></section>
 <script src="../assets/a.js"></script>
 <script>
-const S={admins:["parsleyjosh","mxrceI"],mods:["yozinhoo","NumbnessYT","JasekFlare","The_Mocros"],media:["octaurro"]};
+const S={admins:["parsleyjosh","mxrceI"],mods:["JasekFlare","The_Mocro","yozinhoo"],helpers:["BigManMao1","_phantomize","Veltra_m"],media:["octaurro"]};
 const card=(n,r)=>'<a class="panel mem rv" href="../players/#'+encodeURIComponent(n)+'"><img src="'+FN.body(n)+'" alt="'+n+'" loading="lazy"><b>'+n+'</b><span class="rank '+r+'">'+r.toUpperCase()+'</span></a>';
 document.getElementById("admins").innerHTML=S.admins.map(n=>card(n,"admin")).join("");
 document.getElementById("mods").innerHTML=S.mods.map(n=>card(n,"mod")).join("");
+document.getElementById("helpers").innerHTML=S.helpers.map(n=>card(n,"helper")).join("");
 document.getElementById("media").innerHTML=S.media.map(n=>card(n,"media")).join("");
 FN.reveal();
 </script>

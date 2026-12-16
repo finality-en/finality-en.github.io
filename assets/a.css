@@ -187,7 +187,7 @@ h2{font:clamp(40px,5vw,62px)/1 var(--disp);letter-spacing:1.5px;margin:8px 0 14p
 .mem img{height:190px;width:auto;margin:0 auto 14px;image-rendering:pixelated;filter:drop-shadow(0 12px 14px rgba(0,0,0,.55))}
 .mem b{display:block;font:24px var(--disp);letter-spacing:.5px}
 .rank{display:inline-block;margin-top:8px;font:800 12px var(--ui);letter-spacing:2px;padding:4px 10px;border:2px solid #000}
-.rank.admin{background:#a8241f}.rank.media{background:#7b3fc4}.rank.mod{background:#1f7a3a}.rank.owner{background:#d99a12}
+.rank.admin{background:#a8241f}.rank.media{background:#7b3fc4}.rank.mod{background:#1f7a3a}.rank.helper{background:#2a7fb8}.rank.owner{background:#d99a12}
 
 /* ---------- player profile ---------- */
 .search{display:flex;gap:10px;max-width:640px;margin-top:22px}
