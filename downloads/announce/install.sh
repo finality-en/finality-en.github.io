@@ -58,6 +58,7 @@ UNIT
 }
 add hype "2026-12-17 17:00:00" f940653ca5d6a9356a55ad973d07ea244866311b078cfbac0908f3199e65cfbe
 add reminder "2026-12-18 19:15:00" 7554138537ff4a92211aa7f0a670f3d2098614dfaa504bb49ca14df6cd561bfe
+add launch "2026-12-19 13:00:00" a70102bc65004adbe7ba7bfb9036b9b4f7c1a8ae3a38bfa081df0d41fda1dcf2
 #ADD#
 systemctl list-timers 'finality-announce-*' --no-pager | head -8
 [ -f $D/webhook ] && python3 $D/post.py check || echo "Next: run  sudo /opt/finality/announce/set-webhook"
