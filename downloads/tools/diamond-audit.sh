@@ -22,7 +22,7 @@ lb = block(u, 'launch')
 chk('whitelist off' in lb, 'whitelist turns off at launch', 'launch does NOT turn the whitelist off')
 chk('cmi-schedule: WarzoneRegeneration' in lb, 'warzone regen switches on at launch', 'launch does NOT switch warzone regen on (run update-109)')
 chk('"+27d7h"' in block(u, 'mega_koth') and 'axkoth start mega' in block(u, 'mega_koth'), 'Mega KOTH Fri 15 Jan 20:00', 'Mega KOTH not moved (run mega-koth-move)')
-chk('mystery: true' not in u, 'no mystery unlocks', 'some unlocks are still mysteries', 'WARN')
+chk(not re.search(r'(?m)^\s+mystery:\s*true', u), 'no mystery unlocks', 'some unlocks are still mysteries', 'WARN')
 chk('kitopen' in u, '/kitopen locked with kits', '/kitopen not in the kits lock')
 chk('boss-schedule: evil_elf' in u and 'boss-schedule: grave_lord' in u, 'Evil Elf + Grave Lord switched by Unlocks', 'boss switches missing (run update-104+)')
 m = re.search(r'nexo give \{player\} ([A-Za-z0-9_\-]+)', u)
@@ -37,7 +37,7 @@ chk(not re.search(r'(?m)^fired:\s*\n\s*- ', dy), 'nothing unlocked yet', 'some u
 print('===== Bosses')
 b = rd(P + '/FinalityBosses/config.yml') or ''
 chk(re.search(r'(?m)^discord:\n  enabled: true', b), 'boss Discord posts on', 'boss Discord posts are OFF (test mode left on?)', 'WARN')
-chk("commands: ['cmi schedule WarzoneRegeneration']" in b, 'boss spawns regen the warzone first', 'boss pre-spawn warzone regen is off (test mode left on?)', 'WARN')
+chk(re.search(r'(?m)^  pre-spawn:\n(?:    .*\n)*?    commands:\s*(?:\[\s*[\'"]?(?:cmi schedule WarzoneRegeneration|saferegen)|\n    - (?:cmi schedule WarzoneRegeneration|saferegen))', b), 'boss spawns regen the warzone first', 'boss pre-spawn warzone regen is off (test mode left on?)', 'WARN')
 for boss in ('evil_elf', 'grave_lord'):
     mm = re.search(r'(?m)^  ' + boss + r':\n((?:    .*\n|\n)*)', b)
     sp = re.search(r'(?m)^    spawn:\n      world: (\S+)\n      x: ([-\d.]+)', mm.group(1)) if mm else None
@@ -80,7 +80,7 @@ elif dj: r('OK', 'Diamond store plugin has its own server id')
 else: r('OK', 'store plugin not on Diamond')
 print('===== Moderation')
 fb = rd(P + '/FinalityBans/config.yml') or ''
-chk(re.search(r'helper:\s*\{[^}]*mute-max:\s*7d', fb), 'helpers mute up to 7d (menu only)', 'helper mute limit not 7d')
+chk(re.search(r'helper:\s*\{[^}]*mute-max:\s*7d', fb) or re.search(r'(?m)^\s*helper:\n(?:\s+[^\n]*\n)*?\s+mute-max:\s*7d', fb), 'helpers mute up to 7d (menu only)', 'helper mute limit not 7d')
 chk('custom-mute-level' in fb, 'helpers/mods use the mute menu only', 'custom-mute-level missing (run bans-156)')
 print('===== Other fixes')
 chk(all('Kits.yml' not in (rd(f) or '') for f in glob.glob(P + '/DeluxeMenus/gui_menus/*.yml')), 'kit guide cleaned', 'kit guide still mentions Kits.yml', 'WARN')
