@@ -31,8 +31,9 @@ if not restore:
         s = re.sub(r'(?m)^launch:.*$', f'launch: "{L}"', s, count=1)
         s = re.sub(r'(?m)^(  webhook:).*$', r'\1 ""', s, count=1)
         s = re.sub(r'(?m)^(  channel-id:).*$', r'\1 ""', s, count=1)
+        s = re.sub(r'(\n  launch:\n(?:    .*\n)*?    commands: )\[[^\n\]]*\]', r'\1[]', s)
         return s.replace(REGEN, '')
-    edit(uc, u, f'Unlocks: TEST launch {L} UK, no Discord posts, launch will NOT turn warzone regen on')
+    edit(uc, u, f'Unlocks: TEST launch {L} UK, no Discord posts, whitelist stays ON, launch will NOT turn warzone regen on')
     edit(bc, lambda s: re.sub(r"(?m)^(discord:\n  enabled:) true", r"\1 false", s).replace("commands: ['cmi schedule WarzoneRegeneration']", "commands: []  # TEST: was ['cmi schedule WarzoneRegeneration']"),
          'Bosses: Discord posts OFF, boss spawns will NOT run warzone regen')
     edit(sc, lambda s: re.sub(r'(?m)^(  WarzoneRegeneration:\n(?:    (?!Enabled).*\n)*?    Enabled:) true', r'\1 false', s), 'CMI: warzone regen schedule OFF')
@@ -40,11 +41,13 @@ if not restore:
 else:
     def u(s):
         s = re.sub(r'(?m)^launch:.*$', 'launch: "2026-12-19 13:00"', s, count=1)
+        s = re.sub(r'(?m)^(  channel-id:).*$', r'\1 "1578837181349503048"', s, count=1)
+        s = re.sub(r'(\n  launch:\n(?:    .*\n)*?    commands: )\[[^\n\]]*\]', r'\1["whitelist off"]', s)
         if 'WarzoneRegeneration' not in s:
             m = re.search(r'(\n  launch:\n(?:    .*\n)*?    commands: \[[^\n]*\][^\n]*\n)', s)
             if m: s = s[:m.end()] + REGEN + s[m.end():]
         return s
-    edit(uc, u, 'Unlocks: real launch Sat 19 Dec 13:00, warzone regen turns ON at launch (Discord: set your channel when ready)')
+    edit(uc, u, 'Unlocks: real launch Sat 19 Dec 13:00 - whitelist OFF + warzone regen ON at launch, posts go to the Unlocks Discord channel')
     edit(bc, lambda s: re.sub(r"(?m)^(discord:\n  enabled:) false", r"\1 true", s).replace("commands: []  # TEST: was ['cmi schedule WarzoneRegeneration']", "commands: ['cmi schedule WarzoneRegeneration']"),
          'Bosses: Discord posts back ON, boss spawns run warzone regen again')
     print('\nAlso wipe test progress: Unlocks does it by itself at launch. Restart Diamond.')
