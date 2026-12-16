@@ -25,7 +25,7 @@ chk('"+27d7h"' in block(u, 'mega_koth') and 'axkoth start mega' in block(u, 'meg
 chk(not re.search(r'(?m)^\s+mystery:\s*true', u), 'no mystery unlocks', 'some unlocks are still mysteries', 'WARN')
 chk('kitopen' in u, '/kitopen locked with kits', '/kitopen not in the kits lock')
 chk('boss-schedule: evil_elf' in u and 'boss-schedule: grave_lord' in u, 'Evil Elf + Grave Lord switched by Unlocks', 'boss switches missing (run update-104+)')
-m = re.search(r'nexo give \{player\} ([A-Za-z0-9_\-]+)', u)
+m = re.search(r'(?:nexo give \{player\} |\bn give )([A-Za-z0-9_\-]+)', u)
 nexo_ids = set()
 for f in glob.glob(P + '/Nexo/items/**/*.yml', recursive=True): nexo_ids |= set(re.findall(r'(?m)^([A-Za-z0-9_\-]+):\s*$', rd(f) or ''))
 chk(m and m.group(1) in nexo_ids, f'dragon reward item exists in Nexo ({m.group(1) if m else "-"})', f'dragon reward Nexo item NOT found: {m.group(1) if m else "none set"}')
