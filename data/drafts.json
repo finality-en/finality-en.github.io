@@ -10,37 +10,30 @@
    "servers": [
     "Diamond"
    ],
-   "title": "Season unlocks and community fund",
-   "summary": "New features unlock all season on Diamond SMP, and the server can fund boosts together.",
+   "title": "Diamond SMP: Season Unlocks",
+   "summary": "A new season where features unlock as it goes.",
    "sections": [
     {
      "title": "Season unlocks",
      "items": [
-      "Something new unlocks throughout the season. Type /unlocks to see what's open and what's coming.",
-      "Some unlocks are a mystery until 24 hours before.",
-      "Be online when something unlocks to get a reward.",
-      "The Nether opens on day 3 and the End on 9 January, with a big dragon fight."
+      "New features unlock all season. See them with /unlocks.",
+      "Kits open at 14:30 on launch day, and the Nether on Mon 21 Dec. The End opens on Sat 9 Jan.",
+      "Be online for an unlock, or join within 10 minutes, to get 250 coins."
      ]
     },
     {
      "title": "Community fund",
      "items": [
-      "Use /fund to put coins towards a server-wide goal. One goal at a time.",
-      "Goals include unlocking the Evil Elf, Double Coins, Haste II and Double XP.",
-      "The top 3 funders of each goal get coins back plus keys."
+      "Put coins into /fund to unlock the Evil Elf, Double Coins, Haste II and Double XP.",
+      "The top 3 funders get coins back and keys."
      ]
     },
     {
-     "title": "Season firsts",
+     "title": "Events",
      "items": [
-      "First into the Nether, first Ancient Debris, first Blaze Rod, first Fortress, first Bastion and first into the End each win a Finality Key."
-     ]
-    },
-    {
-     "title": "Dragon fight",
-     "items": [
-      "Everyone who helps kill the first dragon gets a Finality Key.",
-      "The top damagers win special End elytras."
+      "First into the Nether, the End and more each win a Finality Key.",
+      "The dragon's top 3 damagers win the Fungal Drift Elytra.",
+      "The Mega KOTH finale is on Fri 15 Jan at 20:00."
      ]
     }
    ]
