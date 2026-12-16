@@ -7,6 +7,32 @@ T="${T:-19:12}" RESTORE="$RESTORE" python3 - "$P" <<'PY'
 import os, re, sys, shutil, datetime
 from zoneinfo import ZoneInfo
 pl = sys.argv[1]; restore = os.environ.get('RESTORE') == '1'
+import re
+def sched_blocks(L):
+    """CMI Schedules.yml blocks: (name, start, end, indent). Works whether schedules are top-level or under 'Schedules:'."""
+    out = []
+    for i, l in enumerate(L):
+        m = re.match(r'^(\s*)([A-Za-z0-9_\-]+):\s*$', l)
+        if not m: continue
+        ind = len(m.group(1))
+        j = i + 1
+        while j < len(L) and (not L[j].strip() or L[j].lstrip().startswith('#')): j += 1
+        if j >= len(L) or not re.match(r'^' + ' ' * (ind + 2) + r'Enabled:', L[j]): continue
+        end = j
+        while end < len(L):
+            s = L[end]
+            if s.strip() and not s.lstrip().startswith('#') and len(s) - len(s.lstrip()) <= ind and end > i: break
+            end += 1
+        out.append((m.group(2), i, end, ind))
+    return out
+def set_enabled(L, name, val):
+    for n, a, b, ind in sched_blocks(L):
+        if n == name:
+            for j in range(a, b):
+                if re.match(r'^' + ' ' * (ind + 2) + r'Enabled:', L[j]):
+                    new = ' ' * (ind + 2) + 'Enabled: ' + ('true' if val else 'false')
+                    if L[j] != new: L[j] = new; return True
+    return False
 uk = ZoneInfo('Europe/London'); now = datetime.datetime.now(uk)
 def edit(path, fn, label):
     if not os.path.isfile(path): print('  missing:', os.path.relpath(path, pl)); return
@@ -36,7 +62,9 @@ if not restore:
     edit(uc, u, f'Unlocks: TEST launch {L} UK, no Discord posts, whitelist stays ON, launch will NOT turn warzone regen on')
     edit(bc, lambda s: re.sub(r"(?m)^(discord:\n  enabled:) true", r"\1 false", s).replace("commands: ['cmi schedule WarzoneRegeneration']", "commands: []  # TEST: was ['cmi schedule WarzoneRegeneration']"),
          'Bosses: Discord posts OFF, boss spawns will NOT run warzone regen')
-    edit(sc, lambda s: re.sub(r'(?m)^(  WarzoneRegeneration:\n(?:    (?!Enabled).*\n)*?    Enabled:) true', r'\1 false', s), 'CMI: warzone regen schedule OFF')
+    def regen_off(s):
+        L = s.split('\n'); set_enabled(L, 'WarzoneRegeneration', False); return '\n'.join(L)
+    edit(sc, regen_off, 'CMI: warzone regen schedule OFF')
     print(f'\nStart Diamond now. Unlocks launches at {when:%H:%M}.')
 else:
     def u(s):

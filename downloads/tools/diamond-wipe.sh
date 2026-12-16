@@ -113,13 +113,36 @@ if skrows:
     open(skv, 'w', encoding='utf-8').write('\n'.join(keep_rows)); os.chown(skv, os.stat(pl).st_uid, os.stat(pl).st_gid)
     print(f'Skript: removed {len(skrows)} player variables')
 # ---- warzone regen off now
+import re
+def sched_blocks(L):
+    """CMI Schedules.yml blocks: (name, start, end, indent). Works whether schedules are top-level or under 'Schedules:'."""
+    out = []
+    for i, l in enumerate(L):
+        m = re.match(r'^(\s*)([A-Za-z0-9_\-]+):\s*$', l)
+        if not m: continue
+        ind = len(m.group(1))
+        j = i + 1
+        while j < len(L) and (not L[j].strip() or L[j].lstrip().startswith('#')): j += 1
+        if j >= len(L) or not re.match(r'^' + ' ' * (ind + 2) + r'Enabled:', L[j]): continue
+        end = j
+        while end < len(L):
+            s = L[end]
+            if s.strip() and not s.lstrip().startswith('#') and len(s) - len(s.lstrip()) <= ind and end > i: break
+            end += 1
+        out.append((m.group(2), i, end, ind))
+    return out
+def set_enabled(L, name, val):
+    for n, a, b, ind in sched_blocks(L):
+        if n == name:
+            for j in range(a, b):
+                if re.match(r'^' + ' ' * (ind + 2) + r'Enabled:', L[j]):
+                    new = ' ' * (ind + 2) + 'Enabled: ' + ('true' if val else 'false')
+                    if L[j] != new: L[j] = new; return True
+    return False
 if os.path.isfile(sch):
-    lines = open(sch, encoding='utf-8').read().split('\n'); inb = False; done = False
-    for i, l in enumerate(lines):
-        if re.match(r'^  WarzoneRegeneration:\s*$', l): inb = True; continue
-        if inb and re.match(r'^  \S', l): break
-        if inb and re.match(r'^    Enabled:\s*true\s*$', l, re.I): lines[i] = '    Enabled: false'; done = True
-    open(sch, 'w', encoding='utf-8').write('\n'.join(lines))
+    L = open(sch, encoding='utf-8').read().split('\n')
+    done = set_enabled(L, 'WarzoneRegeneration', False)
+    open(sch, 'w', encoding='utf-8').write('\n'.join(L))
     print('Warzone regen schedule: OFF' if done else 'Warzone regen schedule: already off / not found')
 # ---- Unlocks: turn it back on at launch
 uc = pl + '/FinalityUnlocks/config.yml'
