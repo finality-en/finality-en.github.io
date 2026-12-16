@@ -49,8 +49,6 @@ P = [
  ('plugins/PlayerVaults/newvaults', 'player vaults'),
  ('plugins/pvpstats/pvpstats.yml', 'PvP stats'),
  ('plugins/ajLeaderboards/past-resets', 'old leaderboards'),
- ('plugins/FinalityAdvent/data.yml', 'advent calendar claims'),
- ('plugins/ChristmasMelodies/volumes.yml', 'music volume settings'),
  ('plugins/Skript/backups', 'old Skript backups'),
  ('plugins/FinalityItems/santa-grants.yml', 'santa hat grants'),
  ('plugins/FinalityPvP/names.yml', 'PvP name cache'),
@@ -58,7 +56,7 @@ P = [
 for pat, why in P: add(pat, why)
 listed = {os.path.realpath(p) for p, _ in wipe}
 # ---- anything else that holds player data? (report only)
-keep = {'FancyNpcs', 'Vulcan', 'TeamEvents', 'LuckPerms', 'FinalityBans', 'ChatSentry', 'SVCMute', 'CoreProtect', 'FinalityRankSync', 'DiscordSRV', 'CMILib', 'spark', '.paper-remapped', 'bStats', 'FancyAnalytics'}
+keep = {'FinalityAdvent', 'ChristmasMelodies', 'FancyNpcs', 'Vulcan', 'TeamEvents', 'LuckPerms', 'FinalityBans', 'ChatSentry', 'SVCMute', 'CoreProtect', 'FinalityRankSync', 'DiscordSRV', 'CMILib', 'spark', '.paper-remapped', 'bStats', 'FancyAnalytics'}
 uuids = {os.path.splitext(f)[0].lower() for f in os.listdir(v + '/world/playerdata') if f.endswith('.dat')} if os.path.isdir(v + '/world/playerdata') else set()
 ure = re.compile(r'[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}', re.I)
 unknown = []
