@@ -1,0 +1,121 @@
+#!/usr/bin/env bash
+# Diamond SMP full player wipe (pre-launch). Default = DRY RUN (shows what would go, changes nothing).
+#   sudo bash diamond-wipe.sh            -> dry run
+#   sudo GO=1 bash diamond-wipe.sh       -> really wipe (Diamond must be STOPPED). Backs everything up first.
+# Keeps: LuckPerms (store + staff ranks), FinalityBans, ChatSentry, SVCMute, CoreProtect, FinalityRankSync, DiscordSRV, builds/worlds.
+# Resets: Nether + End. Turns the warzone regen schedule OFF; Finality Unlocks turns it back ON at launch.
+V=/var/lib/pterodactyl/volumes/71ff3aec-d103-4466-a9cd-58c06500b906
+SID=71ff3aec-d103-4466-a9cd-58c06500b906
+if [ "$GO" = "1" ]; then
+  if docker ps --format '{{.Names}}' 2>/dev/null | grep -q "$SID"; then echo "Diamond is RUNNING - stop it in the panel first, then run this again."; exit 1; fi
+fi
+GO="$GO" python3 - "$V" <<'PY'
+import os, re, sys, glob, json, shutil, tarfile, time
+v = sys.argv[1]; pl = v + '/plugins'; GO = os.environ.get('GO') == '1'
+def g(pattern): return sorted(glob.glob(os.path.join(v, pattern)))
+wipe = []          # (path, why)
+def add(pattern, why):
+    for p in g(pattern):
+        if os.path.exists(p): wipe.append((p, why))
+# ---- worlds: player files in every world, fresh Nether + End
+for lvl in g('*/level.dat'):
+    w = os.path.dirname(lvl)
+    for sub in ('playerdata', 'stats', 'advancements'):
+        for f in sorted(glob.glob(os.path.join(w, sub, '*'))): wipe.append((f, 'player file'))
+add('world_nether', 'fresh Nether'); add('world_the_end', 'fresh End')
+# ---- plugins (player data only)
+P = [
+ ('plugins/CMI/cmi.sqlite.db*', 'CMI users: balance, homes, playtime, kit cooldowns'),
+ ('plugins/CoinsEngine/data.db*', 'coins'),
+ ('plugins/EconomyShopGUI-Premium/*.db*', 'shop limits/player data'),
+ ('plugins/PvPManager/database.db*', 'PvP toggles / newbie protection'),
+ ('plugins/VotingPlugin/Users.db*', 'vote points / streaks'),
+ ('plugins/UltraCosmetics/data', 'cosmetics player data'),
+ ('plugins/BetterTeams/teamInfo', 'teams'), ('plugins/BetterTeams/teams.yml', 'teams'),
+ ('plugins/VeinMiner/veinminer.db*', 'veinminer toggles'),
+ ('plugins/AxKoth/data.mv.db', 'KOTH stats'), ('plugins/AxKoth/data.trace.db', 'KOTH stats'),
+ ('plugins/ajLeaderboards/cache.mv.db', 'leaderboards'), ('plugins/XLeaderBoards/*.mv.db', 'leaderboards'),
+ ('plugins/BetterRTP/data', 'RTP cooldowns'),
+ ('plugins/Multiverse-Inventories/players', 'per-world inventories'),
+ ('plugins/Multiverse-Inventories/playernames.json', 'per-world inventories'),
+ ('plugins/Multiverse-Inventories/groups/*/*.json', 'per-world inventories'),
+ ('plugins/Multiverse-Inventories/worlds/*/*.json', 'per-world inventories'),
+ ('plugins/FinalityChallenges/data.yml', 'challenges progress'), ('plugins/FinalityChallenges/mined.yml', 'challenges progress'),
+ ('plugins/FinalityItems/perks.yml', 'perks'), ('plugins/FinalityItems/coin-drops-today.yml', 'coin drop limits'),
+ ('plugins/finality-classes/players.yml', 'classes'),
+ ('plugins/FinalityBosses/last-fights.yml', 'boss fight leaderboards'),
+ ('plugins/FinalityUnlocks/data.yml', 'unlocks test progress'),
+]
+for pat, why in P: add(pat, why)
+listed = {os.path.realpath(p) for p, _ in wipe}
+# ---- anything else that holds player data? (report only)
+keep = {'LuckPerms', 'FinalityBans', 'ChatSentry', 'SVCMute', 'CoreProtect', 'FinalityRankSync', 'DiscordSRV', 'CMILib', 'spark', '.paper-remapped', 'bStats', 'FancyAnalytics'}
+uuids = {os.path.splitext(f)[0].lower() for f in os.listdir(v + '/world/playerdata') if f.endswith('.dat')} if os.path.isdir(v + '/world/playerdata') else set()
+ure = re.compile(r'[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}', re.I)
+unknown = []
+for name in sorted(os.listdir(pl)):
+    if name in keep or not os.path.isdir(os.path.join(pl, name)): continue
+    for d, ds, fs in os.walk(os.path.join(pl, name)):
+        if any(os.path.realpath(d).startswith(x + os.sep) or os.path.realpath(d) == x for x in listed): continue
+        uf = [f for f in fs if ure.fullmatch(os.path.splitext(f)[0] or '')]
+        if len(uf) >= 3: unknown.append((d, f'{len(uf)} player files')); continue
+        for f in fs:
+            fp = os.path.join(d, f)
+            if os.path.realpath(fp) in listed or not f.lower().endswith(('.yml', '.yaml', '.json', '.csv', '.txt')): continue
+            if '.bak' in f or os.path.getsize(fp) > 20_000_000: continue
+            try: found = {m.lower() for m in ure.findall(open(fp, encoding='utf-8', errors='replace').read())} & uuids
+            except Exception: continue
+            if len(found) >= 2: unknown.append((fp, f'{len(found)} players inside'))
+rel = lambda p: os.path.relpath(p, v)
+print('===== WILL BE WIPED')
+grp = {}
+for p, why in wipe: grp.setdefault(why, []).append(p)
+for why, ps in grp.items():
+    print(f'  {why}: ' + (f'{len(ps)} files' if len(ps) > 3 else ', '.join(rel(p) for p in ps)))
+print('===== ALSO HOLDS PLAYER DATA (NOT wiped yet - tell Claude which to add)')
+for p, why in unknown: print(f'  {rel(p)}  ({why})')
+if not unknown: print('  nothing else found')
+print('===== CMI/Saves files (kept - warps etc.)')
+print('  ' + ', '.join(sorted(os.listdir(pl + '/CMI/Saves'))) if os.path.isdir(pl + '/CMI/Saves') else '  -')
+sch = pl + '/CMI/Settings/Schedules.yml'
+if not GO:
+    print('\nDRY RUN - nothing changed.'); sys.exit(0)
+# ---- backup then wipe
+B = f'/root/diamond-wipe-backup-{time.strftime("%Y%m%d-%H%M")}.tar.gz'
+with tarfile.open(B, 'w:gz') as t:
+    for p, _ in wipe: t.add(p, arcname=rel(p))
+    for extra in (sch, pl + '/FinalityUnlocks/config.yml'):
+        if os.path.exists(extra): t.add(extra, arcname=rel(extra))
+print(f'\nBackup: {B}')
+for p, _ in wipe:
+    if os.path.isdir(p) and not os.path.islink(p): shutil.rmtree(p)
+    elif os.path.exists(p): os.remove(p)
+print(f'Wiped {len(wipe)} items.')
+# ---- warzone regen off now
+if os.path.isfile(sch):
+    lines = open(sch, encoding='utf-8').read().split('\n'); inb = False; done = False
+    for i, l in enumerate(lines):
+        if re.match(r'^  WarzoneRegeneration:\s*$', l): inb = True; continue
+        if inb and re.match(r'^  \S', l): break
+        if inb and re.match(r'^    Enabled:\s*true\s*$', l, re.I): lines[i] = '    Enabled: false'; done = True
+    open(sch, 'w', encoding='utf-8').write('\n'.join(lines))
+    print('Warzone regen schedule: OFF' if done else 'Warzone regen schedule: already off / not found')
+# ---- Unlocks: turn it back on at launch
+uc = pl + '/FinalityUnlocks/config.yml'
+if os.path.isfile(uc):
+    s = open(uc, encoding='utf-8').read()
+    if 'WarzoneRegeneration' not in s:
+        m = re.search(r'(\n  launch:\n(?:    .*\n)*?    commands: \[[^\n]*\][^\n]*\n)', s)
+        if m:
+            ins = ('    config-set:   # warzone regen stays off until launch\n'
+                   '      - {plugin: CMI, file: Settings/Schedules.yml, path-ends-with: "WarzoneRegeneration.Enabled", unlocked: true, locked: false}\n'
+                   '    after-config: ["cmi reload"]\n')
+            s = s[:m.end()] + ins + s[m.end():]
+            open(uc, 'w', encoding='utf-8').write(s); print('Unlocks: warzone regen switches back ON at launch')
+        else: print('WARNING: launch entry not found in Unlocks config - turn warzone regen on by hand at launch')
+# ---- file owner back to the server user
+st = os.stat(pl)
+for p in (sch, uc):
+    if os.path.exists(p): os.chown(p, st.st_uid, st.st_gid)
+print('\nDone. Start Diamond SMP.')
+PY
