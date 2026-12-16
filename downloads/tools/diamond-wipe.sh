@@ -52,6 +52,8 @@ P = [
  ('plugins/FinalityAdvent/data.yml', 'advent calendar claims'),
  ('plugins/ChristmasMelodies/volumes.yml', 'music volume settings'),
  ('plugins/Skript/backups', 'old Skript backups'),
+ ('plugins/FinalityItems/santa-grants.yml', 'santa hat grants'),
+ ('plugins/FinalityPvP/names.yml', 'PvP name cache'),
 ]
 for pat, why in P: add(pat, why)
 listed = {os.path.realpath(p) for p, _ in wipe}
@@ -85,7 +87,7 @@ if os.path.isfile(skv):
     skrows = [l for l in open(skv, encoding='utf-8', errors='replace').read().split('\n') if ure.search(l.split(',')[0] if l else '')]
     print(f'  Skript player variables: {len(skrows)} rows (other Skript variables kept)')
 listed.add(os.path.realpath(skv))
-for x in ('plugins/CMI/Saves/SkinsCache.yml', 'plugins/FinalityItems/santa-grants.yml', 'plugins/FinalityPvP/names.yml'):
+for x in ('plugins/CMI/Saves/SkinsCache.yml',):
     listed.add(os.path.realpath(os.path.join(v, x)))
 unknown = [(p, w) for p, w in unknown if os.path.realpath(p) not in listed and not any(os.path.realpath(p).startswith(x + os.sep) for x in listed)]
 print('===== ALSO HOLDS PLAYER DATA (NOT wiped yet - tell Claude which to add)')
