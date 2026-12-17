@@ -1,0 +1,120 @@
+# Random teleport menu - opened by /rtp, /wild, /rtpmenu and the spawn NPC (FinalityUnlocks redirects them here).
+menu_title: '&8Random Teleport'
+size: 27
+update_interval: 1
+items:
+  filler:
+    material: GRAY_STAINED_GLASS_PANE
+    slots: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 14, 16, 17, 18, 19, 20, 21, 23, 24, 25, 26]
+    display_name: ' '
+    priority: 10
+  overworld:
+    material: GRASS_BLOCK
+    slot: 11
+    display_name: '&a&lOverworld'
+    lore:
+      - '&7Teleport somewhere random'
+      - '&7inside the world border.'
+      - ''
+      - '&a&l✔ &aOpen'
+      - ''
+      - '&eClick to teleport!'
+    left_click_commands: ['[close]', '[player] rtp world world']
+    right_click_commands: ['[close]', '[player] rtp world world']
+  nether_open:
+    material: NETHERRACK
+    slot: 13
+    priority: 1
+    update: true
+    display_name: '&c&lThe Nether'
+    lore:
+      - '&7Teleport somewhere random'
+      - '&7in the Nether, below the roof.'
+      - ''
+      - '&a&l✔ &aOpen'
+      - ''
+      - '&eClick to teleport!'
+    view_requirement:
+      requirements:
+        unlocked:
+          type: string equals
+          input: '%finalityunlocks_lock_nether%'
+          output: 'open'
+    left_click_commands: ['[close]', '[player] rtp world world_nether']
+    right_click_commands: ['[close]', '[player] rtp world world_nether']
+  nether_locked:
+    material: NETHERRACK
+    slot: 13
+    priority: 2
+    update: true
+    display_name: '&c&lThe Nether &8(&c✖ Locked&8)'
+    lore:
+      - '&7The Nether hasn''t opened yet.'
+      - ''
+      - '&c&l✖ &cOpens in &f%finalityunlocks_lockin_nether%'
+      - '&8%finalityunlocks_lockdate_nether%'
+      - ''
+      - '&7See everything coming this'
+      - '&7season with &f/unlocks&7.'
+    left_click_commands:
+      - '[message] &c&l✖ &cThe Nether is still locked! It opens in &f%finalityunlocks_lockin_nether% &8(%finalityunlocks_lockdate_nether%)&c.'
+      - '[message] &7Type &f/unlocks &7to see everything that unlocks this season.'
+      - '[sound] ENTITY_VILLAGER_NO'
+    right_click_commands:
+      - '[message] &c&l✖ &cThe Nether is still locked! It opens in &f%finalityunlocks_lockin_nether% &8(%finalityunlocks_lockdate_nether%)&c.'
+      - '[message] &7Type &f/unlocks &7to see everything that unlocks this season.'
+      - '[sound] ENTITY_VILLAGER_NO'
+  end_open:
+    material: END_STONE
+    slot: 15
+    priority: 1
+    update: true
+    display_name: '&5&lThe End'
+    lore:
+      - '&7Teleport somewhere random'
+      - '&7on the main End island.'
+      - ''
+      - '&a&l✔ &aOpen'
+      - ''
+      - '&eClick to teleport!'
+    view_requirement:
+      requirements:
+        unlocked:
+          type: string equals
+          input: '%finalityunlocks_lock_end%'
+          output: 'open'
+    left_click_commands: ['[close]', '[player] rtp world world_the_end']
+    right_click_commands: ['[close]', '[player] rtp world world_the_end']
+  end_locked:
+    material: END_STONE
+    slot: 15
+    priority: 2
+    update: true
+    display_name: '&5&lThe End &8(&c✖ Locked&8)'
+    lore:
+      - '&7The End hasn''t opened yet.'
+      - ''
+      - '&c&l✖ &cOpens in &f%finalityunlocks_lockin_end%'
+      - '&8%finalityunlocks_lockdate_end%'
+      - ''
+      - '&7See everything coming this'
+      - '&7season with &f/unlocks&7.'
+    left_click_commands:
+      - '[message] &c&l✖ &cThe End is still locked! It opens in &f%finalityunlocks_lockin_end% &8(%finalityunlocks_lockdate_end%)&c.'
+      - '[message] &7Type &f/unlocks &7to see everything that unlocks this season.'
+      - '[sound] ENTITY_VILLAGER_NO'
+    right_click_commands:
+      - '[message] &c&l✖ &cThe End is still locked! It opens in &f%finalityunlocks_lockin_end% &8(%finalityunlocks_lockdate_end%)&c.'
+      - '[message] &7Type &f/unlocks &7to see everything that unlocks this season.'
+      - '[sound] ENTITY_VILLAGER_NO'
+  unlocks:
+    material: CLOCK
+    slot: 22
+    display_name: '&e&lSeason Unlocks'
+    lore:
+      - '&7The Nether, the End and more'
+      - '&7unlock as the season goes on.'
+      - ''
+      - '&eClick to open &f/unlocks'
+    left_click_commands: ['[close]', '[player] unlocks']
+    right_click_commands: ['[close]', '[player] unlocks']
