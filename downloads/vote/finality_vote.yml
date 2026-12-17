@@ -1,0 +1,155 @@
+# Vote menu - opened by /vote (FinalityUnlocks redirects a bare /vote here), /votemenu and the vote NPC.
+menu_title: '&8Vote for Finality'
+size: 27
+update_interval: 1
+items:
+  filler:
+    material: GRAY_STAINED_GLASS_PANE
+    slots: [0, 1, 2, 3, 5, 6, 7, 8, 10, 12, 14, 16, 18, 19, 20, 21, 23, 24, 25, 26]
+    display_name: ' '
+    priority: 10
+  stats:
+    material: 'head-%player_name%'
+    slot: 4
+    update: true
+    display_name: '&e&lYour votes'
+    lore:
+      - '&7Today: &f%VotingPlugin_Total_Daily%&7/3 sites'
+      - '&7This month: &f%VotingPlugin_Total_Monthly%'
+      - '&7All time: &f%VotingPlugin_Total_AllTime%'
+      - '&7Daily streak: &f%VotingPlugin_DailyVoteStreak% &7days'
+      - ''
+      - '&7Vote on all 3 sites every day!'
+  rewards:
+    material: CHEST
+    slot: 9
+    display_name: '&6&lVote rewards'
+    lore:
+      - '&7Every vote: &f1 Vote Key'
+      - '&7All 3 sites in one day:'
+      - '&f  + a Vote Lootbox'
+      - ''
+      - '&7Rewards arrive as soon as'
+      - '&7the site tells us you voted.'
+  site_pmc:
+    material: EMERALD
+    slot: 11
+    update: true
+    display_name: '&a&lPlanet Minecraft'
+    lore:
+      - '&7Next vote: &f%VotingPlugin_Next_PMC%'
+      - ''
+      - '&7Reward: &f1 Vote Key'
+      - ''
+      - '&eClick to get the vote link!'
+    left_click_commands:
+      - '[close]'
+      - '[message] &8&m                                        '
+      - '[minimessage] <gray>» <click:open_url:"https://www.planetminecraft.com/server/finality-lifesteal-smp/vote/"><hover:show_text:"<gray>Open Planet Minecraft"><green><bold><u>Click here to vote on Planet Minecraft</u></bold></hover></click>'
+      - '[message] &7Type your name exactly: &f%player_name%'
+      - '[message] &8&m                                        '
+      - '[sound] ENTITY_EXPERIENCE_ORB_PICKUP'
+    right_click_commands:
+      - '[close]'
+      - '[message] &8&m                                        '
+      - '[minimessage] <gray>» <click:open_url:"https://www.planetminecraft.com/server/finality-lifesteal-smp/vote/"><hover:show_text:"<gray>Open Planet Minecraft"><green><bold><u>Click here to vote on Planet Minecraft</u></bold></hover></click>'
+      - '[message] &7Type your name exactly: &f%player_name%'
+      - '[message] &8&m                                        '
+      - '[sound] ENTITY_EXPERIENCE_ORB_PICKUP'
+  site_mcsl:
+    material: DIAMOND
+    slot: 13
+    update: true
+    display_name: '&b&lMinecraft Server List'
+    lore:
+      - '&7Next vote: &f%VotingPlugin_Next_MCSL%'
+      - ''
+      - '&7Reward: &f1 Vote Key'
+      - ''
+      - '&eClick to get the vote link!'
+    left_click_commands:
+      - '[close]'
+      - '[message] &8&m                                        '
+      - '[minimessage] <gray>» <click:open_url:"https://minecraft-serverlist.com/server/4395"><hover:show_text:"<gray>Open Minecraft Server List"><aqua><bold><u>Click here to vote on Minecraft Server List</u></bold></hover></click>'
+      - '[message] &7Type your name exactly: &f%player_name%'
+      - '[message] &8&m                                        '
+      - '[sound] ENTITY_EXPERIENCE_ORB_PICKUP'
+    right_click_commands:
+      - '[close]'
+      - '[message] &8&m                                        '
+      - '[minimessage] <gray>» <click:open_url:"https://minecraft-serverlist.com/server/4395"><hover:show_text:"<gray>Open Minecraft Server List"><aqua><bold><u>Click here to vote on Minecraft Server List</u></bold></hover></click>'
+      - '[message] &7Type your name exactly: &f%player_name%'
+      - '[message] &8&m                                        '
+      - '[sound] ENTITY_EXPERIENCE_ORB_PICKUP'
+  site_minecraftserversorg:
+    material: GOLD_INGOT
+    slot: 15
+    update: true
+    display_name: '&6&lMinecraftServers.org'
+    lore:
+      - '&7Next vote: &f%VotingPlugin_Next_MinecraftServersOrg%'
+      - ''
+      - '&7Reward: &f1 Vote Key'
+      - ''
+      - '&eClick to get the vote link!'
+    left_click_commands:
+      - '[close]'
+      - '[message] &8&m                                        '
+      - '[minimessage] <gray>» <click:open_url:"https://minecraftservers.org/vote/684217"><hover:show_text:"<gray>Open MinecraftServers.org"><gold><bold><u>Click here to vote on MinecraftServers.org</u></bold></hover></click>'
+      - '[message] &7Type your name exactly: &f%player_name%'
+      - '[message] &8&m                                        '
+      - '[sound] ENTITY_EXPERIENCE_ORB_PICKUP'
+    right_click_commands:
+      - '[close]'
+      - '[message] &8&m                                        '
+      - '[minimessage] <gray>» <click:open_url:"https://minecraftservers.org/vote/684217"><hover:show_text:"<gray>Open MinecraftServers.org"><gold><bold><u>Click here to vote on MinecraftServers.org</u></bold></hover></click>'
+      - '[message] &7Type your name exactly: &f%player_name%'
+      - '[message] &8&m                                        '
+      - '[sound] ENTITY_EXPERIENCE_ORB_PICKUP'
+  all:
+    material: BELL
+    slot: 22
+    display_name: '&e&lAll vote links'
+    lore:
+      - '&7Get all 3 links in chat at once.'
+      - ''
+      - '&eClick!'
+    left_click_commands:
+      - '[close]'
+      - '[message] &8&m                                        '
+      - '[message] &e&lVote links &7(click each one):'
+      - '[minimessage] <gray>» <click:open_url:"https://www.planetminecraft.com/server/finality-lifesteal-smp/vote/"><hover:show_text:"<gray>Open Planet Minecraft"><green><bold><u>Click here to vote on Planet Minecraft</u></bold></hover></click>'
+      - '[minimessage] <gray>» <click:open_url:"https://minecraft-serverlist.com/server/4395"><hover:show_text:"<gray>Open Minecraft Server List"><aqua><bold><u>Click here to vote on Minecraft Server List</u></bold></hover></click>'
+      - '[minimessage] <gray>» <click:open_url:"https://minecraftservers.org/vote/684217"><hover:show_text:"<gray>Open MinecraftServers.org"><gold><bold><u>Click here to vote on MinecraftServers.org</u></bold></hover></click>'
+      - '[message] &7Vote on all 3 today for a &fVote Lootbox&7!'
+      - '[message] &8&m                                        '
+      - '[sound] ENTITY_EXPERIENCE_ORB_PICKUP'
+    right_click_commands:
+      - '[close]'
+      - '[message] &8&m                                        '
+      - '[message] &e&lVote links &7(click each one):'
+      - '[minimessage] <gray>» <click:open_url:"https://www.planetminecraft.com/server/finality-lifesteal-smp/vote/"><hover:show_text:"<gray>Open Planet Minecraft"><green><bold><u>Click here to vote on Planet Minecraft</u></bold></hover></click>'
+      - '[minimessage] <gray>» <click:open_url:"https://minecraft-serverlist.com/server/4395"><hover:show_text:"<gray>Open Minecraft Server List"><aqua><bold><u>Click here to vote on Minecraft Server List</u></bold></hover></click>'
+      - '[minimessage] <gray>» <click:open_url:"https://minecraftservers.org/vote/684217"><hover:show_text:"<gray>Open MinecraftServers.org"><gold><bold><u>Click here to vote on MinecraftServers.org</u></bold></hover></click>'
+      - '[message] &7Vote on all 3 today for a &fVote Lootbox&7!'
+      - '[message] &8&m                                        '
+      - '[sound] ENTITY_EXPERIENCE_ORB_PICKUP'
+  website:
+    material: COMPASS
+    slot: 17
+    display_name: '&b&lOur website'
+    lore:
+      - '&ffinalitymc.org'
+      - ''
+      - '&7Guide, stats, leaderboards'
+      - '&7and the ban list.'
+      - ''
+      - '&eClick for the link!'
+    left_click_commands:
+      - '[close]'
+      - '[minimessage] <gray>» <click:open_url:"https://finalitymc.org"><hover:show_text:"<gray>Open finalitymc.org"><aqua><bold><u>finalitymc.org</u></bold></hover></click> <gray>- guide, stats, leaderboards & bans'
+      - '[sound] UI_BUTTON_CLICK'
+    right_click_commands:
+      - '[close]'
+      - '[minimessage] <gray>» <click:open_url:"https://finalitymc.org"><hover:show_text:"<gray>Open finalitymc.org"><aqua><bold><u>finalitymc.org</u></bold></hover></click> <gray>- guide, stats, leaderboards & bans'
+      - '[sound] UI_BUTTON_CLICK'
