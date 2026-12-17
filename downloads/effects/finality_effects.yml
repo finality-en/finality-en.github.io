@@ -1,0 +1,39 @@
+# /effects menu - one place for kill effects (/ke) and cosmetics (UltraCosmetics). FinalityUnlocks opens it on a bare /effects.
+menu_title: '&8Effects & Cosmetics'
+size: 27
+items:
+  filler:
+    material: GRAY_STAINED_GLASS_PANE
+    slots: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13, 14, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26]
+    display_name: ' '
+    priority: 10
+  kill_effects:
+    material: DIAMOND_SWORD
+    slot: 11
+    hide_attributes: true
+    display_name: '&#F5B8D0&lKill Effects'
+    lore:
+      - '&#AEB6C2Effects and sounds that play'
+      - '&#AEB6C2when you kill a player.'
+      - ''
+      - '&#9EE6B8✔ &#E3E7EEKill effects'
+      - '&#9EE6B8✔ &#E3E7EEKill sounds'
+      - ''
+      - '&#FFD3A5Click to open!'
+    left_click_commands: ['[close]', '[player] ke<delay=3>']
+    right_click_commands: ['[close]', '[player] ke<delay=3>']
+  cosmetics:
+    material: FIREWORK_ROCKET
+    slot: 15
+    hide_attributes: true
+    display_name: '&#A8E6F0&lCosmetics'
+    lore:
+      - '&#AEB6C2Particles, pets, hats,'
+      - '&#AEB6C2gadgets and more.'
+      - ''
+      - '&#9EE6B8✔ &#E3E7EEParticle & projectile effects'
+      - '&#9EE6B8✔ &#E3E7EEPets, hats & gadgets'
+      - ''
+      - '&#FFD3A5Click to open!'
+    left_click_commands: ['[close]', '[player] uc menu main<delay=3>']
+    right_click_commands: ['[close]', '[player] uc menu main<delay=3>']
