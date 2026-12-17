@@ -20,8 +20,8 @@ items:
       - '&#9EE6B8✔ &#E3E7EEKill sounds'
       - ''
       - '&#FFD3A5Click to open!'
-    left_click_commands: ['[close]', '[player] ke<delay=3>']
-    right_click_commands: ['[close]', '[player] ke<delay=3>']
+    left_click_commands: ['[close]', '[player] killeffects<delay=3>']
+    right_click_commands: ['[close]', '[player] killeffects<delay=3>']
   cosmetics:
     material: FIREWORK_ROCKET
     slot: 15
