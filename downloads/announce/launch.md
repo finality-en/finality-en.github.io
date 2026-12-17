@@ -7,6 +7,7 @@ The wait is over. **The season starts NOW.** :crossed_swords:
 ### :video_game: How to join
 **IP:** `finalitymc.org`
 Join the hub → pick **Diamond SMP** in the server selector
+:map: **World border:** Overworld **50,000 × 50,000** · Nether & End **25,000 × 25,000**
 
 ### :calendar: Today
 :gift: **Launch coins** — join in the next 10 minutes to grab them
