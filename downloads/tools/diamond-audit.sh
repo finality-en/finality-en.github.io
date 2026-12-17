@@ -15,13 +15,23 @@ def block(s, key):
     m = re.search(r'(?m)^  ' + re.escape(key) + r':\n((?:    .*\n|\n)*)', s or ''); return m.group(1) if m else ''
 print('===== Finality Unlocks')
 u = rd(P + '/FinalityUnlocks/config.yml') or ''
-chk('launch: "2026-12-19 13:00"' in u, 'launch Sat 19 Dec 13:00', 'launch time is NOT 2026-12-19 13:00: ' + str(re.search(r'(?m)^launch:.*$', u).group(0) if re.search(r'(?m)^launch:.*$', u) else '?'))
+import datetime
+from zoneinfo import ZoneInfo
+_lm = re.search(r'(?m)^launch:\s*"([^"]+)"', u)
+try: LAUNCH = datetime.datetime.strptime(_lm.group(1), '%Y-%m-%d %H:%M').replace(tzinfo=ZoneInfo('Europe/London'))
+except Exception: LAUNCH = None
+def at(off):
+    m = re.fullmatch(r'\+(?:(\d+)d)?(?:(\d+)h)?(?:(\d+)m)?', off or '')
+    return LAUNCH + datetime.timedelta(days=int(m.group(1) or 0), hours=int(m.group(2) or 0), minutes=int(m.group(3) or 0)) if (m and LAUNCH) else None
+fmt = lambda d: d.strftime('%a %d %b %Y %H:%M') if d else '?'
+chk(LAUNCH and LAUNCH > datetime.datetime.now(ZoneInfo('Europe/London')), 'launch ' + fmt(LAUNCH), 'launch time is missing or already passed: ' + fmt(LAUNCH))
 chk(not re.search(r'(?m)^launch-reset:\s*false', u), 'test progress wiped automatically at launch', 'launch-reset is OFF')
 chk(re.search(r'(?m)^  channel-id:\s*"1578837181349503048"', u), 'posts go to the Unlocks Discord channel', 'Unlocks Discord channel not set', 'WARN')
 lb = block(u, 'launch')
 chk('whitelist off' in lb, 'whitelist turns off at launch', 'launch does NOT turn the whitelist off')
 chk('cmi-schedule: WarzoneRegeneration' in lb, 'warzone regen switches on at launch', 'launch does NOT switch warzone regen on (run update-109)')
-chk('"+27d7h"' in block(u, 'mega_koth') and 'axkoth start mega' in block(u, 'mega_koth'), 'Mega KOTH Fri 15 Jan 20:00', 'Mega KOTH not moved (run mega-koth-move)')
+_mk = re.search(r'(?m)^    at:\s*"([^"]+)"', block(u, 'mega_koth'))
+chk(_mk and 'axkoth start mega' in block(u, 'mega_koth'), 'Mega KOTH ' + fmt(at(_mk.group(1) if _mk else '')), 'Mega KOTH not set up in the Unlocks timeline')
 chk(not re.search(r'(?m)^\s+mystery:\s*true', u), 'no mystery unlocks', 'some unlocks are still mysteries', 'WARN')
 chk('kitopen' in u, '/kitopen locked with kits', '/kitopen not in the kits lock')
 chk('boss-schedule: evil_elf' in u and 'boss-schedule: grave_lord' in u, 'Evil Elf + Grave Lord switched by Unlocks', 'boss switches missing (run update-104+)')
