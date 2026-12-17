@@ -58,6 +58,9 @@ for i, l in enumerate(L):
 chk(regen == 'false', 'warzone regen OFF until launch', f'warzone regen is {regen}')
 chk(not re.search(r'StoreSale|CastleRaid|SALE|% ?OFF|CASTLE RAID', sc), 'no store sale / castle raid schedules', 'sale or castle raid text still in CMI schedules')
 r('OK', 'schedules running: ' + (', '.join(en) or 'none'))
+az = P + '/ArenaRegen/arenas/warzone.datc'
+azs = os.path.getsize(az) if os.path.exists(az) else 0
+chk(azs > 100_000_000, f'warzone arena saved ({azs // 1_000_000} MB)', f'warzone arena save is only {azs // 1_000_000} MB - a corner click missed, redo /ar create warzone')
 print('===== Server')
 sp = rd(D + '/server.properties') or ''
 chk(re.search(r'(?m)^white-list=true', sp), 'whitelist ON (until launch)', 'whitelist is OFF')
