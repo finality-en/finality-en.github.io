@@ -23,7 +23,7 @@ items:
     left_click_commands: ['[close]', '[player] killeffects<delay=3>']
     right_click_commands: ['[close]', '[player] killeffects<delay=3>']
   cosmetics:
-    material: FIREWORK_ROCKET
+    material: NETHER_STAR
     slot: 15
     hide_attributes: true
     display_name: '&#A8E6F0&lCosmetics'
