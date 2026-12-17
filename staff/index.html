@@ -28,13 +28,18 @@
 </div></section>
 <script src="../assets/a.js"></script>
 <script>
-const S0={admins:["parsleyjosh","mxrceI"],mods:["JasekFlare","The_Mocro","yozinhoo"],helpers:["BigManMao1","_phantomize","Veltra_m"],media:["octaurro"]};
+const S0={admins:["parsleyjosh","mxrceI"],mods:["JasekFlare","The_Mocro","yozinhoo"],helpers:["BigManMao1","NumbnessYT","_phantomize","Veltra_m"],media:["Octaurro"]};
+// LuckPerms gives names in lower case: show them the way players actually spell them (stats files + known spellings)
+const CASE={};[].concat(...Object.values(S0)).forEach(n=>CASE[n.toLowerCase()]=n);
+const nice=n=>CASE[String(n).toLowerCase()]||n;
+const learn=d=>{const add=n=>{if(n&&!CASE[n.toLowerCase()])CASE[n.toLowerCase()]=n};(d&&d.players||[]).forEach(p=>add(p.n));(d&&d.worlds||[]).forEach(w=>(w.players||[]).forEach(p=>add(p.n)))};
 const ok=n=>/^\.?[A-Za-z0-9_]{1,17}$/.test(n);
-const card=(n,r)=>'<a class="panel mem rv" href="../players/#'+encodeURIComponent(n)+'"><img src="'+FN.body(n)+'" alt="'+n+'" loading="lazy"><b>'+n+'</b><span class="rank '+r+'">'+r.toUpperCase()+'</span></a>';
-const R=S=>{[["admins","admin"],["mods","mod"],["helpers","helper"],["media","media"]].forEach(([k,r])=>{document.getElementById(k).innerHTML=(S[k]||[]).filter(ok).map(n=>card(n,r)).join("")});FN.reveal();};
+const card=(n,r)=>{n=nice(n);return '<a class="panel mem rv" href="../players/#'+encodeURIComponent(n)+'"><img src="'+FN.body(n)+'" alt="'+n+'" loading="lazy"><b>'+n+'</b><span class="rank '+r+'">'+r.toUpperCase()+'</span></a>'};
+const R=S=>{[["admins","admin"],["mods","mod"],["helpers","helper"],["media","media"]].forEach(([k,r])=>{document.getElementById(k).innerHTML=(S[k]||[]).filter(ok).map(n=>card(n,r)).sort((a,b)=>a.toLowerCase().localeCompare(b.toLowerCase())).join("")});FN.reveal();};
 R(S0);
 // live list: read from LuckPerms every hour by the store server (data/staff.json)
-fetch("/data/staff.json?t="+Date.now()).then(r=>r.ok?r.json():null).then(d=>{if(d&&Array.isArray(d.admins)&&d.admins.length)R(d)}).catch(()=>{});
+const J=u=>fetch(u+"?t="+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null);
+Promise.all(["/data/players.json","/data/players-diamond.json","/data/ffa.json"].map(J)).then(a=>{a.forEach(learn);return J("/data/staff.json")}).then(d=>R(d&&Array.isArray(d.admins)&&d.admins.length?d:S0));
 </script>
 </body>
 </html>
