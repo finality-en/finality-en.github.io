@@ -13,11 +13,11 @@ import os, re, sys, shutil
 P = sys.argv[1]
 wg = P + '/WorldGuard/worlds/world/regions.yml'
 t = open(wg, encoding='utf-8').read()
-m = re.search(r'(?m)^  spawn:\n((?:    .*\n|      .*\n)*)', t)
+m = re.search(r'(?m)^( +)spawn:\n((?:\1 +.*\n)*)', t)
 if not m: print('  ✖ no "spawn" region found in WorldGuard (world) - nothing changed'); sys.exit(0)
-b = m.group(1)
+b = m.group(2)
 def corner(k):
-    mm = re.search(r'(?m)^    ' + k + r':\s*\{([^}]*)\}', b) or re.search(r'(?m)^    ' + k + r':\s*\n((?:      .*\n)+)', b)
+    mm = re.search(r'(?m)^ +' + k + r':\s*\{([^}]*)\}', b)
     blk = mm.group(1)
     return [int(float(re.search(a + r':\s*(-?[\d.]+)', blk).group(1))) for a in ('x', 'y', 'z')]
 lo, hi = corner('min'), corner('max')
