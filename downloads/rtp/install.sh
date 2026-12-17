@@ -7,7 +7,7 @@ V=/var/lib/pterodactyl/volumes/71ff3aec-d103-4466-a9cd-58c06500b906; P=$V/plugin
 R=https://raw.githubusercontent.com/finality-en/finality-en.github.io/$H/downloads/rtp
 B=/root/plugin-backup-diamond-$(date +%Y%m%d-%H%M); mkdir -p "$B"
 curl -fsSLo /tmp/FinalityUnlocks-1.0.11.jar $R/FinalityUnlocks-1.0.11.jar && echo "88d7e5454996db2d8aaf39ced11252efae05be81d6d98add5c079ed9fbbc1b05  /tmp/FinalityUnlocks-1.0.11.jar" | sha256sum -c
-curl -fsSLo /tmp/finality_rtp.yml $R/finality_rtp.yml && echo "3f66db78f2fce33aeefdddd7b5d7cede4935a298aefed66385d42e00b35f7ba3  /tmp/finality_rtp.yml" | sha256sum -c
+curl -fsSLo /tmp/finality_rtp.yml $R/finality_rtp.yml && echo "8ed137abc1451565cc98e630226dde3e6d516f8359530663e4377a6d9f6a5c35  /tmp/finality_rtp.yml" | sha256sum -c
 U=$(stat -c %u "$P"); G=$(stat -c %g "$P")
 for f in "$P"/FinalityUnlocks-*.jar; do [ -e "$f" ] && mv "$f" "$B/"; done
 cp "$P/BetterRTP/config.yml" "$P/DeluxeMenus/config.yml" "$P/FinalityUnlocks/config.yml" "$B/" 2>/dev/null || true

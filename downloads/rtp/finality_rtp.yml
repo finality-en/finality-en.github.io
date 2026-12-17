@@ -116,5 +116,6 @@ items:
       - '&7unlock as the season goes on.'
       - ''
       - '&eClick to open &f/unlocks'
-    left_click_commands: ['[close]', '[player] unlocks']
-    right_click_commands: ['[close]', '[player] unlocks']
+    # opened 3 ticks after the close, so closing this menu can't close /unlocks straight away
+    left_click_commands: ['[close]', '[player] unlocks <delay=3>']
+    right_click_commands: ['[close]', '[player] unlocks <delay=3>']
