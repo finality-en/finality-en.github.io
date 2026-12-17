@@ -7,9 +7,9 @@ H=${H:?set H}; P=${P:-/opt/finality/public-site}
 R=https://raw.githubusercontent.com/finality-en/finality-en.github.io/$H/downloads/store-theme
 B=/root/store-theme-backup-$(date +%Y%m%d-%H%M); mkdir -p $B; cp -a $P/index.html $P/faq.html $P/terms.html $P/privacy.html $P/thanks.html $B/
 T=$(mktemp -d)
-curl -fsSLo $T/store-a.css $R/store-a.css && echo "805c085457bf0a052184e899d7130db31ada2df45e67ad2cc1c77749e11cd0ec  $T/store-a.css" | sha256sum -c --quiet
-curl -fsSLo $T/hero-diamond.webp $R/hero-diamond.webp && echo "04105283480f0cde6b828f2391d852425fdd23c6dc2aeeea4f4ab26fafc78b08  $T/hero-diamond.webp" | sha256sum -c --quiet
-curl -fsSLo $T/hero-spearmace.webp $R/hero-spearmace.webp && echo "eb4a105b3e47b48d51ad75dc47ca6920f7d1b83a7f8e916a881e91b55918f79c  $T/hero-spearmace.webp" | sha256sum -c --quiet
+curl -fsSLo $T/store-a.css $R/store-a.css && echo "4c05ff099e03432e86436db87d4dda999c56999b225f933414f709aaee27dfa7  $T/store-a.css" | sha256sum -c --quiet
+curl -fsSLo $T/hero-diamond.webp $R/hero-diamond.webp && echo "c4e36c061afb1e534ba622c8b41f80b40a2be0e2205d0a715c3ef27f0220f8da  $T/hero-diamond.webp" | sha256sum -c --quiet
+curl -fsSLo $T/hero-spearmace.webp $R/hero-spearmace.webp && echo "c035e4bae7aa23d1e2cf24ad98abbd40904a75f08776622514fc48384e942306  $T/hero-spearmace.webp" | sha256sum -c --quiet
 O=$(stat -c %u:%g $P/index.html)
 install -m 644 $T/store-a.css $P/assets/store-a.css; install -m 644 $T/hero-diamond.webp $T/hero-spearmace.webp $P/assets/img/
 chown $O $P/assets/store-a.css $P/assets/img/hero-diamond.webp $P/assets/img/hero-spearmace.webp
