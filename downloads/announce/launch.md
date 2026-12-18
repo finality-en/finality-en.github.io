@@ -1,5 +1,3 @@
-@everyone
-
 # :gem: DIAMOND SMP IS NOW OPEN :gem:
 
 The wait is over. **The season starts NOW.** :crossed_swords:
