@@ -41,7 +41,7 @@ const show=(n,auto)=>{const r=$("#res"),k=String(n||"").trim().toLowerCase();if(
 const lb=s=>{cur=s;let rows;if(s==="elo"){const b={};W.forEach(w=>w.players.forEach(x=>{if(!b[x.u]||b[x.u].e<x.e)b[x.u]=Object.assign({w:w.name},x)}));rows=Object.values(b).sort((a,c)=>c.e-a.e).slice(0,20).map(x=>[x,x.e+" ELO"])}
   else{const pool=s==="kd"?P.filter(p=>p.k>=25):P,v=s==="kd"?kd:p=>p[s];rows=pool.slice().sort((a,c)=>v(c)-v(a)).slice(0,20).map(p=>[p,s==="kd"?kd(p).toFixed(2)+" K/D":s==="bs"?p.bs+" streak":p.k+" kills"])}
   const col=(L,o)=>'<div class="board">'+L.map(([p,v],i)=>'<a href="#'+encodeURIComponent(p.n)+'"><span class="n g'+(i+o+1)+'">#'+(i+o+1)+'</span><img src="'+FN.head(p.u,32)+'" alt="" loading="lazy"><span>'+esc(p.n)+(p.t?'<span class="sub">'+esc(p.t)+'</span>':"")+'</span><span class="k">'+v+'</span></a>').join("")+'</div>';
-  $("#lb").innerHTML=rows.length?col(rows.slice(0,10),0)+col(rows.slice(10),10):'<div class="board" style="grid-column:1/-1"><div class="empty">'+(SV==="diamond"&&s!=="elo"?"Diamond SMP opens Saturday 19 December at 1pm UK. Stats show here from the first kill.":"No stats yet.")+'</div></div>'};
+  $("#lb").innerHTML=rows.length?col(rows.slice(0,10),0)+col(rows.slice(10),10):'<div class="board" style="grid-column:1/-1"><div class="empty">'+(SV==="diamond"&&s!=="elo"?"Diamond SMP is live. Stats show here from the first kill.":"No stats yet.")+'</div></div>'};
 const setSV=(k,first)=>{SV=k;document.querySelectorAll("#seg button").forEach(b=>b.classList.toggle("on",b.dataset.v===k));
   const lbEl=$("#lb");if(!first)lbEl.classList.add("out");
   (DATA[k]?Promise.resolve(DATA[k]):FN.json(SRC[k]).catch(()=>({players:[]})).then(d=>DATA[k]=d)).then(d=>setTimeout(()=>{if(SV!==k)return;P=d.players||[];

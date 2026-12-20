@@ -46,13 +46,13 @@
       <ul><li>Evil Elf &amp; Frost King bosses</li><li>Glacier, Astral &amp; Demonic sets</li><li>Seasonal classes &amp; KOTH</li></ul>
       <span class="mc red">Play now</span></div>
     </a>
-    <a class="mode dm rv" href="https://discord.gg/tmEXFTuJkz" target="_blank" rel="noopener">
+    <a class="mode dm rv" href="guide/diamond/">
       <div class="art" style="background-image:url(img/diamond-sm.webp)"><video muted loop playsinline preload="none" data-src="vid/diamond-sm.mp4"></video></div>
-      <span class="st soon"><i></i>Opens Sat 19 Dec · 1pm UK</span>
+      <span class="st"><i></i>Live</span>
       <div class="body"><h3>Diamond SMP</h3>
       <p>Diamond gear, no maces, no netherite armour. Pure skill PvP on a fresh map.</p>
-      <div class="cd" id="dcd">…</div>
-      <span class="mc">Get notified</span></div>
+      <ul><li>Grave Lord &amp; Evil Elf bosses</li><li>Season unlocks &amp; Community Fund</li><li>Classes, KOTH &amp; custom weapons</li></ul>
+      <span class="mc red">Play now</span></div>
     </a>
     <a class="mode ffa rv" href="/ffa/">
       <div class="art" style="background-image:url(img/ffa-sm.webp)"><video muted loop playsinline preload="none" data-src="vid/ffa2-sm.mp4"></video></div>
@@ -150,15 +150,14 @@ if(!still){let cur=$("#hvA"),nxt=$("#hvB"),i=0,vis=true;
 const pad=n=>String(n).padStart(2,"0");
 const box=(el,s)=>{const d=Math.floor(s/86400),h=Math.floor(s/3600)%24,m=Math.floor(s/60)%60,x=s%60;el.innerHTML=(d?"<div><b>"+d+"</b><small>DAYS</small></div>":"")+[[h,"HRS"],[m,"MIN"],[x,"SEC"]].map(([v,l])=>"<div><b>"+pad(v)+"</b><small>"+l+"</small></div>").join("")};
 const uk=()=>{const p=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/London",hour:"numeric",minute:"numeric",second:"numeric",hourCycle:"h23"}).formatToParts(new Date());const g=t=>+p.find(x=>x.type===t).value;return g("hour")*3600+g("minute")*60+g("second")};
-const DIA=Date.parse("2026-12-19T13:00:00Z");
 (function tick(){const n=uk(),sl=[63000,72000],nx=sl.find(s=>s>n);box($("#koth"),nx!=null?nx-n:86400-n+sl[0]);
-  const dl=Math.max(0,Math.floor((DIA-Date.now())/1000));$("#dcd").textContent=dl?"Opens in "+Math.floor(dl/86400)+"d "+Math.floor(dl/3600)%24+"h "+Math.floor(dl/60)%60+"m "+dl%60+"s":"Open now!";setTimeout(tick,1000)})();
+  setTimeout(tick,1000)})();
 // stats: SpearMace / Diamond switch (cached, fades between)
 const SRC={spearmace:"/data/players.json",diamond:"/data/players-diamond.json"},NAME={spearmace:"SpearMace SMP",diamond:"Diamond SMP"},cache={};let seen=false,curS="spearmace";
 const count=(el,to)=>{if(!seen){el.textContent=to.toLocaleString();return}let s=null;const f=t=>{s=s||t;const k=Math.min(1,(t-s)/900);el.textContent=Math.round(to*(1-Math.pow(1-k,3))).toLocaleString();if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
 const fill=(k,d)=>{const P=d.players||[];$("#s-kick").textContent="This season · "+NAME[k];
   if(!P.length){["#s-kills","#s-players","#s-teams"].forEach(x=>$(x).textContent="–");
-    $("#spot").innerHTML='<div style="grid-column:1/-1;padding:30px 4px"><div class="tag">'+NAME[k]+'</div><h3>Stats start soon</h3><div class="team">'+(k==="diamond"?"Diamond SMP opens Saturday 19 December at 1pm UK. The leaderboard fills up from the first kill.":"No stats yet.")+'</div></div>';
+    $("#spot").innerHTML='<div style="grid-column:1/-1;padding:30px 4px"><div class="tag">'+NAME[k]+'</div><h3>'+(k==="diamond"?"Diamond SMP is live":"No stats yet")+'</h3><div class="team">'+(k==="diamond"?"Stats are syncing. The leaderboard fills up from the first kill.":"Check back soon.")+'</div></div>';
     $("#board").innerHTML='<div class="empty">Nobody on the board yet. Be the first.</div>';return}
   count($("#s-kills"),P.reduce((a,p)=>a+p.k,0));count($("#s-players"),P.length);count($("#s-teams"),new Set(P.map(p=>p.t).filter(Boolean)).size);
   const top=P.slice().sort((a,b)=>b.k-a.k),t=top[0];
