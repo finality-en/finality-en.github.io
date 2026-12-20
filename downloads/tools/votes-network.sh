@@ -79,7 +79,9 @@ shutil.copy2(jar, vp + '/nuvotifier.jar'); own(vp + '/nuvotifier.jar', vp)
 nd = vp + '/nuvotifier'; os.makedirs(nd + '/rsa', exist_ok=True)
 for k in ('public.key', 'private.key'): shutil.copy2(rsa + '/' + k, nd + '/rsa/' + k)
 q = lambda v: '"' + v.replace('\\', '\\\\').replace('"', '\\"') + '"'
-tok = '\n'.join('%s = %s' % (q(k), q(v)) for k, v in tokens.items())
+# Velocity's TOML reader keeps quotes in key names, so write plain keys wherever TOML allows it
+bare = lambda k: k if re.fullmatch(r'[A-Za-z0-9_-]+', k) else q(k)
+tok = '\n'.join('%s = %s' % (bare(k), q(v)) for k, v in tokens.items())
 toml = '''# NuVotifier on Velocity (Finality). Receives every vote on 8192 and forwards it to smp AND diamond.
 host = "0.0.0.0"
 port = 8192
