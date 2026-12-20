@@ -79,7 +79,7 @@
 
 <section class="sec" style="padding-top:30px" id="season"><div class="w">
   <div class="head-row rv"><div><div class="kick" id="s-kick">This season · SpearMace SMP</div><h2>Blood on the board.</h2></div>
-    <div class="seg" id="s-seg" role="tablist" aria-label="Server"><button class="on sm" data-s="spearmace" role="tab" aria-selected="true">SpearMace SMP</button><button class="dm" data-s="diamond" role="tab" aria-selected="false">Diamond SMP</button></div></div>
+    <div class="seg" id="s-seg" role="tablist" aria-label="Server"><button class="sm" data-s="spearmace" role="tab" aria-selected="false">SpearMace SMP</button><button class="on dm" data-s="diamond" role="tab" aria-selected="true">Diamond SMP</button></div></div>
   <div class="sgrid swap" id="s-body">
   <div class="rv">
     <div class="nums">
@@ -153,7 +153,7 @@ const uk=()=>{const p=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/London",
 (function tick(){const n=uk(),sl=[63000,72000],nx=sl.find(s=>s>n);box($("#koth"),nx!=null?nx-n:86400-n+sl[0]);
   setTimeout(tick,1000)})();
 // stats: SpearMace / Diamond switch (cached, fades between)
-const SRC={spearmace:"/data/players.json",diamond:"/data/players-diamond.json"},NAME={spearmace:"SpearMace SMP",diamond:"Diamond SMP"},cache={};let seen=false,curS="spearmace";
+const SRC={spearmace:"/data/players.json",diamond:"/data/players-diamond.json"},NAME={spearmace:"SpearMace SMP",diamond:"Diamond SMP"},cache={};let seen=false,curS="diamond";
 const count=(el,to)=>{if(!seen){el.textContent=to.toLocaleString();return}let s=null;const f=t=>{s=s||t;const k=Math.min(1,(t-s)/900);el.textContent=Math.round(to*(1-Math.pow(1-k,3))).toLocaleString();if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
 const fill=(k,d)=>{const P=d.players||[];$("#s-kick").textContent="This season · "+NAME[k];
   if(!P.length){["#s-kills","#s-players","#s-teams"].forEach(x=>$(x).textContent="–");
@@ -166,7 +166,7 @@ const fill=(k,d)=>{const P=d.players||[];$("#s-kick").textContent="This season �
 const show=k=>{curS=k;const body=$("#s-body");body.classList.add("out");
   (cache[k]?Promise.resolve(cache[k]):FN.json(SRC[k]).catch(()=>({players:[]})).then(d=>cache[k]=d)).then(d=>setTimeout(()=>{if(curS!==k)return;fill(k,d);body.classList.remove("out")},seen?180:0))};
 $("#s-seg").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(!b||b.dataset.s===curS)return;$("#s-seg").querySelectorAll("button").forEach(x=>{x.classList.toggle("on",x===b);x.setAttribute("aria-selected",x===b)});show(b.dataset.s)});
-show("spearmace");
+show("diamond");
 new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){seen=true;o.disconnect();if(cache[curS])fill(curS,cache[curS])}}).observe($("#s-body"));
 FN.json("/data/bans.json").then(d=>$("#s-bans").textContent=(d.bans||[]).length);
 FN.json("data/updates.json").then(d=>{$("#ups").innerHTML=d.updates.slice(0,3).map(u=>'<a class="panel u rv in" href="updates/#'+u.id+'"><span class="d">'+FN.date(Date.parse(u.date))+' · <em>'+u.servers.join(" · ")+'</em></span><h4>'+esc(u.title)+'</h4><p>'+esc(u.summary)+'</p><span class="more">Read more »</span></a>').join("")});

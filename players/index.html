@@ -22,13 +22,13 @@
 </div></section>
 <section class="sec" style="padding-top:44px"><div class="w">
   <div id="res"></div>
-  <div class="head-row" style="margin-top:10px"><div><div class="kick" id="upd">This season</div><h2>Leaderboards</h2></div><div class="seg" id="seg" role="tablist" aria-label="Server"><button class="on sm" data-v="spearmace">SpearMace SMP</button><button class="dm" data-v="diamond">Diamond SMP</button></div></div>
+  <div class="head-row" style="margin-top:10px"><div><div class="kick" id="upd">This season</div><h2>Leaderboards</h2></div><div class="seg" id="seg" role="tablist" aria-label="Server"><button class="sm" data-v="spearmace">SpearMace SMP</button><button class="on dm" data-v="diamond">Diamond SMP</button></div></div>
   <div class="tabs" id="tabs" style="margin:0 0 20px"><button class="mc sm on" data-s="k">Kills</button><button class="mc sm" data-s="kd">K/D</button><button class="mc sm" data-s="bs">Best streak</button><button class="mc sm" data-s="elo">FFA ELO</button></div>
   <div class="grid2 swap" id="lb"><div class="board"><div class="empty">Loading…</div></div></div>
 </div></section>
 <script src="../assets/a.js"></script>
 <script>
-let P=[],F={},W=[],SV=(new URLSearchParams(location.search).get("s")==="diamond")?"diamond":"spearmace",UPD=null;const DATA={};const SRC={spearmace:"/data/players.json",diamond:"/data/players-diamond.json"},SN={spearmace:"SpearMace SMP",diamond:"Diamond SMP"};let STAFF={parsleyjosh:"Admin",mxrcei:"Admin",octaurro:"Media",yozinhoo:"Mod",jasekflare:"Mod",the_mocro:"Mod",bigmanmao1:"Helper",_phantomize:"Helper",veltra_m:"Helper"};
+let P=[],F={},W=[],SV=(new URLSearchParams(location.search).get("s")==="spearmace")?"spearmace":"diamond",UPD=null;const DATA={};const SRC={spearmace:"/data/players.json",diamond:"/data/players-diamond.json"},SN={spearmace:"SpearMace SMP",diamond:"Diamond SMP"};let STAFF={parsleyjosh:"Admin",mxrcei:"Admin",octaurro:"Media",yozinhoo:"Mod",jasekflare:"Mod",the_mocro:"Mod",bigmanmao1:"Helper",_phantomize:"Helper",veltra_m:"Helper"};
 const rankOf=p=>{const s=STAFF[p.n.toLowerCase()];if(s)return s;return p.r&&!/^(owner|admin|mod|helper|default)$/i.test(p.r)?p.r:""};const $=s=>document.querySelector(s),esc=FN.esc,kd=p=>p.d?p.k/p.d:p.k;
 const show=(n,auto)=>{const r=$("#res"),k=String(n||"").trim().toLowerCase();if(!k){r.innerHTML="";return}
   const p=P.find(x=>x.n.toLowerCase()===k),f=F[k];
