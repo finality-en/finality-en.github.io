@@ -1,0 +1,105 @@
+name: finality-classes
+version: 1.26.3
+main: com.season.abilities.SeasonAbilitiesPlugin
+api-version: '1.21'
+softdepend: [PlaceholderAPI, Vulcan]
+author: Season
+description: Finality Classes - Diamond SMP build (no maces)
+commands:
+  class:
+    description: Select or manage your season class
+    usage: /class [class|info|menu|help]
+    aliases: [seasonclass, sclass]
+    permission: seasonabilities.use
+    permission-message: You do not have permission to use /class.
+  guide:
+    description: Get a link to the server guide
+    usage: /guide [topic]
+    aliases: [wiki]
+permissions:
+  seasonabilities.use:
+    description: Base access to /class
+    default: true
+  seasonabilities.info:
+    description: View your own class (/class info)
+    default: true
+  seasonabilities.info.others:
+    description: View another player's class (/class info <player>)
+    default: op
+  seasonabilities.select:
+    description: Select a class (/class <name> or the menu)
+    default: true
+  seasonabilities.class.select:
+    description: Alias of seasonabilities.select
+    default: true
+  seasonabilities.admin:
+    description: All SeasonAbilities admin commands
+    default: op
+    children:
+      seasonabilities.info.others: true
+      seasonabilities.admin.reset: true
+      seasonabilities.admin.force: true
+      seasonabilities.admin.list: true
+      seasonabilities.admin.refresh: true
+      seasonabilities.admin.reload: true
+      seasonabilities.admin.setseason: true
+      seasonabilities.admin.info: true
+      seasonabilities.admin.wipe: true
+      seasonabilities.admin.menu: true
+      seasonabilities.admin.token: true
+      seasonabilities.admin.edit: true
+      seasonabilities.admin.effect: true
+      seasonabilities.admin.bypass: true
+      seasonabilities.admin.roll: true
+      seasonabilities.admin.unlock: true
+  seasonabilities.admin.reset:
+    description: Reset a player's class (/class reset)
+    default: op
+  seasonabilities.admin.force:
+    description: Force-assign a class (/class force)
+    default: op
+  seasonabilities.admin.list:
+    description: List online players' classes and per-class stats (/class list, /class stats)
+    default: op
+  seasonabilities.admin.refresh:
+    description: Re-apply class effects to everyone (/class refresh)
+    default: op
+  seasonabilities.admin.reload:
+    description: Reload plugin config (/class reload)
+    default: op
+  seasonabilities.admin.setseason:
+    description: Change season id (/class setseason)
+    default: op
+  seasonabilities.admin.info:
+    description: Admin info access (same as info.others)
+    default: op
+  seasonabilities.admin.wipe:
+    description: Wipe ALL class data (/class wipe all [noroll])
+    default: op
+  seasonabilities.admin.menu:
+    description: Open the class picker for players (/class menu <player|all>)
+    default: op
+  seasonabilities.admin.token:
+    description: Give Class Reset Tokens (/class token <player|all> [amount])
+    default: op
+  seasonabilities.admin.edit:
+    description: Create, edit and delete classes in-game (/class create|edit|delete)
+    default: op
+  seasonabilities.admin.effect:
+    description: Give the Webwalker effect (/class webwalker)
+    default: op
+  seasonabilities.admin.bypass:
+    description: Toggle the testing bypass for a player (/class bypass)
+    default: op
+  seasonabilities.admin.roll:
+    description: Give Special Class Rolls (/class roll give)
+    default: op
+  seasonabilities.admin.unlock:
+    description: Unlock / lock a special class for a player this season (/class unlock|lock)
+    default: op
+  seasonabilities.token.use:
+    description: Use a Class Reset Token
+    default: true
+  seasonabilities.hide.see:
+    description: See players who are hidden in world-hide worlds
+    default: op

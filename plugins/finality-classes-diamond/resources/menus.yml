@@ -1,0 +1,323 @@
+# ═════════════════════════════════════════════════════════════
+#  Finality Classes — Menus  (menus.yml)
+#  Colours use & codes (&6 gold, &#E07A5F hex ...). After editing, run /class reload.
+# ═════════════════════════════════════════════════════════════
+
+# ═════════════════════════════════════════════════════════════
+#  CLASS MENU
+# ═════════════════════════════════════════════════════════════
+menu:
+  title: "&8Select Your Class &7({selected}/{slots})"
+  rows: auto                    # auto = grows with the number of classes, or a number 1–6
+  open-delay-ticks: 20          # wait after joining before it opens (20 ticks = 1 second)
+  lock-until-chosen: true       # re-opens if closed, until a class is picked
+  protect-while-choosing: true  # no damage while the menu is open
+  glow-available: false         # enchant glint on classes the player can pick
+  glow-selected: true           # enchant glint on the player's own classes
+  glow-special: true            # enchant glint on every special class
+  # First join / after /class reset: only the default classes are shown, it reads 0/1 and the
+  # menu closes once they pick. Special classes show up the next time they open /class.
+  first-pick-defaults-only: true
+  stay-open-after-first-pick: false  # (only used when first-pick-defaults-only is false)
+
+  filler:
+    enabled: true
+    material: BLACK_STAINED_GLASS_PANE
+
+  # Item in the top-middle explaining the choice. enabled: false to hide it.
+  info:
+    enabled: true
+    material: BOOK
+    name: "&fChoose Your Class"
+    lore:
+      - "&7Pick &fone default class&7 — it's"
+      - "&7final for &f{season}&7."
+      - ""
+      - "&7Unlock a &especial class&7 to equip"
+      - "&7on top. Switch specials any time."
+      - ""
+      - "&8Your classes: &f{selected}/{slots}"
+
+  # How every class item looks.
+  #   {color} {name} {symbol} {season} {effects}   ({symbol} = " ⚔", see nametag.menu-symbol)
+  #   {players} = players who picked this class this season
+  #   {online}  = of those, how many are online right now
+  #   {limit}   = "/10" if the class has a max-players limit, otherwise nothing
+  #   {max}     = the limit ("∞" if none)
+  #   A line that is only {lock}, {description}, {effects} or {status} becomes several lines.
+  #   {lock} = the LOCKED / UNLOCKED lines below (nothing for normal classes).
+  #   {type} = the special-tag lines (special classes only).
+  #   {upgrade} = level, Level II perks, XP bar and token status (default classes, see upgrade.class-menu).
+  class-name: "{color}{name}{symbol}"
+  class-lore:
+    - "{lock}"
+    - "{type}"
+    - "{description}"
+    - ""
+    - "&fAbility"
+    - "{effects}"
+    - "{upgrade}"
+    - ""
+    - "&8Players: &f{players}{limit} &8(&7{online} online&8)"
+    - ""
+    - "{status}"
+    - "&8Right-click for player info"
+  effect-line: "&8· &7{effect}"
+
+  # Shown on special classes ({type} in class-lore).
+  special-tag:
+    - "&6✦ &eSpecial class"
+
+  # Shown at the top of locked classes. The class's unlock-task lines follow "locked".
+  lock:
+    locked:
+      - "&c&l🔒 LOCKED"
+    unlocked:
+      - "&a&l🔓 UNLOCKED"
+    blank-line-after: true
+
+  # The {status} line(s), depending on the player. {item} = the token name, {cooldown} = seconds.
+  status:
+    available:                  # no default class yet
+      - "&aClick to select"
+    selected:                   # one of their default classes
+      - "&aYour class"
+    add-second:                 # they have a free 2nd default slot
+      - "&aClick to add as your 2nd class"
+    change:                     # default slots full
+      - "&7Requires a {item}"
+    special-available:
+      - "&eClick to equip"
+    special-selected:
+      - "&eEquipped &8· &7click to unequip"
+    special-switch:
+      - "&eClick to switch &8({cooldown}s cooldown)"
+    special-need-default:
+      - "&7Pick a default class first"
+    extra-available:            # Extra Class Token menu
+      - "&bClick to add as your 2nd class"
+    extra-owned:
+      - "&cYou already have this class"
+    full:
+      - "&cThis class is full"
+    locked:
+      - "&cNot available"
+
+  # Your own head, bottom-right → menu of every player with a class.
+  #   {classes} = your classes (defaults one colour, special yellow — see players-menu.class-line)
+  profile:
+    enabled: true
+    slot: -1                    # -1 = bottom-right corner
+    name: "&eClick to view all players"
+    lore:
+      - "{status}"
+      - ""
+      - "&8Your classes &7({selected}/{slots})"
+      - "{classes}"
+      - ""
+      - "&8Team"
+      - "&7{team}"
+      - ""
+      - "&8Stats"
+      - "&7Kills: &f{kills}"
+      - "&7Deaths: &f{deaths}"
+      - "&7K/D: &f{kdr}"
+      - "&7Streak: &f{streak} &8(best {best_streak})"
+
+  # Menu opened by the Extra Class Token (only default classes are shown).
+  extra-title: "&8Pick a Second Default Class"
+  extra-info:
+    enabled: true
+    material: AMETHYST_SHARD
+    glow: true
+    name: "&bChoose a Second Default Class"
+    lore:
+      - "&7Pick &fanother default class&7 to"
+      - "&7have alongside your current one."
+      - ""
+      - "&7It can't be one you already have."
+      - "&8Uses one {item}&8."
+
+  # Sound ids from https://minecraft.wiki/w/Sounds.json   ("" = no sound)
+  sounds:
+    open:   {sound: "block.note_block.chime", volume: 0.6, pitch: 1.2}
+    select: {sound: "entity.player.levelup", volume: 0.7, pitch: 1.4}
+    deny:   {sound: "block.note_block.bass", volume: 0.8, pitch: 0.6}
+
+# ═════════════════════════════════════════════════════════════
+#  PLAYER LIST  (right-click a class in the menu)
+#  Shows a head for everyone with that class. Back button top-right.
+#
+#  Head placeholders: {player} {status} {class} {effects} {season}
+#  plus your own placeholders below — each one is looked up through
+#  PlaceholderAPI for that player, with an "empty" value if there's nothing.
+#  You can also put any %placeholder% straight into the lore.
+#
+#  Needs PlaceholderAPI + the expansions:  /papi ecloud download BetterTeams
+#  (PVPStats registers its own placeholders.)
+# ═════════════════════════════════════════════════════════════
+roster:
+  enabled: true
+  title: "&8{class_plain} Players"
+
+  filler:
+    enabled: true
+    material: BLACK_STAINED_GLASS_PANE
+
+  header:
+    slot: 4
+    name: "{class}"
+    lore:
+      - "&7{players} player(s) &8· &7{online} online"
+
+  back:
+    slot: 8
+    material: RED_STAINED_GLASS_PANE
+    name: "&cBack"
+    lore:
+      - "&7Return to the class menu."
+
+  previous:
+    material: ARROW
+    name: "&7Previous Page"
+    lore:
+      - "&8Page {page} of {pages}"
+  next:
+    material: ARROW
+    name: "&7Next Page"
+    lore:
+      - "&8Page {page} of {pages}"
+
+  empty:
+    material: GRAY_DYE
+    name: "&7No players yet"
+    lore:
+      - "&8Nobody has chosen this class."
+
+  status:
+    online: "&aOnline"
+    offline: "&8Offline"
+
+  # name: {value: "%placeholder%", empty: "shown when blank"}   — use as {name} in the lore
+  # {player} inside a value is replaced with the head's player name.
+  placeholders:
+    team:        {value: "%betterteams_staticplayer_displayname_{player}%", empty: "&8No team"}
+    team_rank:   {value: "%betterteams_staticplayer_rank_{player}%", empty: "&8-"}
+    kills:       {value: "%slipcorpvpstats_kills%", empty: "0"}
+    deaths:      {value: "%slipcorpvpstats_deaths%", empty: "0"}
+    kdr:         {value: "%slipcorpvpstats_ratio%", empty: "0"}
+    streak:      {value: "%slipcorpvpstats_streak%", empty: "0"}
+    best_streak: {value: "%slipcorpvpstats_maxstreak%", empty: "0"}
+
+  head:
+    name: "&f{player}"
+    lore:
+      - "{status}"
+      - ""
+      - "&8Team"
+      - "&7{team}"
+      - ""
+      - "&8Stats"
+      - "&7Kills: &f{kills}"
+      - "&7Deaths: &f{deaths}"
+      - "&7K/D: &f{kdr}"
+      - "&7Streak: &f{streak} &8(best {best_streak})"
+
+# ═════════════════════════════════════════════════════════════
+#  ALL PLAYERS MENU  (click your head in the class menu)
+#  Everyone with a class, A–Z. The filter button cycles: all / special / default only.
+# ═════════════════════════════════════════════════════════════
+players-menu:
+  title: "&8All Players &7· {filter}"
+  filler:
+    enabled: true
+    material: BLACK_STAINED_GLASS_PANE
+  filters:
+    all: "All players"
+    special: "Special classes"
+    default: "Default classes only"
+  filter-button:
+    slot: 4
+    material: HOPPER
+    name: "&eFilter: &f{filter}"
+    selected-line: "&a▶ &f{name}"
+    other-line: "&8  {name}"
+    lore:
+      - ""
+      - "&8Click to change"
+  back:
+    slot: 8
+    material: RED_STAINED_GLASS_PANE
+    name: "&cBack"
+    lore:
+      - "&7Return to the class menu."
+  previous:
+    material: ARROW
+    name: "&7Previous Page"
+    lore:
+      - "&8Page {page} of {pages}"
+  next:
+    material: ARROW
+    name: "&7Next Page"
+    lore:
+      - "&8Page {page} of {pages}"
+  empty:
+    material: GRAY_DYE
+    name: "&7Nobody here yet"
+  # How each class is listed in {classes}: defaults in one colour, special in yellow
+  class-line:
+    default: "&8• &b{name}"
+    special: "&8• &e{name} &6✦"
+    none: "&8• none"
+  head:
+    name: "&f{player}"
+    lore:
+      - "{status}"
+      - ""
+      - "&8Classes &7({selected}/{slots})"
+      - "{classes}"
+      - ""
+      - "&8Team"
+      - "&7{team}"
+      - ""
+      - "&8Stats"
+      - "&7Kills: &f{kills}"
+      - "&7Deaths: &f{deaths}"
+      - "&7K/D: &f{kdr}"
+
+reset-menu:
+  title: "&8Reset Your Class"
+  rows: 3
+  filler:
+    enabled: true
+    material: BLACK_STAINED_GLASS_PANE
+  confirm:
+    slot: 11
+    material: LIME_STAINED_GLASS_PANE
+    name: "&aConfirm"
+    lore:
+      - "&7Reset both default classes"
+      - "&7and choose them again."
+      - ""
+      - "&8Uses one reset token"
+  info:
+    slot: 13
+    material: BLAZE_POWDER
+    glow: true
+    name: "&fCurrent Default Classes"
+    lore:
+      - "{defaults}"
+      - ""
+      - "&7Both of these are reset."
+      - "&aKept: &7special class, extra slot"
+      - "&7and upgrade levels."
+  back:
+    slot: 15
+    material: RED_STAINED_GLASS_PANE
+    name: "&cGo Back"
+    lore:
+      - "&7Keep your current class."
+  sounds:
+    open:    {sound: "block.note_block.chime", volume: 0.6, pitch: 1.0}
+    confirm: {sound: "block.beacon.deactivate", volume: 0.7, pitch: 1.4}
+    back:    {sound: "ui.button.click", volume: 0.6, pitch: 1.0}

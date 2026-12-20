@@ -1,0 +1,279 @@
+# ═════════════════════════════════════════════════════════════
+#  Finality Classes — Classes  (classes.yml)
+#  Colours use & codes (&6 gold, &#E07A5F hex ...). After editing, run /class reload.
+# ═════════════════════════════════════════════════════════════
+
+# ═════════════════════════════════════════════════════════════
+#  CLASSES
+#
+#  Easiest way: in-game with /class create <id>  and  /class edit <id>
+#  Or copy a block below, give it a new id and run /class reload.
+#  The menu resizes and re-spaces itself automatically.
+#
+#  name         Display name
+#  color        Colour of the name, e.g. "&6" or "&#E07A5F"
+#  tag          Letters before the player's name, e.g. "P" -> [P]  (colours: nametag in config.yml)
+#  symbol       Symbol for the class, e.g. "⚔". Shown after the name in /class, and before
+#               player names instead of the letters when nametag.style is "symbols"
+#  icon         Item shown in the menu (any Minecraft item id)
+#  effects      Potion effects:  SPEED  (level 1)  or  SPEED:2  (level 2)
+#               Class abilities (tune their numbers in abilities.yml):
+#                 DAMAGE:10%           +10% damage with any weapon
+#                 SWORD_DAMAGE:15%     also AXE_ SPEAR_ TRIDENT_ BOW_ CROSSBOW_
+#                 PROTECTION:10%       10% less damage taken from players
+#                 SWORD_PROTECTION:25% also AXE_ SPEAR_ TRIDENT_ BOW_ CROSSBOW_
+#                 MAX_HEALTH:-4        health points (2 = 1 heart). -4 = 8 hearts
+#                 BERSERK              +½ heart per PVPStats kill (up to berserk.max-hearts)
+#                 HEALING_AURA         heals nearby teammates
+#                 VANISH_ON_KILL       full invisibility + speed + cleanse after a player kill
+#                 BACKSTAB:20%         bonus damage when hitting a player from behind
+#                 THOR                 lightning every 5th hit
+#                 BLOODLUST            stacking damage + attack speed for kills and hit chains
+#                 BLEED                sword hits can make the target bleed
+#                 MELEE_PROTECTION:10% less damage from melee weapons
+#                 FALL_PROTECTION:20%  less fall damage
+#                 LAVA_SPEED:100%      faster in lava (100% = twice as fast)
+#                 SANCTUARY            Healer: sneak to heal fast (5m cooldown)
+#                 WEBWALKER:1-2        faster in cobwebs
+#  upgrade      Level II for default classes (Class Upgrade Token, see items.yml):
+#                 upgrade: {effects: [...], description: [...]}
+#  description  Lines under the name in the menu
+#  aliases      Extra names for /class <name>                    (optional)
+#  permission   Only players with this permission can pick it    ("" = everyone)
+#  max-players  Most players who can pick it this season          (0 = unlimited)
+#  enabled      false = hidden from the menu (players who have it keep it)
+#  special      true = a SPECIAL class: equipped on top of the player's default class
+#               (one special at a time, switch freely — see "special" in config.yml)
+#  rarity       Special Class Roll rarity: common, rare, epic or legendary (see "roll" in items.yml)
+#  locked       true = shows LOCKED until the player has unlock-permission
+#  unlock-permission   permission that unlocks it (default finality.unlock.<id>)
+#  unlock-task         lines telling players how to unlock it
+#  slot         Fixed menu slot — leave it out for automatic layout (recommended)
+# ═════════════════════════════════════════════════════════════
+classes:
+  pharo:
+    name: "Pharo"
+    color: "&6"
+    tag: "P"
+    symbol: "☀"
+    icon: BLAZE_POWDER
+    effects:
+      - FIRE_RESISTANCE
+    description:
+      - "&7Born beneath the desert sun."
+      - "&7Fire and lava hold no threat."
+    # Level II (Class Upgrade Token). These effects replace the ones above.
+    upgrade:
+      effects:
+        - FIRE_RESISTANCE
+        - "LAVA_SPEED:100%"
+      description:
+        - "2x movement speed in lava"
+    aliases: [pharaoh]
+    permission: ""
+    max-players: 0
+    enabled: true
+
+  ninja:
+    name: "Ninja"
+    color: "&b"
+    tag: "N"
+    symbol: "☾"
+    icon: FEATHER
+    effects:
+      - SPEED
+    description:
+      - "&7Light on your feet and always"
+      - "&7one step ahead."
+    upgrade:
+      effects:
+        - "SPEED:2"
+        - "FALL_PROTECTION:20%"
+      description:
+        - "Speed II"
+        - "20% less fall damage"
+    aliases: []
+    permission: ""
+    max-players: 0
+    enabled: true
+
+  haste:
+    name: "Haste"
+    color: "&e"
+    tag: "H"
+    symbol: "⛏"
+    icon: GOLDEN_PICKAXE
+    effects:
+      - HASTE
+    description:
+      - "&7Tireless hands that cut through"
+      - "&7stone in moments."
+    upgrade:
+      effects:
+        - "HASTE:2"
+      description:
+        - "Haste II"
+    aliases: []
+    permission: ""
+    max-players: 0
+    enabled: true
+
+  webwalker:
+    name: "Webwalker"
+    color: "&f"
+    tag: "W"
+    symbol: "✵"
+    icon: COBWEB
+    effects:
+      - "WEBWALKER:1"
+    description:
+      - "&7The ultimate escapist."
+      - "&7Webs trap everyone but you."
+    upgrade:
+      effects:
+        - "WEBWALKER:2"
+      description:
+        - "Webwalker II (10% faster in cobwebs)"
+    aliases: [weaver]
+    permission: ""
+    max-players: 0
+    enabled: true
+
+  # ── Special classes ── equipped on top of a default class. Locked until the player has the
+  #    unlock permission (e.g. with LuckPerms):
+  #    /lp user <name> permission set finality.unlock.berserker true
+  berserker:
+    name: "Berserker"
+    color: "&c"
+    tag: "B"
+    symbol: "⚒"
+    icon: IRON_AXE
+    effects:
+      - "MAX_HEALTH:-6"
+      - BERSERK
+      - "DAMAGE:10%"
+    description:
+      - "&7Fewer hearts, harder hits."
+      - "&7Every kill makes you tougher."
+    permission: ""
+    max-players: 0
+    enabled: true
+    special: true
+    rarity: common
+    locked: true
+    unlock-permission: "finality.unlock.berserker"
+    unlock-task:
+      - "&7Win &fKOTH&7 for a &6Special Class Roll&7."
+
+  knight:
+    name: "Knight"
+    color: "&9"
+    tag: "K"
+    symbol: "⚔"
+    icon: DIAMOND_SWORD
+    effects:
+      - "SWORD_DAMAGE:20%"
+      - "MELEE_PROTECTION:10%"
+      - BLEED
+    description:
+      - "&7A sword master who shrugs off"
+      - "&7hits and makes enemies bleed."
+    permission: ""
+    max-players: 0
+    enabled: true
+    special: true
+    rarity: rare
+    locked: true
+    unlock-permission: "finality.unlock.knight"
+    unlock-task:
+      - "&7Win &fKOTH&7 for a &6Special Class Roll&7."
+
+  healer:
+    name: "Healer"
+    color: "&d"
+    tag: "HL"
+    symbol: "✚"
+    icon: GLISTERING_MELON_SLICE
+    effects:
+      - REGENERATION
+      - HEALING_AURA
+      - SANCTUARY
+    description:
+      - "&7Heals your team. Sneak to heal"
+      - "&7fast and repair your armour."
+    permission: ""
+    max-players: 0
+    enabled: true
+    special: true
+    rarity: epic
+    locked: true
+    unlock-permission: "finality.unlock.healer"
+    unlock-task:
+      - "&7Win &fKOTH&7 for a &6Special Class Roll&7."
+
+  assassin:
+    name: "Assassin"
+    color: "&5"
+    tag: "A"
+    symbol: "☠"
+    icon: ENDER_EYE
+    effects:
+      - SPEED
+      - "BACKSTAB:30%"
+      - "EXECUTE:25%"
+      - VANISH_ON_KILL
+      - SMOKE_BOMB
+    description:
+      - "&7Strike from behind, finish the weak,"
+      - "&7and vanish when the fight turns."
+    permission: ""
+    max-players: 0
+    enabled: true
+    special: true
+    rarity: legendary
+    locked: true
+    unlock-permission: "finality.unlock.assassin"
+    unlock-task:
+      - "&7Win &fKOTH&7 for a &6Special Class Roll&7."
+
+  thor:
+    name: "Thor"
+    color: "&3"
+    tag: "T"
+    symbol: "⚡"
+    icon: GOLDEN_AXE
+    effects:
+      - THOR
+    description:
+      - "&7Every 5th hit calls down"
+      - "&7lightning on your enemy."
+    permission: ""
+    max-players: 0
+    enabled: true
+    special: true
+    rarity: epic
+    locked: true
+    unlock-permission: "finality.unlock.thor"
+    unlock-task:
+      - "&7Win &fKOTH&7 for a &6Special Class Roll&7."
+
+  bloodlust:
+    name: "Bloodlust"
+    color: "&4"
+    tag: "BL"
+    symbol: "❤"
+    icon: REDSTONE
+    effects:
+      - BLOODLUST
+    description:
+      - "&7Combo one enemy for huge damage,"
+      - "&7but every chain hit costs you ½ heart."
+    permission: ""
+    max-players: 0
+    enabled: true
+    special: true
+    rarity: legendary
+    locked: true
+    unlock-permission: "finality.unlock.bloodlust"
+    unlock-task:
+      - "&7Win &fKOTH&7 for a &6Special Class Roll&7."
