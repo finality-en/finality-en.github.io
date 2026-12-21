@@ -26,16 +26,12 @@ KRAK2=/path/to/krak2 bash build.sh
 Bump `version:` in `resources/plugin.yml` before building a new release.
 
 ## History
-- **1.26.3** (20 Dec 2026) - Menu ability text reads the real config. Since the config split, the
-  combined config held each file's sections by reference, so `classes.getRoot()` was just `classes.yml`
-  (no `abilities` section) and every auto ability line fell back to built-in defaults
-  (Berserker showed "max 15 hearts" while the real cap is `abilities.yml` `berserk.max-hearts: 13`).
-  Fix: `ClassRegistry.load` stores `SeasonAbilitiesPlugin.getInstance().getConfig()` (the combined config)
-  as `root`. Only change from 1.26.2.
+- **1.26.4** (21 Dec 2026) - Knight back to `SWORD_DAMAGE:15%`, and weapon-type class bonuses no longer
+  multiply Strength potion damage (`AbilityService.strengthCut`). Same patch as the Diamond build.
 - **1.26.2** - ShieldStunGuard: fully shield-blocked hits snap to exactly 0 damage so axe shield stuns work
   with class damage bonuses.
 - Earlier history: see `claude/classes-builds.md` in the Finality SMP Claude project.
 
 ## Note
-The SpearMace jar (`finality-classes`) has the same lore bug but is not fixed here (its cap is 15,
-which matches the fallback, so it shows correctly by luck).
+Diamond's 1.26.3 menu-text fix (`ClassRegistry.load` root) is **not** in this build. SpearMace's Berserker
+cap is 15, which matches the built-in fallback, so its menu shows the right number anyway.
