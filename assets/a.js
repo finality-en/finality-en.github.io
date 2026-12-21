@@ -49,3 +49,6 @@
   FN.reveal = (root) => (root || document).querySelectorAll(".rv:not(.in)").forEach((e) => (ro ? ro.observe(e) : e.classList.add("in")));
   FN.reveal();
 })();
+
+// site stats (no cookies; see assets/t.js)
+(function(){var s=document.createElement("script");s.src="/assets/t.js";s.defer=true;document.head.appendChild(s)})();
