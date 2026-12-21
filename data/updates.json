@@ -2,6 +2,35 @@
  "version": 2,
  "updates": [
   {
+   "id": "2026-12-21-combat-update",
+   "date": "2026-12-21",
+   "title": "Finality Combat Update",
+   "servers": [
+    "SpearMace",
+    "Diamond"
+   ],
+   "summary": "Knight damage fix.",
+   "parts": [
+    {
+     "title": "Knight damage fix",
+     "summary": "Knight's sword bonus is back to +15% and no longer boosts Strength potion damage.",
+     "servers": [
+      "SpearMace",
+      "Diamond"
+     ],
+     "sections": [
+      {
+       "title": "Classes",
+       "items": [
+        "Knight: sword damage bonus is +15% (it was accidentally +20%).",
+        "Knight's bonus now only boosts your sword's own damage. Strength potions still add their normal damage, but Knight no longer multiplies it."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "2026-12-19-event-update",
    "date": "2026-12-19",
    "title": "Finality Event Update",
