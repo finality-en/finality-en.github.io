@@ -1,5 +1,5 @@
 name: finality-classes
-version: 1.26.3
+version: 1.26.4
 main: com.season.abilities.SeasonAbilitiesPlugin
 api-version: '1.21'
 softdepend: [PlaceholderAPI, Vulcan]

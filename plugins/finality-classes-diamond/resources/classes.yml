@@ -172,7 +172,7 @@ classes:
     symbol: "⚔"
     icon: DIAMOND_SWORD
     effects:
-      - "SWORD_DAMAGE:20%"
+      - "SWORD_DAMAGE:15%"
       - "MELEE_PROTECTION:10%"
       - BLEED
     description:

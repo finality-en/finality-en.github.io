@@ -2050,6 +2050,13 @@ L849:   ddiv
 L850:   dadd
 L851:   invokestatic Method java/lang/Math max (DD)D
 L854:   dmul
+        aload 8
+        aload_2
+        aload_1
+        invokestatic Method com/season/abilities/ability/AbilityService strengthCut (Lcom/season/abilities/clazz/ClassSet;Lcom/season/abilities/ability/AbilityService$Hit;Lorg/bukkit/event/entity/EntityDamageByEntityEvent;)D
+        dsub
+        dconst_0
+        invokestatic Method java/lang/Math max (DD)D
 L855:   dstore 4
 L857:   aload_0
 L858:   getfield Field com/season/abilities/ability/AbilityService sanctuary Ljava/util/Map;
@@ -6824,6 +6831,95 @@ L26:
             L11 145
             L25 147
         .end linenumbertable
+    .end code
+.end method
+
+.method private static strengthCut : (Lcom/season/abilities/clazz/ClassSet;Lcom/season/abilities/ability/AbilityService$Hit;Lorg/bukkit/event/entity/EntityDamageByEntityEvent;)D
+    ; Weapon-type class bonuses (e.g. Knight SWORD_DAMAGE) must not multiply the Strength potion's damage.
+    ; Returns the part of the bonus that came from Strength: 3 x level, scaled by attack charge and crits like vanilla.
+    .code stack 8 locals 9
+L90000:    aload_0
+        ifnull L90001
+        aload_1
+        ifnull L90001
+        aload_1
+        invokevirtual Method com/season/abilities/ability/AbilityService$Hit melee ()Z
+        ifeq L90001
+        aload_1
+        invokevirtual Method com/season/abilities/ability/AbilityService$Hit weapon ()Ljava/lang/String;
+        ifnull L90001
+        aload_0
+        aload_1
+        invokevirtual Method com/season/abilities/ability/AbilityService$Hit weapon ()Ljava/lang/String;
+        ldc_w "_damage"
+        invokevirtual Method java/lang/String concat (Ljava/lang/String;)Ljava/lang/String;
+        invokevirtual Method com/season/abilities/clazz/ClassSet customValue (Ljava/lang/String;)D
+        dstore_3
+        dload_3
+        dconst_0
+        dcmpg
+        ifle L90001
+        aload_1
+        invokevirtual Method com/season/abilities/ability/AbilityService$Hit attacker ()Lorg/bukkit/entity/Player;
+        astore 5
+        aload 5
+        getstatic Field org/bukkit/potion/PotionEffectType STRENGTH Lorg/bukkit/potion/PotionEffectType;
+        invokeinterface InterfaceMethod org/bukkit/entity/Player getPotionEffect (Lorg/bukkit/potion/PotionEffectType;)Lorg/bukkit/potion/PotionEffect; 2
+        astore 6
+        aload 6
+        ifnull L90001
+        ldc2_w 3e0
+        aload 6
+        invokevirtual Method org/bukkit/potion/PotionEffect getAmplifier ()I
+        iconst_1
+        iadd
+        i2d
+        dmul
+        dstore 7
+        aload 5
+        invokestatic Method com/season/abilities/util/AttackStrength of (Lorg/bukkit/entity/Player;)F
+        f2d
+        dup2
+        dmul
+        ldc2_w 8e-1
+        dmul
+        ldc2_w 2e-1
+        dadd
+        dload 7
+        dmul
+        dstore 7
+        aload_2
+        invokevirtual Method org/bukkit/event/entity/EntityDamageByEntityEvent isCritical ()Z
+        ifeq L90002
+        dload 7
+        ldc2_w 1.5e0
+        dmul
+        dstore 7
+
+        .stack full
+            locals Object com/season/abilities/clazz/ClassSet Object com/season/abilities/ability/AbilityService$Hit Object org/bukkit/event/entity/EntityDamageByEntityEvent Double Object org/bukkit/entity/Player Object org/bukkit/potion/PotionEffect Double
+            stack
+        .end stack
+L90002:    dload 7
+        dload_3
+        dmul
+        ldc2_w 1e2
+        ddiv
+L90003:    dreturn
+
+        .stack full
+            locals Object com/season/abilities/clazz/ClassSet Object com/season/abilities/ability/AbilityService$Hit Object org/bukkit/event/entity/EntityDamageByEntityEvent
+            stack Object java/lang/Throwable
+        .end stack
+L90004:    pop
+
+        .stack full
+            locals Object com/season/abilities/clazz/ClassSet Object com/season/abilities/ability/AbilityService$Hit Object org/bukkit/event/entity/EntityDamageByEntityEvent
+            stack
+        .end stack
+L90001:    dconst_0
+        dreturn
+        .catch java/lang/Throwable from L90000 to L90003 using L90004
     .end code
 .end method
 

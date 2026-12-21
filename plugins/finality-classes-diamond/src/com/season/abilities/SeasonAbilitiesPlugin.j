@@ -4664,7 +4664,7 @@ L0:     aload_0
 L1:     ldc_w "SWORD_DAMAGE:15%"
 L4:     invokevirtual Method java/lang/String equalsIgnoreCase (Ljava/lang/String;)Z
 L7:     ifeq L16
-L10:    ldc_w "SWORD_DAMAGE:20%"
+L10:    ldc_w "SWORD_DAMAGE:15%"
 L13:    goto L17
 
         .stack same
