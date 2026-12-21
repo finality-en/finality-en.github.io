@@ -1,0 +1,160 @@
+# ═════════════════════════════════════════════════════════════
+#  Finality Classes — Class abilities  (abilities.yml)
+#  Colours use & codes (&6 gold, &#E07A5F hex ...). After editing, run /class reload.
+# ═════════════════════════════════════════════════════════════
+
+# ═════════════════════════════════════════════════════════════
+#  ABILITIES — numbers for the class abilities (see the list at the top of CLASSES)
+# ═════════════════════════════════════════════════════════════
+abilities:
+  # Pop-ups when an ability triggers (Thor lightning, Assassin vanish, Bloodlust stack,
+  # Healer pulse, Knight blocking a mace, Berserker heart):
+  # chat, actionbar, both or off. Texts are in messages (thor-strike, assassin-vanish …).
+  notifications: chat
+  # Sound when an ability triggers (only that player hears it). sound: "" = silent.
+  # Sound ids: https://minecraft.wiki/w/Sounds.json  (e.g. block.note_block.bell)
+  sounds:
+    enabled: true
+    thor-strike:     {sound: "block.note_block.bell", volume: 1.0, pitch: 1.6}   # ding!
+    thor-smash:      {sound: "block.note_block.bell", volume: 1.0, pitch: 1.2}
+    thor-struck:     {sound: "entity.player.hurt_on_fire", volume: 0.8, pitch: 1.0}
+    assassin-vanish: {sound: "entity.illusioner.mirror_move", volume: 1.0, pitch: 1.2}
+    bloodlust-stack: {sound: "block.note_block.bell", volume: 1.0, pitch: 1.4}
+    protection-proc: {sound: "item.shield.block", volume: 0.8, pitch: 1.2}
+    berserk-gain:    {sound: "block.note_block.pling", volume: 1.0, pitch: 1.8}
+    healer-pulse:    {sound: "block.amethyst_block.chime", volume: 0.8, pitch: 1.4}
+    healer-received: {sound: "block.amethyst_block.chime", volume: 0.8, pitch: 1.2}
+    assassin-backstab: {sound: "block.note_block.bell", volume: 1.0, pitch: 1.8}    # ding!
+    assassin-execute:  {sound: "entity.player.attack.crit", volume: 0.8, pitch: 0.7}
+    assassin-smoke-bomb: {sound: "entity.firework_rocket.blast", volume: 1.0, pitch: 0.6}
+    assassin-cleanse:  {sound: "block.beacon.power_select", volume: 0.6, pitch: 1.6}
+    knight-bleed:      {sound: "block.note_block.bell", volume: 0.8, pitch: 1.0}
+    knight-deep-wound: {sound: "block.note_block.bell", volume: 1.0, pitch: 0.6}
+    sanctuary-start:   {sound: "block.beacon.activate", volume: 0.7, pitch: 1.6}
+    sanctuary-end:     {sound: "block.beacon.deactivate", volume: 0.7, pitch: 1.4}
+    bloodlust-hit:     {sound: "entity.player.hurt_sweet_berry_bush", volume: 0.6, pitch: 1.2}
+    bloodlust-hit-received: {sound: "entity.player.hurt_sweet_berry_bush", volume: 0.6, pitch: 0.7}
+  berserk:
+    max-hearts: 15          # most hearts a Berserker can reach through kills (normal is 10)
+    # Kills are read from PVPStats, so only kills PVPStats counts give hearts (stops farming).
+    # Each kill gives the BERSERK value in hearts (BERSERK = ½, BERSERK:1 = a full heart).
+    kills-placeholder: "%slipcorpvpstats_kills%"
+    fallback-own-kills: true   # if the placeholder can't be read, count player kills directly
+  healing-aura:
+    radius: 6               # blocks
+    every-seconds: 10       # how often teammates are healed
+    regen-seconds: 5        # length of each Regeneration
+    regen-level: 1
+    heal-self: true
+    particles: true         # little hearts above healed players
+  vanish-on-kill:
+    invisibility-seconds: 5
+    hide-gear: true         # armour and held items are hidden too (completely invisible)
+    footsteps: true         # a faint trail on the ground where they walk
+    footstep-particle: SMOKE
+    speed-seconds: 10
+    speed-level: 3          # stronger than a class/potion Speed — that one comes back afterwards
+    cleanse: true           # each kill removes bad effects, fire and bleeding...
+    cleanse-cooldown-seconds: 40   # ...at most once every 40 seconds
+  backstab:
+    angle: 90               # how far behind the target counts (180 = directly behind)
+  execute:
+    below-health-percent: 30    # EXECUTE:25% → +25% damage to players at or below 30% health
+  smoke-bomb:
+    below-hearts: 4         # a player hit that leaves you at or below this many hearts...
+    invisibility-seconds: 3 # ...makes you vanish (armour and weapon hidden too)
+    hide-gear: true
+    speed-seconds: 5
+    speed-level: 3
+    cooldown-seconds: 60
+    particles: true         # a puff of smoke where you vanished
+  bleed:
+    weapons: [sword]        # weapons that can cause bleeding (empty = any melee)
+    chance: 15              # % chance per hit to bleed for min–max seconds
+    min-seconds: 1
+    max-seconds-per-proc: 5
+    deep-wound-chance: 2    # % chance of a deep wound instead
+    deep-wound-seconds: 30
+    max-seconds: 30         # new bleeds add time, up to this
+    damage: 2.0             # TRUE damage per tick (2 = 1 heart): ignores armour, can kill
+    damage-every-seconds: 5     # 1 heart every 5s = the same pace Regeneration I heals
+    slowness:               # each bleed tick slows them down briefly
+      enabled: true
+      level: 1
+      seconds: 1.0
+  # The blood animation + sound shared by every bleed-type ability (Knight, Bloodlust)
+  bleed-effect:
+    enabled: true
+    particles: 10
+    sound: "entity.player.hurt_sweet_berry_bush"
+    volume: 0.8
+    pitch: 0.8
+  sanctuary:                # Healer: sneak to activate
+    damage-reduction: 75    # % less damage dealt while active
+    self-heal-multiplier: 7.5   # x Regeneration I healing for the Healer
+    team-heal-multiplier: 3.75  # x for teammates in the aura radius
+    slowness-level: 4
+    duration-seconds: 10    # total active time per charge (pauses when you stop sneaking)
+    cooldown-seconds: 300   # starts when the 10s are used up or you reach full health
+    repair:                 # repairs worn armour while active
+      enabled: true
+      points: 1120          # durability over a full charge (≈ 80 Bottles o' Enchanting with Mending)
+      team-multiplier: 0.5  # teammates nearby get half
+  lava-speed:
+    base-speed: 0.045       # normal lava swimming speed (LAVA_SPEED:100% doubles it)
+    base-vertical: 0.06     # swimming up (jump) in lava — also boosted by LAVA_SPEED
+    base-down: 0.09         # sinking (sneak) in lava — also boosted by LAVA_SPEED; looking down while swimming dives too
+  thor:
+    every-hits: 5           # every 5th hit on a player calls lightning (a full mace smash calls it straight away)
+    weapons: [sword, axe, mace, bow, crossbow]   # weapons that count
+    true-damage: 4.0        # lightning damage, ignores armour (4 = 2 hearts)
+    cooldown-seconds: 30    # wait after a strike before the next one
+    smash-min-fall: 1.5     # blocks fallen for a hit to count as a smash
+  bloodlust:
+    damage-per-stack: 20    # % per kill
+    max-stacks: 5
+    max-bonus: 100          # kill stacks never give more than this % (100 = double damage)
+    window-seconds: 15      # kill again within this time to keep the stacks
+    victim-cooldown-seconds: 120   # killing the SAME player again within this time gives no stack
+    require-full-armor: true       # only kills on players wearing all 4 armour pieces (custom armour counts) give a stack
+    no-stack: "&8No Bloodlust stack: &7{reason}"
+    attack-speed-per-kill: 5    # % faster attacks per kill stack...
+    attack-speed-max: 25        # ...up to this
+    blood-effect: true      # blood sprays from the target as stacks/chain build up
+    alert-every-seconds: 2  # chat alerts (attacker + victim) at most this often per pair
+    chain:                  # hit chains: consecutive hits on players
+      enabled: true
+      starts-after-hits: 2  # the chain begins on the 3rd hit in a row
+      damage-per-hit: 10    # % damage per chain hit
+      max-hits: 0           # most chain hits that add damage (0 = no limit)
+      broken: "&8Chain broken &7- {player} hit you back"   # the chain's target hitting you back ends it
+      reset-seconds: 3      # chain breaks after this long without a hit
+      attack-speed-per-hit: 3   # % faster attacks per chain hit (stops when the chain ends)
+      # Skill ceiling: every chain hit costs the Bloodluster health (true damage)
+      self-damage: 1.0      # per chain hit (1 = half a heart)
+      self-damage-heavy: 2.0    # per chain hit from heavy-from-chain onwards (2 = 1 heart)
+      heavy-from-chain: 7
+      self-damage-can-kill: false   # false = stops at half a heart
+    actionbar: "&4Bloodlust &c{stacks}x &8· &f+{bonus}% dmg &8· &f+{speed}% speed &8· &7{time}s"
+    ended: "&8Bloodlust faded."
+
+# ═════════════════════════════════════════════════════════════
+#  WEBWALKER — custom effect, 3 levels: move faster inside cobwebs
+#    I    cobwebs slow you half as much
+#    II   plus a push in the direction you walk
+#    III  stronger push — close to normal walking speed
+#  Unlike Weaving, it never spawns cobwebs when you die.
+#
+#  Use it in a class:   effects: [ "WEBWALKER:3" ]
+#        or in-game:    /class edit <class> effect add WEBWALKER 3
+#  Give it for a time:  /class webwalker <player|all> <1-3> [seconds]
+# ═════════════════════════════════════════════════════════════
+webwalker:
+  name: "Webwalker"
+  # Shows an icon in the inventory and on screen while a player has Webwalker.
+  # Minecraft only lets real effects appear there, so it shows as "Weaving I/II".
+  show-effect-icon: true
+  levels:                 # speed = extra blocks per tick inside webs (normal walking is about 0.22)
+    # ground-bonus = % movement speed while walking in webs (smooth). speed/vertical = push in the air.
+    1: {speed: 0.132, vertical: 0.066, ground-bonus: 76}
+    2: {speed: 0.145, vertical: 0.073, ground-bonus: 93}    # Level II: 10% faster

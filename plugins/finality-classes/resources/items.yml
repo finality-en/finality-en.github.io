@@ -1,0 +1,209 @@
+# ═════════════════════════════════════════════════════════════
+#  Finality Classes — Special items  (items.yml)
+#  Colours use & codes (&6 gold, &#E07A5F hex ...). After editing, run /class reload.
+# ═════════════════════════════════════════════════════════════
+
+# ═════════════════════════════════════════════════════════════
+#  SPECIAL CLASS ROLL — KOTH reward. Right-click → roulette → unlocks a special class
+#  for the rest of the season. Duplicates are lost.
+#  Give it from your KOTH plugin's win rewards:   class roll give %player% 1
+#  Players can check the chances with /class roll odds
+# ═════════════════════════════════════════════════════════════
+roll:
+  enabled: true
+  item:
+    material: NETHER_STAR
+    glow: true
+    name: "&6Special Class Roll"
+    lore:
+      - "&7Spin for a random &especial class&7."
+      - "&7It stays unlocked for {season}."
+      - ""
+      - "&8Duplicates are lost — good luck!"
+      - "&8Right-click to roll"
+      - "&8Odds & info: &f/guide koth"
+  # Chance of each rarity (weights — higher = more likely)
+  rarities:
+    common:    {weight: 45, name: "&7Common"}
+    rare:      {weight: 30, name: "&9Rare"}
+    epic:      {weight: 17, name: "&5Epic"}
+    legendary: {weight: 8,  name: "&6Legendary"}
+  broadcast-rarities: [common, rare, epic, legendary]   # which wins are announced to everyone
+  # Trash: chance (in %) that a roll lands on junk instead of a class.
+  # The other rolls pick a class using the rarity weights above.
+  trash:
+    chance: 50
+    give-item: true         # hand the junk to the player as a souvenir
+    icon-lore: "&8Trash"     # extra line under junk tiles in the spin
+    # Junk tiles. weight = how often each one shows up compared to the others.
+    items:
+      - {material: STICK,        name: "&7Wet Stick",            lore: ["&8Still dripping."], weight: 10}
+      - {material: ROTTEN_FLESH, name: "&7Mystery Sandwich",     lore: ["&8Don't ask what's in it."], weight: 10}
+      - {material: DEAD_BUSH,    name: "&7Broken Dreams",        lore: ["&8So close..."], weight: 10}
+      - {material: STRING,       name: "&7Pocket Lint",          lore: ["&8Found it in your trousers."], weight: 10}
+      - {material: FLINT,        name: "&7A Single Pebble",      lore: ["&8Incredibly ordinary."], weight: 10}
+      - {material: COOKIE,       name: "&7Soggy Cookie",         lore: ["&8Left out in the rain."], weight: 8}
+      - {material: GOLD_NUGGET,  name: "&eParticipation Trophy", lore: ["&8You tried. That counts... right?"], weight: 6}
+      - {material: BOWL,         name: "&7Empty Bowl",           lore: ["&8Someone ate your soup."], weight: 8}
+  # "So close": when a roll lands on trash, one of these classes stops right next to it.
+  near-miss:
+    enabled: true
+    classes: [thor, bloodlust, assassin, knight]
+  spin:
+    steps: 38               # how many items scroll past
+    slowest-ticks: 9        # delay of the final steps (20 ticks = 1s)
+    show-result-ticks: 50   # how long the result stays on screen
+  menu:
+    title: "&8Special Class Roll"
+    filler: BLACK_STAINED_GLASS_PANE
+    marker: YELLOW_STAINED_GLASS_PANE
+    marker-name: "&e▼"
+    marker-name-bottom: "&e▲"
+    icon-lore:
+      - "{rarity}"
+  sounds:
+    tick:          {sound: "ui.button.click", volume: 0.5, pitch: 1.0}
+    win:           {sound: "entity.player.levelup", volume: 1.0, pitch: 1.0}
+    win-epic:      {sound: "ui.toast.challenge_complete", volume: 0.8, pitch: 1.0}
+    win-legendary: {sound: "ui.toast.challenge_complete", volume: 1.0, pitch: 1.2}
+    trash:         {sound: "entity.villager.no", volume: 1.0, pitch: 1.0}
+    duplicate:     {sound: "block.note_block.bass", volume: 0.8, pitch: 0.6}
+
+# ═════════════════════════════════════════════════════════════
+#  EXTRA CLASS TOKEN — pick a SECOND default class (different from the one you have)
+#  Give with /class extratoken <player|all> [amount]
+# ═════════════════════════════════════════════════════════════
+extra-item:
+  enabled: true
+  material: AMETHYST_SHARD
+  glow: true
+  name: "&bExtra Class Token"
+  lore:
+    - "&7Lets you pick a &fsecond default"
+    - "&fclass&7 to use alongside your own."
+    - ""
+    - "&7Only default classes — and not"
+    - "&7one you already have."
+    - ""
+    - "&8Get one from &fKOTH&8 or &fcrates&8."
+    - "&8Right-click to use"
+
+# ═════════════════════════════════════════════════════════════
+#  CLASS RESET TOKEN
+#  Right-click to reset your DEFAULT class(es) and pick again (your special class is kept).
+#  Give with /class token <player|all> [amount]
+# ═════════════════════════════════════════════════════════════
+reset-item:
+  enabled: true
+  material: BLAZE_POWDER
+  glow: true
+  consume: true          # one token is used per reset
+  name: "&6Class Reset Token"
+  lore:
+    - "&7Lets you choose a different"
+    - "&7default class for {season}."
+    - ""
+    - "&8Right-click to use"
+    - "&8Info & how to get: &f/guide classes"
+  recipe:                # crafting table; only plain vanilla items work
+    enabled: true
+    shape: ["DBD", "BNB", "DBD"]
+    ingredients:
+      D: DIAMOND_BLOCK
+      B: BLAZE_ROD
+      N: NETHERITE_INGOT
+
+# ═════════════════════════════════════════════════════════════
+#  CLASS UPGRADE TOKEN  — upgrades a default class to Level II
+#  Right-click → pick one of your default classes. Costs the token + xp-cost XP.
+#  Each token has its own success chance, rolled when it's crafted or given.
+#  On a fail the token is used up but the XP is kept.
+#  Give with /class upgradetoken <player|all> [amount] [chance|min-max]
+#  Set levels with /class level <player> <class> <1|2>
+# ═════════════════════════════════════════════════════════════
+upgrade:
+  enabled: true
+  xp-cost: 35000            # XP points (35,000 ≈ level 105)
+  chance:                   # success chance rolled for crafted tokens (and /class upgradetoken by default)
+    min: 50
+    max: 100
+  item:
+    material: HEART_OF_THE_SEA
+    glow: true
+    name: "&6&lClass Upgrade Token"
+    lore:
+      - "&6&lLEGENDARY ITEM"
+      - ""
+      - "&7A mysterious core containing immense power."
+      - "&7Upgrades a &fdefault class&7 to &fLevel II&7."
+      - ""
+      - "&8Works on: &f{classes}"
+      - "&8Cost: &f{cost} XP &8(level {cost_level}) &8+ this token"
+      - "&8Success chance: &a{chance}%"
+      - ""
+      - "&eRight-click to use"
+      - "&8Recipe & info: &f/guide upgrades"
+    preview-chance-line: "&8Success chance: &7rolled when crafted"
+  recipe:
+    enabled: true
+    shape: ["NDN", "DSD", "NDN"]
+    ingredients:
+      N: NETHERITE_INGOT
+      D: DIAMOND_BLOCK
+      S: NETHER_STAR
+  bar:
+    length: 20
+    symbol: "|"
+    filled: "&a"
+    empty: "&8"
+  # How Level I / Level II look — the same in /class and in the token menu
+  lore:
+    level-1: "&fLevel I"
+    level-2: "&6Level II"
+    current: " &a● current"
+    locked: " &8(not unlocked)"
+    effect-line: "&8 · &7{effect}"
+    upgrade-header: "&fHow to upgrade"
+    cost-line: "&8 · &7Use a {token} &8+ &f{cost} XP"
+    xp-line: "&8 · &7XP {bar} &f{xp}&8/&f{cost}"
+    chance-line: "&8 · &7Success chance: &a{chance}%"
+    maxed: "&a✔ Fully upgraded"
+  # Status line under upgradable classes in /class
+  class-menu:
+    status:
+      ready:
+        - "&a✔ Ready! &7Right-click your {token}"
+      need-token:
+        - "&c✘ &7Needs a {token} &8(/guide upgrades)"
+      need-xp:
+        - "&c✘ &7Needs &f{missing}&7 more XP"
+      need-both:
+        - "&c✘ &7Needs a {token} &7and &f{cost}&7 XP"
+        - "&8   /guide upgrades"
+  menu:
+    title: "&8Upgrade a Class"
+    filler: BLACK_STAINED_GLASS_PANE
+    info:
+      name: "{token}"
+      lore:
+        - "&7Pick a default class to upgrade."
+        - ""
+        - "&8 · &7Cost: &f{cost} XP &8+ this token"
+        - "&8 · &7Success chance: &a{chance}%"
+        - "&8 · &7If it fails, the token is lost"
+        - "&8   &7but you keep your XP."
+    class-name: "{color}{name}{symbol}"
+    class-lore:
+      - "{description}"
+      - ""
+      - "{levels}"
+      - "{footer}"
+    status:
+      ready:
+        - "&a✔ Click to upgrade"
+      need-xp:
+        - "&c✘ &7Needs &f{missing}&7 more XP"
+  sounds:
+    success: {sound: "ui.toast.challenge_complete", volume: 1.0, pitch: 1.0}
+    fail:    {sound: "block.anvil.destroy", volume: 0.8, pitch: 0.8}
+    deny:    {sound: "block.note_block.bass", volume: 0.8, pitch: 0.6}

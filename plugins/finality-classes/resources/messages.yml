@@ -1,0 +1,99 @@
+# ═════════════════════════════════════════════════════════════
+#  Finality Classes — Messages  (messages.yml)
+#  Colours use & codes (&6 gold, &#E07A5F hex ...). After editing, run /class reload.
+# ═════════════════════════════════════════════════════════════
+
+# ═════════════════════════════════════════════════════════════
+#  MESSAGES   ("" turns a message off)
+#  {prefix} {player} {class} {effects} {season} {classes} {amount}
+#  {my_classes} {selected} {slots} — the player's own classes / counts
+#  {players} {online} {limit} — player counts for the class in the message
+#
+#  PlaceholderAPI (if installed): %seasonabilities_class%, %seasonabilities_class_colored%,
+#  %seasonabilities_players_<class>%, %seasonabilities_online_<class>%, %seasonabilities_total% ...
+# ═════════════════════════════════════════════════════════════
+messages:
+  prefix: "&8[&6Class&8] "
+  selected: "{prefix}&7You are now {class}&7. This is locked for {season}."
+  random-assigned: "{prefix}&7You have been given {class}&7 for {season}."
+  forced: "{prefix}&7An admin set your class to {class}&7."
+  already-chosen: "{prefix}&7You have already chosen {class}&7 this season."
+  class-locked: "{prefix}{class}&7 is locked. {task}"
+  bypass-on: "{prefix}&aTesting bypass ON &8· &7all kills count and locked classes are open."
+  bypass-off: "{prefix}&eTesting bypass OFF."
+  berserk-gain: "{prefix}&c+{gain} heart &8· &7you now have &f{hearts}&7 hearts."
+  class-already-yours: "{prefix}{class}&7 is already your class."
+  # Clicking a different class when you already have one ({item} = reset token name, {target} = clicked class)
+  class-change-needs-item: "{prefix}&7You need a {item}&7 to change your class."
+  class-change-use-item: "{prefix}&7Right-click your {item}&7 to change your class."
+  # Shown after the two above — about adding a second default class instead ({item} = extra token name)
+  class-second-needs-extra: "{prefix}&7Want {target}&7 as well? Get an {item}&7 from &fKOTH&7 or &fcrates&7 for a second default class."
+  class-second-use-extra: "{prefix}&7Want {target}&7 as well? Right-click your {item}&7 to add a second default class."
+  class-full: "{prefix}{class}&7 is full. Please choose another class."
+  class-no-permission: "{prefix}&7You can't choose {class}&7."
+  class-unavailable: "{prefix}{class}&7 isn't available right now."
+  choose-prompt: "{prefix}&7Choose your class with &f/class&7: {classes}"
+  no-class: "{prefix}&7You haven't chosen a class yet. Use &f/class&7."
+  no-class-other: "{prefix}&f{player}&7 hasn't chosen a class yet."
+  info: "{prefix}&f{player} &8· {my_classes} &8· &7{selected}/{slots} classes &8· &7{season}"
+  reset: "{prefix}&7Your class has been reset."
+  wiped: "{prefix}&7All classes have been reset by an admin."
+  reset-self: "{prefix}&7Both your default classes have been reset. Pick your main class, then your second. &8(Your special class, extra slot and upgrades are kept.)"
+  reset-no-class: "{prefix}&7You don't have a class to reset."
+  reset-no-token: "{prefix}&7You need a Class Reset Token to do that."
+  token-received: "{prefix}&7You received &f{amount}&7 Class Reset Token(s)."
+  webwalker-received: "{prefix}&7You have &f{effect}&7 ({time}). Cobwebs won't hold you back."
+  # Sent to everyone else when someone picks a class, e.g.
+  pick-second-now: "{prefix}&7Now pick your &fsecond&7 default class."
+  selected-second: "{prefix}&7Added {class}&7 as your second default class."
+  special-equipped: "{prefix}&7Equipped special class {class}&7."
+  special-switched: "{prefix}&7Switched your special class to {class}&7."
+  special-unequipped: "{prefix}&7Unequipped {class}&7."
+  special-cooldown: "{prefix}&7You can change your special class again in &f{time}s&7."
+  special-need-default: "{prefix}&7Pick a default class first, then equip a special class."
+  extra-received: "{prefix}&7You received &f{amount}&7 Extra Class Token(s)."
+  extra-need-default: "{prefix}&7Pick your first default class before using this."
+  extra-max: "{prefix}&7You already have two default classes."
+  extra-no-token: "{prefix}&7You need an {item}&7 to add another default class."
+  thor-strike: "{prefix}&3⚡ &bLightning strike! &8({damage} hearts true damage on {player} · {cooldown}s cooldown)"
+  thor-smash: "{prefix}&3⚡ &bThunder smash! &8({damage} hearts true damage on {player} · {cooldown}s cooldown)"
+  thor-struck: "{prefix}&3⚡ &7You were struck by &f{attacker}&7's lightning! &8(-{damage} hearts)"
+  assassin-vanish: "{prefix}&5☠ &dVanished! &8(invisible {invisibility}s · Speed {level} {speed}s)"
+  bloodlust-stack: "{prefix}&4🗡 &cBloodlust x{stacks} &8(+{bonus}% damage for {time}s)"
+  healer-pulse: "{prefix}&d✚ &7Healed &f{count}&7 teammate(s)."
+  healer-received: "{prefix}&d✚ &7Healed by &f{healer}&7."
+  protection-proc: "{prefix}&9🛡 &7Blocked &f{percent}%&7 of &f{attacker}&7's {weapon} damage."
+  roll-received: "{prefix}&7You received &f{amount} &6Special Class Roll&7(s). Right-click to spin!"
+  roll-unlocked: "{prefix}&a🔓 Unlocked {class}&a for {season}! &8({rarity}&8) &7Equip it in &f/class&7."
+  roll-duplicate: "{prefix}&7You rolled {class}&7 &8({rarity}&8)&7 — you already have it. Better luck next time!"
+  roll-broadcast: "{prefix}&6🎰 &f{player}&7 rolled {class} &8({rarity}&8)&7 from a Special Class Roll!"
+  roll-all-owned: "{prefix}&7You've already unlocked every special class — keep this roll for next season."
+  roll-trash: "{prefix}&7The roll landed on {item}&7... &8(so close to {near}&8!)"
+  roll-none: "{prefix}&7There are no special classes to roll right now."
+  # Ability pop-ups (new)
+  assassin-backstab: "{prefix}&5🗡 &dBackstab! &8(+{percent}% damage)"
+  assassin-execute: "{prefix}&5☠ &dExecute! &8(+{percent}% damage on a low target)"
+  assassin-smoke-bomb: "{prefix}&5💨 &dSmoke Bomb! &8(invisible {invisibility}s · Speed {level} {speed}s · {cooldown}s cooldown)"
+  assassin-cleanse: "{prefix}&5✦ &dCleansed &8(bad effects removed · {cooldown}s cooldown)"
+  knight-bleed: "{prefix}&9⚔ &c{player} is bleeding! &8({seconds}s)"
+  knight-deep-wound: "{prefix}&9⚔ &4&lDEEP WOUND! &c{player} is bleeding out! &8({seconds}s)"
+  bleed-received: "{prefix}&c🩸 You're bleeding! &8({seconds}s)"
+  bleed-deep-received: "{prefix}&4🩸 Deep wound! You're bleeding out! &8({seconds}s)"
+  sanctuary-start: "{prefix}&d✚ Sanctuary &8· &7healing fast &8({left}s left)"
+  sanctuary-paused: "{prefix}&d✚ Sanctuary paused &8({left}s left)"
+  sanctuary-end: "{prefix}&d✚ Sanctuary used &8· &7ready again in &f{cooldown}"
+  sanctuary-cooldown: "&dSanctuary &8· &7ready in &f{time}"
+  # Class Upgrade Token
+  upgrade-received: "{prefix}&7You received &f{amount} &6Class Upgrade Token&7(s). Right-click to use!"
+  upgrade-crafted: "{prefix}&7You crafted a &6Class Upgrade Token&7 with a &a{chance}%&7 success chance."
+  upgrade-craft-one: "{prefix}&7Craft &6Class Upgrade Tokens&7 one at a time."
+  upgrade-not-owned: "{prefix}&7You don't have {class}&7."
+  upgrade-maxed: "{prefix}{class}&7 is already &fLevel II&7."
+  upgrade-need-xp: "{prefix}&7You need &f{missing}&7 more XP to upgrade (&f{cost}&7 total)."
+  upgrade-success: "{prefix}&a✔ Upgrade successful! {class}&a is now &fLevel II&a."
+  bloodlust-hit: "{prefix}&4🩸 &cBloodlust &8· &f+{bonus}% damage &8on &f{player} &8(chain {chain})"
+  bloodlust-hit-received: "{prefix}&4🩸 &c{attacker}'s Bloodlust is tearing into you! &8(+{bonus}% damage)"
+  upgrade-failed: "{prefix}&c✘ The upgrade failed &8({chance}% chance)&c. The token shattered, but you kept your XP."
+  upgrade-broadcast: "{prefix}&6⬆ &f{player}&7 upgraded {class}&7 to &fLevel II&7!"
+  # broadcast-selected: "{prefix}&f{player}&7 chose {class}&7."
+  broadcast-selected: ""

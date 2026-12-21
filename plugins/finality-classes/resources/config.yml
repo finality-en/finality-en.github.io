@@ -1,0 +1,158 @@
+# ═════════════════════════════════════════════════════════════
+#  Finality Classes — main settings
+#
+#  The settings are split into several files in this folder:
+#    config.yml     season, join mode, special classes, teams, anticheat, Discord, /guide
+#    classes.yml    every class (default + special) and their Level II upgrades
+#    abilities.yml  numbers for class abilities (Thor, Bloodlust, bleed, Sanctuary ...) + Webwalker
+#    items.yml      Class Roll, Extra Class Token, Class Reset Token, Class Upgrade Token
+#    menus.yml      the /class menu, player lists and the reset menu
+#    messages.yml   every chat message
+#
+#  COLOURS — use normal Minecraft colour codes:
+#    &0 black      &1 dark blue    &2 dark green   &3 dark aqua
+#    &4 dark red   &5 purple       &6 gold         &7 grey
+#    &8 dark grey  &9 blue         &a green        &b aqua
+#    &c red        &d pink         &e yellow       &f white
+#    &l bold   &o italic   &n underline   &m strike   &r reset
+#    &#E07A5F  any hex colour
+#
+#  After editing, run /class reload — no restart needed.
+# ═════════════════════════════════════════════════════════════
+config-version: 20
+
+# Internal id of the season. Changing it (or /class setseason) makes everyone pick again.
+season-id: "season-1"
+
+# Name players see in menus and messages.
+season-name: "Season 1"
+
+# What happens when a player without a class joins:
+#   gui     = the class menu opens and can't be closed until they pick (default)
+#   random  = they get a random class
+#   message = they're told to use /class <name>
+join-mode: gui
+
+# Anticheat support. Vulcan won't flag or kick players for movement from their class
+# (Webwalker pushing them through cobwebs). Needs Vulcan installed; ignored otherwise.
+anticheat:
+  vulcan:
+    enabled: true
+    webwalker-exempt-ms: 2000          # keep ignoring flags this long after leaving a web
+    webwalker-categories: [movement]   # which Vulcan check categories to ignore
+    webwalker-checks: []               # extra check names, e.g. [speed, motion, strafe]
+    block-punishments: true            # also stop kicks/bans in that window
+    debug: false                       # log every ignored flag to the console
+
+# Testing bypass — /class bypass <player>. Bypassed players skip every anti-abuse rule
+# (all kills count, mobs too, no PVPStats check; locked classes are open).
+bypass:
+  require-op: true       # only works while the player is opped
+  players: []
+
+# Who counts as a teammate (Healer). Uses BetterTeams through PlaceholderAPI;
+# without PlaceholderAPI, vanilla scoreboard teams are used.
+teams:
+  placeholder: "%betterteams_name%"
+
+# ═════════════════════════════════════════════════════════════
+#  SPECIAL CLASSES
+#  One special class at a time, on top of the default class. No token needed to switch.
+# ═════════════════════════════════════════════════════════════
+special:
+  switch-cooldown-seconds: 5    # wait between equipping / switching / unequipping (0 = none)
+
+# ═════════════════════════════════════════════════════════════
+#  DISCORD  — posts Special Class Roll results and unlocks to a Discord channel.
+#  In Discord: Channel settings → Integrations → Webhooks → New Webhook → Copy URL,
+#  then paste it below and run /class reload.
+#  Placeholders: {player} {class} {rarity} {item} {near} {admin} {season}
+# ═════════════════════════════════════════════════════════════
+discord:
+  enabled: true
+  # Leave empty to post through the DiscordSRV bot (its main chat channel, or channel-id below)
+  webhook-url: ""
+  channel-id: ""
+  username: "Finality Classes"
+  avatar-url: ""
+  # Which results are posted. Leave a message empty ("") to not post it.
+  messages:
+    roll-unlocked: "🎰 **{player}** rolled **{class}** ({rarity}) from a Special Class Roll!"
+    roll-duplicate: "🎰 **{player}** rolled **{class}** ({rarity}) but already had it. Unlucky!"
+    roll-trash: "🗑️ **{player}** rolled **{item}**... so close to **{near}**!"
+    admin-unlock: "🔓 **{player}** has unlocked **{class}**!"
+    upgrade-success: "⬆️ **{player}** upgraded **{class}** to **Level II**!"
+    upgrade-failed: "💥 **{player}**'s Class Upgrade Token shattered on **{class}** ({chance}% chance)."
+    second-class: "➕ **{player}** added **{class}** as a second default class!"
+  # Colour of the side bar for each result (hex)
+  colors:
+    common: "9aa3b2"
+    rare: "5c8dff"
+    epic: "b46bff"
+    legendary: "f2b544"
+    trash: "5a5a5a"
+    unlock: "57f287"
+    upgrade: "f2b544"
+    fail: "ed4245"
+
+# ═════════════════════════════════════════════════════════════
+#  /guide [topic]  — sends a clickable link to the website guide
+# ═════════════════════════════════════════════════════════════
+guide:
+  url: "https://guide.finalitymc.org/"
+  home-name: "the Finality guide"
+  message: "{prefix}&7Open {topic}&7: &b&n{url}"
+  hover: "&7Click to open in your browser"
+  topics-line: "&8Topics: &f{topics} &8· /guide <topic>"
+  unknown: "{prefix}&7Unknown topic. Try: &f{topics}"
+  topics:
+    classes:   {name: "&fClasses", path: "classes/"}
+    upgrades:  {name: "&fClass Upgrades", path: "classes/#upgrades"}
+    koth:      {name: "&fKOTH Class Roll", path: "classes/#roll"}
+    items:     {name: "&fCustom Items", path: "#items"}
+    recipes:   {name: "&fRecipes", path: "#recipes"}
+    crates:    {name: "&fCrates", path: "#crates"}
+    challenges: {name: "&fChallenges", path: "#challenges"}
+    teams:     {name: "&fTeams", path: "#teams"}
+    pvp:       {name: "&fPvP & Combat", path: "#pvp"}
+    anticheat: {name: "&fAnti-cheat", path: "#anticheat"}
+    commands:  {name: "&fCommands", path: "#commands"}
+
+# ═════════════════════════════════════════════════════════════
+#  CLASS TAGS
+#  Shows the player's class before their name, e.g. [P] Steve  or  [PT] Steve
+#  (default class + special class). Each class's letters (tag: "P") and symbol
+#  (symbol: "⚔") are set in classes.yml.
+#
+#  Placeholders (PlaceholderAPI) — use these in TAB, chat or scoreboard plugins:
+#    %seasonabilities_tag%       the tag, coloured     e.g. in TAB:  tagprefix: "%seasonabilities_tag%"
+#    %seasonabilities_tag_raw%   the tag with & codes
+#
+#  above-head: true  = this plugin puts the tag above heads itself (scoreboard teams).
+#    Leave it false if you use TAB or another nametag plugin — they would fight over it.
+# ═════════════════════════════════════════════════════════════
+nametag:
+  # letters = [K]   symbols = [⚔]
+  style: letters
+  # Show the class symbol after the class name in /class and the upgrade menu, e.g. "Knight ⚔"
+  menu-symbol: true
+  format: "&8[{tags}&8] "
+  # Colour of default class letters, and of special class letters
+  default-color: "&f"
+  special-color: "&e"
+  # Put between the letters ("" = letters next to each other)
+  separator: ""
+  # all = default + special class, default = default class only, special = special class only
+  show: all
+  above-head: false
+  update-ticks: 40
+
+# ═════════════════════════════════════════════════════════════
+#  WORLD HIDE
+#  Players in these worlds are invisible to others (still on the tab list).
+#  Players with seasonabilities.hide.see can still see them.
+# ═════════════════════════════════════════════════════════════
+world-hide:
+  enabled: true
+  worlds:
+    - lobby
