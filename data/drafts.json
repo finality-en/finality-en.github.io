@@ -1,28 +1,3 @@
 {
-  "drafts": [
-    {
-      "id": "knight-strength-fix-20261221",
-      "date": "2026-12-21",
-      "tags": [
-        "classes",
-        "combat",
-        "fixes"
-      ],
-      "servers": [
-        "SpearMace",
-        "Diamond"
-      ],
-      "title": "Knight damage fix",
-      "summary": "Knight's sword bonus is back to +15% and no longer boosts Strength potion damage.",
-      "sections": [
-        {
-          "title": "Classes",
-          "items": [
-            "Knight: sword damage bonus is +15% (it was accidentally +20%).",
-            "Knight's bonus now only boosts your sword's own damage. Strength potions still add their normal damage, but Knight no longer multiplies it."
-          ]
-        }
-      ]
-    }
-  ]
+ "drafts": []
 }
