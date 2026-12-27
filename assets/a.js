@@ -3,31 +3,33 @@
   const body = document.body;
   const R = body.dataset.root || "/";           // "/" while previewing, "/" when live
   const PAGE = body.dataset.page || "";
-  const IP = "finalitymc.org", DISCORD = "https://discord.gg/tmEXFTuJkz", STORE = "https://store.finalitymc.org/";
-  const links = [["servers", "Servers", R + "#servers"], ["updates", "Updates", R + "updates/"], ["players", "Players", R + "players/"],
-    ["bans", "Bans", R + "bans/"], ["staff", "Staff", R + "staff/"], ["guide", "Guide", R + "guide/"]];
+  const IP = "finalitymc.org", DISCORD = "https://discord.gg/finalitymc", STORE = "https://store.finalitymc.org/", SOON = !!(window.FSITE && FSITE.soon);
+  const links = [["updates", "Updates", R + "updates/"], ["players", "Players", R + "players/"],
+    ["bans", "Bans", R + "bans/"], ["staff", "Staff", R + "staff/"], ["guide", "Guide", R + "guide/"]].filter((l) => !SOON || l[0] !== "players");   // stats + store open at launch
   const FN = window.FN = { R, IP, DISCORD, STORE };
 
   const nav = document.createElement("header");
   nav.className = "nav";
   nav.innerHTML = '<div class="w"><a class="logo" href="' + R + '"><img src="/img/finality-logo.png" alt="Finality SMP logo">FINALITY</a>' +
     '<nav class="links" aria-label="Main">' + links.map(([id, t, h]) => '<a href="' + h + '"' + (id === PAGE ? ' class="on"' : "") + '>' + t + '</a>').join("") + '</nav>' +
-    '<div class="r"><a class="mc sm" href="' + DISCORD + '" target="_blank" rel="noopener">Discord</a><a class="mc sm gold" href="' + STORE + '" target="_blank" rel="noopener">Store</a>' +
+    '<div class="r"><a class="mc sm" href="' + DISCORD + '" target="_blank" rel="noopener">Discord</a>' + (SOON ? '' : '<a class="mc sm gold" href="' + STORE + '" target="_blank" rel="noopener">Store</a>') +
     '<button class="mc burger" aria-label="Menu"><span></span></button></div></div>';
   if (body.dataset.nav === "solid") nav.classList.add("solid");
   body.prepend(nav);
   const dr = document.createElement("div");
   dr.className = "drawer";
   dr.innerHTML = '<button class="mc sm x" aria-label="Close">✕</button>' + links.map(([, t, h]) => '<a class="mc" href="' + h + '">' + t + '</a>').join("") +
-    '<a class="mc blurple" href="' + DISCORD + '" target="_blank" rel="noopener">Discord</a><a class="mc gold" href="' + STORE + '" target="_blank" rel="noopener">Store</a>';
+    '<a class="mc blurple" href="' + DISCORD + '" target="_blank" rel="noopener">Discord</a>' + (SOON ? '' : '<a class="mc gold" href="' + STORE + '" target="_blank" rel="noopener">Store</a>');
   body.append(dr);
   nav.querySelector(".burger").onclick = () => dr.classList.add("open");
   dr.addEventListener("click", (e) => { if (e.target.closest("a,.x")) dr.classList.remove("open"); });
 
   const ft = document.createElement("footer");
   ft.innerHTML = '<div class="w"><span>© ' + new Date().getFullYear() + ' Finality Network. Not affiliated with Mojang or Microsoft.</span><div class="links">' +
-    links.slice(1).map(([, t, h]) => '<a href="' + h + '">' + t + '</a>').join("") + '<a href="/classes/">Classes</a><a href="' + STORE + '" target="_blank" rel="noopener">Store</a></div></div>';
+    links.map(([, t, h]) => '<a href="' + h + '">' + t + '</a>').join("") + '<a href="/classes/">Classes</a>' + (SOON ? '' : '<a href="' + STORE + '" target="_blank" rel="noopener">Store</a>') + '</div></div>';
   body.append(ft);
+
+  if (window.FSITE && FSITE.view) { const v = document.createElement("a"); v.className = "mc sm gold pvw"; v.href = "?view=off"; v.textContent = "Previewing: " + (FSITE.view === "live" ? "live site" : "coming soon") + " · exit"; body.append(v); }
 
   FN.esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   FN.head = (u, s) => "https://mc-heads.net/avatar/" + encodeURIComponent(u) + "/" + (s || 32);

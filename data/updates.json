@@ -6,7 +6,6 @@
    "date": "2026-12-21",
    "title": "Finality Combat Update",
    "servers": [
-    "SpearMace",
     "Diamond"
    ],
    "summary": "Knight damage fix.",
@@ -15,7 +14,6 @@
      "title": "Knight damage fix",
      "summary": "Knight's sword bonus is back to +15% and no longer boosts Strength potion damage.",
      "servers": [
-      "SpearMace",
       "Diamond"
      ],
      "sections": [
@@ -94,7 +92,7 @@
       {
        "title": "Voice chat",
        "items": [
-        "Voice chat on SpearMace, Diamond, FFA and the hub now connects through a new relay.",
+        "Voice chat on every server now connects through a new relay.",
         "Nothing to change on your side. If your voice icon is crossed out, rejoin the server.",
         "If voice feels delayed, let staff know in a ticket."
        ]
@@ -141,7 +139,6 @@
    "date": "2026-12-14",
    "title": "Finality Combat Update",
    "servers": [
-    "SpearMace",
     "Diamond"
    ],
    "summary": "Bloodlust has been reworked: hit chains now lock onto one target and break when they hit you back, and kill stacks go up to double damage.",
@@ -150,7 +147,6 @@
      "title": "Bloodlust Rework",
      "summary": "Hit chains now work on one target and break when they hit you back. Kill stacks are +20% each, up to double damage.",
      "servers": [
-      "SpearMace",
       "Diamond"
      ],
      "sections": [
@@ -217,7 +213,7 @@
       {
        "title": "Bans",
        "items": [
-        "Bans now apply across the whole network: SpearMace, Diamond and FFA",
+        "Bans now apply across the whole network",
         "Banned players can still join the hub instead of being kicked off completely",
         "You'll see why you were banned and how long is left",
         "Appeal on Discord or buy an unban straight from the hub",
@@ -228,7 +224,7 @@
        "title": "Anti-cheat",
        "items": [
         "Joining the network is now smoother, with fewer interruptions when you log in",
-        "Our cheat detection has been upgraded across SpearMace, Diamond and FFA"
+        "Our cheat detection has been upgraded across the whole network"
        ]
       }
      ]
@@ -237,7 +233,6 @@
      "title": "Smoother Webwalker & Cobweb Limit",
      "summary": "Webwalker glides through webs smoothly and 10% faster, and cobweb spam in the warzone is limited.",
      "servers": [
-      "SpearMace",
       "Diamond"
      ],
      "sections": [
@@ -251,7 +246,7 @@
       {
        "title": "Cobweb Limit",
        "items": [
-        "In the warzone you can place 3 cobwebs, then wait before placing more (10s on SpearMace, 5s on Diamond)",
+        "In the warzone you can place 3 cobwebs, then wait before placing more (5s)",
         "Your remaining cooldown shows on your action bar"
        ]
       }
@@ -261,7 +256,6 @@
      "title": "Boss Fixes",
      "summary": "Bosses no longer vanish when the warzone regenerates, and boss timers count down to the second.",
      "servers": [
-      "SpearMace",
       "Diamond"
      ],
      "sections": [

@@ -5,20 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>Staff Team | Finality Network</title>
-<meta name="description" content="Meet the admins, moderators and media team who run Finality&#x27;s SpearMace SMP, Diamond SMP and FFA.">
+<meta name="description" content="Meet the admins, moderators and media team who run Finality Diamond SMP.">
 <link rel="canonical" href="https://finalitymc.org/staff/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Finality Network"><meta property="og:url" content="https://finalitymc.org/staff/">
-<meta property="og:title" content="Staff Team | Finality Network"><meta property="og:description" content="Meet the admins, moderators and media team who run Finality&#x27;s SpearMace SMP, Diamond SMP and FFA.">
+<meta property="og:title" content="Staff Team | Finality Network"><meta property="og:description" content="Meet the admins, moderators and media team who run Finality Diamond SMP.">
 <meta property="og:image" content="https://finalitymc.org/img/og/staff.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0c0d11">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
 <script type="application/ld+json" id="ld-bc">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://finalitymc.org/"}, {"@type": "ListItem", "position": 2, "name": "Staff", "item": "https://finalitymc.org/staff/"}]}</script>
 <link rel="preconnect" href="https://mc-heads.net">
-<link rel="stylesheet" href="../assets/a.css">
+<script src="/assets/site.js"></script>
+<link rel="stylesheet" href="../assets/a.css?v=2">
 </head>
 <body data-page="staff" data-root="/">
 <section class="banner"><div class="bg" style="background-image:url(../img/ffa2.webp)"></div><div class="w">
-  <div class="kick">The team</div><h1>Staff</h1><p>The people keeping Finality fair and running. Need help? Open a ticket in our Discord rather than messaging staff directly.</p><div class="cta" style="justify-content:flex-start;margin-top:22px"><a class="mc blurple" href="https://discord.gg/tmEXFTuJkz" target="_blank" rel="noopener">Open a ticket</a></div>
+  <div class="kick">The team</div><h1>Staff</h1><p>The people keeping Finality fair and running. Need help? Open a ticket in our Discord rather than messaging staff directly.</p><div class="cta" style="justify-content:flex-start;margin-top:22px"><a class="mc blurple" href="https://discord.gg/finalitymc" target="_blank" rel="noopener">Open a ticket</a></div>
 </div></section>
 <section class="sec" style="padding-top:50px"><div class="w">
   <div class="rv"><h2>Admins</h2></div><div class="staff" id="admins"></div>
@@ -26,7 +27,7 @@
   <div class="rv" style="margin-top:60px"><h2>Helpers</h2><p class="lead">New to Finality? Helpers are here to show you the ropes. Just ask in chat.</p></div><div class="staff" id="helpers"></div>
   <div class="rv" style="margin-top:60px"><h2>Media</h2><p class="lead">Content creators who make videos and streams on Finality.</p></div><div class="staff" id="media"></div>
 </div></section>
-<script src="../assets/a.js"></script>
+<script src="../assets/a.js?v=2"></script>
 <script>
 const S0={admins:["parsleyjosh","mxrceI"],mods:["JasekFlare","The_Mocro","yozinhoo"],helpers:["BigManMao1","CraftsharkOlly","mmmarrtins01_","NumbnessYT","_phantomize","Veltra_m"],media:["Octaurro"]};
 // LuckPerms gives names in lower case: show them the way players actually spell them (stats files + known spellings)
@@ -34,12 +35,12 @@ const CASE={};[].concat(...Object.values(S0)).forEach(n=>CASE[n.toLowerCase()]=n
 const nice=n=>CASE[String(n).toLowerCase()]||n;
 const learn=d=>{const add=n=>{if(n&&!CASE[n.toLowerCase()])CASE[n.toLowerCase()]=n};(d&&d.players||[]).forEach(p=>add(p.n));(d&&d.worlds||[]).forEach(w=>(w.players||[]).forEach(p=>add(p.n)))};
 const ok=n=>/^\.?[A-Za-z0-9_]{1,17}$/.test(n);
-const card=(n,r)=>{n=nice(n);return '<a class="panel mem rv" href="../players/#'+encodeURIComponent(n)+'"><img src="'+FN.body(n)+'" alt="'+n+'" loading="lazy"><b>'+n+'</b><span class="rank '+r+'">'+r.toUpperCase()+'</span></a>'};
+const card=(n,r)=>{n=nice(n);const T=FSITE.soon?'div':'a';return '<'+T+' class="panel mem rv"'+(FSITE.soon?'':' href="../players/#'+encodeURIComponent(n)+'"')+'><img src="'+FN.body(n)+'" alt="'+n+'" loading="lazy"><b>'+n+'</b><span class="rank '+r+'">'+r.toUpperCase()+'</span></'+T+'>'};
 const R=S=>{[["admins","admin"],["mods","mod"],["helpers","helper"],["media","media"]].forEach(([k,r])=>{document.getElementById(k).innerHTML=(S[k]||[]).filter(ok).map(n=>card(n,r)).sort((a,b)=>a.toLowerCase().localeCompare(b.toLowerCase())).join("")});FN.reveal();};
 R(S0);
 // live list: read from LuckPerms every hour by the store server (data/staff.json)
 const J=u=>fetch(u+"?t="+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null);
-Promise.all(["/data/players.json","/data/players-diamond.json","/data/ffa.json"].map(J)).then(a=>{a.forEach(learn);return J("/data/staff.json")}).then(d=>R(d&&Array.isArray(d.admins)&&d.admins.length?d:S0));
+Promise.all(["/data/players.json","/data/players-diamond.json"].map(J)).then(a=>{a.forEach(learn);return J("/data/staff.json")}).then(d=>R(d&&Array.isArray(d.admins)&&d.admins.length?d:S0));
 </script>
 </body>
 </html>

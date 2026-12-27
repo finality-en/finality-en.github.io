@@ -1,38 +1,39 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-live-only>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>Player Stats | Finality Network</title>
-<meta name="description" content="Look up any Finality player&#x27;s kills, deaths, K/D, best streak, team and FFA ELO, and see the season leaderboards.">
+<meta name="description" content="Look up any Finality player&#x27;s kills, deaths, K/D, best streak and team, and see the season leaderboards.">
 <link rel="canonical" href="https://finalitymc.org/players/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Finality Network"><meta property="og:url" content="https://finalitymc.org/players/">
-<meta property="og:title" content="Player Stats | Finality Network"><meta property="og:description" content="Look up any Finality player&#x27;s kills, deaths, K/D, best streak, team and FFA ELO, and see the season leaderboards.">
+<meta property="og:title" content="Player Stats | Finality Network"><meta property="og:description" content="Look up any Finality player&#x27;s kills, deaths, K/D, best streak and team, and see the season leaderboards.">
 <meta property="og:image" content="https://finalitymc.org/img/og/players.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0c0d11">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
 <script type="application/ld+json" id="ld-bc">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://finalitymc.org/"}, {"@type": "ListItem", "position": 2, "name": "Players", "item": "https://finalitymc.org/players/"}]}</script>
 <link rel="preconnect" href="https://mc-heads.net">
-<link rel="stylesheet" href="../assets/a.css">
+<script src="/assets/site.js"></script>
+<link rel="stylesheet" href="../assets/a.css?v=2">
 </head>
 <body data-page="players" data-root="/">
 <section class="banner"><div class="bg" style="background-image:url(../img/ffa.webp)"></div><div class="w">
-  <div class="kick">Stats</div><h1>Players</h1><p>Search anyone who has played on Finality to see their SMP and FFA stats.</p><form class="search" id="f" autocomplete="off"><input id="q" list="names" placeholder="Minecraft name…" aria-label="Player name" spellcheck="false"><datalist id="names"></datalist><button class="mc red">Search</button></form>
+  <div class="kick">Stats</div><h1>Players</h1><p>Search anyone who has played on Finality to see their stats.</p><form class="search" id="f" autocomplete="off"><input id="q" list="names" placeholder="Minecraft name…" aria-label="Player name" spellcheck="false"><datalist id="names"></datalist><button class="mc red">Search</button></form>
 </div></section>
 <section class="sec" style="padding-top:44px"><div class="w">
   <div id="res"></div>
-  <div class="head-row" style="margin-top:10px"><div><div class="kick" id="upd">This season</div><h2>Leaderboards</h2></div><div class="seg" id="seg" role="tablist" aria-label="Server"><button class="sm" data-v="spearmace">SpearMace SMP</button><button class="on dm" data-v="diamond">Diamond SMP</button></div></div>
-  <div class="tabs" id="tabs" style="margin:0 0 20px"><button class="mc sm on" data-s="k">Kills</button><button class="mc sm" data-s="kd">K/D</button><button class="mc sm" data-s="bs">Best streak</button><button class="mc sm" data-s="elo">FFA ELO</button></div>
+  <div class="head-row" style="margin-top:10px"><div><div class="kick" id="upd">This season</div><h2>Leaderboards</h2></div></div>
+  <div class="tabs" id="tabs" style="margin:0 0 20px"><button class="mc sm on" data-s="k">Kills</button><button class="mc sm" data-s="kd">K/D</button><button class="mc sm" data-s="bs">Best streak</button></div>
   <div class="grid2 swap" id="lb"><div class="board"><div class="empty">Loading…</div></div></div>
 </div></section>
-<script src="../assets/a.js"></script>
+<script src="../assets/a.js?v=2"></script>
 <script>
-let P=[],F={},W=[],SV=(new URLSearchParams(location.search).get("s")==="spearmace")?"spearmace":"diamond",UPD=null;const DATA={};const SRC={spearmace:"/data/players.json",diamond:"/data/players-diamond.json"},SN={spearmace:"SpearMace SMP",diamond:"Diamond SMP"};let STAFF={parsleyjosh:"Admin",mxrcei:"Admin",octaurro:"Media",yozinhoo:"Mod",jasekflare:"Mod",the_mocro:"Mod",bigmanmao1:"Helper",_phantomize:"Helper",veltra_m:"Helper"};
+let P=[],F={},W=[],SV="diamond",UPD=null;const DATA={};const SRC={diamond:"/data/players-diamond.json"},SN={diamond:"Diamond SMP"};let STAFF={parsleyjosh:"Admin",mxrcei:"Admin",octaurro:"Media",yozinhoo:"Mod",jasekflare:"Mod",the_mocro:"Mod",bigmanmao1:"Helper",_phantomize:"Helper",veltra_m:"Helper"};
 const rankOf=p=>{const s=STAFF[p.n.toLowerCase()];if(s)return s;return p.r&&!/^(owner|admin|mod|helper|default)$/i.test(p.r)?p.r:""};const $=s=>document.querySelector(s),esc=FN.esc,kd=p=>p.d?p.k/p.d:p.k;
 const show=(n,auto)=>{const r=$("#res"),k=String(n||"").trim().toLowerCase();if(!k){r.innerHTML="";return}
   const p=P.find(x=>x.n.toLowerCase()===k),f=F[k];
-  if(!p&&!f){const near=P.filter(x=>x.n.toLowerCase().includes(k)).slice(0,8);r.innerHTML='<div class="panel note">No player called <b>'+esc(n)+'</b>.'+(near.length?'<div class="pills" style="margin-top:12px">'+near.map(x=>'<a class="pill" href="#'+encodeURIComponent(x.n)+'">'+esc(x.n)+'</a>').join("")+'</div>':"")+'<p style="color:var(--mute);margin:10px 0 0">Showing '+SN[SV]+'. Try the other server with the switch below.</p></div>';return}
+  if(!p&&!f){const near=P.filter(x=>x.n.toLowerCase().includes(k)).slice(0,8);r.innerHTML='<div class="panel note">No player called <b>'+esc(n)+'</b>.'+(near.length?'<div class="pills" style="margin-top:12px">'+near.map(x=>'<a class="pill" href="#'+encodeURIComponent(x.n)+'">'+esc(x.n)+'</a>').join("")+'</div>':"")+'<p style="color:var(--mute);margin:10px 0 0">Check the spelling and try again.</p></div>';return}
   const u=(p||f[0]).u,nm=(p||f[0]).n,rank=p?P.slice().sort((a,b)=>b.k-a.k).indexOf(p)+1:0;
   r.innerHTML='<div class="panel prof" style="margin-bottom:50px"><img src="'+FN.body(u)+'" alt="'+esc(nm)+'"><div><div class="pills">'+(p&&rankOf(p)?'<span class="pill '+(STAFF[p.n.toLowerCase()]?"red":"gold")+'">'+esc(rankOf(p))+'</span>':"")+(p&&p.t?'<span class="pill">Team '+esc(p.t)+'</span>':"")+(rank?'<span class="pill green">#'+rank+' in kills</span>':"")+'</div>'+
   '<h2>'+esc(nm)+'</h2>'+(p?'<div style="color:var(--mute)">'+SN[SV]+' · last seen '+(p.ls?FN.ago(p.ls*1000):"a while ago")+'</div><div class="kpis"><div><small>Kills</small><b>'+p.k+'</b></div><div><small>Deaths</small><b>'+p.d+'</b></div><div><small>K/D</small><b>'+kd(p).toFixed(2)+'</b></div><div><small>Best streak</small><b>'+p.bs+'</b></div></div>':'<div style="color:var(--mute)">No '+SN[SV]+' stats yet.</div>')+
@@ -49,8 +50,7 @@ const setSV=(k,first)=>{SV=k;document.querySelectorAll("#seg button").forEach(b=
     $("#upd").textContent=SN[k]+" · this season"+(d.updated?" · updated "+FN.ago(d.updated>1e12?d.updated:d.updated*1000):"");
     lb(cur);lbEl.classList.remove("out");if(location.hash)show(decodeURIComponent(location.hash.slice(1)),true)},first?0:180))};
 let cur="k";
-FN.json("/data/ffa.json").catch(()=>({worlds:[]})).then(fd=>{W=fd.worlds||[];W.forEach(w=>w.players.forEach(x=>{const k=x.n.toLowerCase();(F[k]=F[k]||[]).push(Object.assign({w:w.name},x))}));setSV(SV,true)});
-$("#seg").onclick=e=>{const b=e.target.closest("[data-v]");if(b&&b.dataset.v!==SV){history.replaceState(null,"",(b.dataset.v==="diamond"?"?s=diamond":location.pathname)+location.hash);setSV(b.dataset.v)}};
+setSV(SV,true);
 $("#f").onsubmit=e=>{e.preventDefault();const v=$("#q").value.trim();if(v)location.hash=encodeURIComponent(v)};
 addEventListener("hashchange",()=>show(decodeURIComponent(location.hash.slice(1))));
 $("#tabs").onclick=e=>{const b=e.target.closest("[data-s]");if(!b)return;$("#tabs").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));lb(b.dataset.s)};

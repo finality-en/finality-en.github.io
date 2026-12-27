@@ -4,30 +4,46 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>Finality Network | Home of Finality SMP</title>
-<meta name="description" content="The classic SMP, with a twist. SpearMace SMP, Diamond SMP and 24/7 FFA.">
+<title>Finality Diamond SMP | Launching 1 January</title>
+<meta name="description" content="Finality Diamond SMP launches 1 January at 6PM UK / 7PM EU. No maces, no netherite armour, daily KOTH and a boss fight every night.">
 <link rel="canonical" href="https://finalitymc.org/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Finality Network"><meta property="og:url" content="https://finalitymc.org/">
-<meta property="og:title" content="Finality Network | Home of Finality SMP"><meta property="og:description" content="The classic SMP, with a twist. SpearMace SMP, Diamond SMP and 24/7 FFA.">
-<meta property="og:image" content="https://finalitymc.org/img/og/home.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:title" content="Finality Diamond SMP | Launching 1 January"><meta property="og:description" content="Finality Diamond SMP launches 1 January at 6PM UK / 7PM EU. No maces, no netherite armour, daily KOTH and a boss fight every night.">
+<meta property="og:image" content="https://finalitymc.org/img/og/launch.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0c0d11">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
-<link rel="preload" as="image" href="vid/spearmace-poster.jpg">
-<link rel="stylesheet" href="assets/a.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://finalitymc.org/#org", "name": "Finality Network", "alternateName": ["Finality SMP", "Finality", "FinalityMC"], "description": "Finality SMP is a Minecraft Java server network with SpearMace SMP, Diamond SMP and 24/7 FFA. Join at finalitymc.org.", "url": "https://finalitymc.org/", "logo": "https://finalitymc.org/icon-512.png", "sameAs": ["https://discord.gg/tmEXFTuJkz", "https://store.finalitymc.org/"]}, {"@type": "WebSite", "@id": "https://finalitymc.org/#website", "url": "https://finalitymc.org/", "name": "Finality Network", "alternateName": ["Finality SMP", "FinalityMC"], "publisher": {"@id": "https://finalitymc.org/#org"}, "inLanguage": "en-GB"}]}</script>
+<script src="/assets/site.js"></script>
+<link rel="preload" as="image" href="vid/diamond-poster.jpg">
+<link rel="stylesheet" href="assets/a.css?v=2">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://finalitymc.org/#org", "name": "Finality Network", "alternateName": ["Finality SMP", "Finality", "FinalityMC"], "description": "Finality is a Minecraft Java survival PvP server and the home of Diamond SMP. Join at finalitymc.org.", "url": "https://finalitymc.org/", "logo": "https://finalitymc.org/icon-512.png", "sameAs": ["https://discord.gg/finalitymc"]}, {"@type": "WebSite", "@id": "https://finalitymc.org/#website", "url": "https://finalitymc.org/", "name": "Finality Network", "alternateName": ["Finality SMP", "FinalityMC"], "publisher": {"@id": "https://finalitymc.org/#org"}, "inLanguage": "en-GB"}]}</script>
 </head>
 <body data-page="home" data-root="/">
 
-<header class="hero">
-  <video class="bg hv" id="hvA" muted playsinline preload="none" poster="vid/spearmace-poster.jpg" aria-hidden="true"></video><video class="bg hv" id="hvB" muted playsinline preload="none" aria-hidden="true" style="opacity:0"></video>
+<!-- COMING SOON (until launch; switch in data/site.json) -->
+<header class="hero launch if-soon">
+  <video class="bg" id="lv" muted loop playsinline preload="none" poster="vid/diamond-poster.jpg" aria-hidden="true"></video>
   <div class="in">
-    <h1 class="word">FINALITY<span class="vh"> SMP</span></h1>
-    <p class="tagline">SpearMace SMP · Diamond SMP · FFA</p>
+    <div class="pre">Coming soon</div>
+    <h1 class="word">FINALITY</h1>
+    <div class="big">DIAMOND SMP</div>
+    <p class="when">Launching <b>1 January</b> · <b>6PM</b> UK · <b>7PM</b> EU</p>
+    <p class="mine" id="mine"></p>
+    <div class="timer" id="launch" role="timer" aria-label="Time until launch"></div>
+    <div class="cta"><a class="mc blurple" href="https://discord.gg/finalitymc" target="_blank" rel="noopener">Join the Discord</a><a class="mc" href="/guide/diamond/"><img src="/img/items/knowledge_book.png" alt="">Read the guide</a></div>
+  </div>
+</header>
+
+<!-- LIVE SITE (from launch) -->
+<header class="hero if-live">
+  <video class="bg hv" id="hvA" muted playsinline preload="none" poster="vid/diamond-poster.jpg" aria-hidden="true"></video><video class="bg hv" id="hvB" muted playsinline preload="none" aria-hidden="true" style="opacity:0"></video>
+  <div class="in">
+    <h2 class="word">FINALITY</h2>
+    <p class="tagline">Diamond SMP</p>
     <div class="ip"><div class="t"><b>finalitymc.org</b><span data-online>● checking…</span></div><button class="mc red" data-copy>Copy IP</button></div><a class="mc gold ipstore" href="https://store.finalitymc.org/" target="_blank" rel="noopener">Store</a>
-    <div class="cta"><a class="mc" href="#servers"><img src="/img/items/netherite_sword.png" alt="">Pick a server</a><a class="mc blurple" href="https://discord.gg/tmEXFTuJkz" target="_blank" rel="noopener">Join Discord</a></div>
+    <div class="cta"><a class="mc" href="/guide/diamond/"><img src="/img/items/diamond_sword.png" alt="">How to play</a><a class="mc blurple" href="https://discord.gg/finalitymc" target="_blank" rel="noopener">Join Discord</a></div>
   </div>
   <div class="scroll">▼ scroll</div>
-  <div class="vidtag" id="hvtag">SpearMace SMP</div>
+  <div class="vidtag" id="hvtag">Diamond SMP spawn</div>
 </header>
 
 <section class="words"><div class="w rv">
@@ -35,33 +51,13 @@
   <cite><img src="https://mc-heads.net/avatar/parsleyjosh/34" alt="parsleyjosh">parsleyjosh · Admin</cite>
 </div></section>
 
-<section class="sec" id="servers" style="padding-top:50px"><div class="w">
-  <div class="rv"><div class="kick">Choose your fight</div><h2>Three servers. One IP.</h2><p class="lead">Log in to finalitymc.org and walk up to an NPC in the hub.</p></div>
-  <div class="mgrid">
-    <a class="mode sm rv" href="guide/">
-      <div class="art" style="background-image:url(img/spearmace-sm.webp)"><video muted loop playsinline preload="none" data-src="vid/spearmace-sm.mp4"></video></div>
-      <span class="st"><i></i>Live</span>
-      <div class="body"><h3>SpearMace SMP</h3>
-      <p>Survival with spears, maces and custom gear. Raid bosses, KOTH and seasonal classes.</p>
-      <ul><li>Evil Elf &amp; Frost King bosses</li><li>Glacier, Astral &amp; Demonic sets</li><li>Seasonal classes &amp; KOTH</li></ul>
-      <span class="mc red">Play now</span></div>
-    </a>
-    <a class="mode dm rv" href="guide/diamond/">
-      <div class="art" style="background-image:url(img/diamond-sm.webp)"><video muted loop playsinline preload="none" data-src="vid/diamond-sm.mp4"></video></div>
-      <span class="st"><i></i>Live</span>
-      <div class="body"><h3>Diamond SMP</h3>
-      <p>Diamond gear, no maces, no netherite armour. Pure skill PvP on a fresh map.</p>
-      <ul><li>Grave Lord &amp; Evil Elf bosses</li><li>Season unlocks &amp; Community Fund</li><li>Classes, KOTH &amp; custom weapons</li></ul>
-      <span class="mc red">Play now</span></div>
-    </a>
-    <a class="mode ffa rv" href="/ffa/">
-      <div class="art" style="background-image:url(img/ffa-sm.webp)"><video muted loop playsinline preload="none" data-src="vid/ffa2-sm.mp4"></video></div>
-      <span class="st"><i></i>24/7</span>
-      <div class="body"><h3>Finality FFA</h3>
-      <p>No grinding. Spawn with a kit, fight, climb the ELO leaderboard. Type /ffa from anywhere.</p>
-      <ul><li>Instant SpearMace kits</li><li>Ranked ELO per arena</li></ul>
-      <span class="mc red">Leaderboard</span></div>
-    </a>
+<section class="sec" id="diamond" style="padding-top:50px"><div class="w">
+  <div class="rv"><div class="kick">Diamond SMP</div><h2>Skill wins here.</h2><p class="lead">Survival PvP with diamond gear, your team and nothing to hide behind.</p></div>
+  <div class="feat">
+    <div class="panel rv"><img src="/img/items/diamond_chestplate.png" alt=""><h4>No maces. No netherite armour.</h4><p>Fights are won by whoever plays better, not whoever has the biggest weapon.</p></div>
+    <div class="panel rv"><img src="/img/items/nether_star.png" alt=""><h4>A boss every night</h4><p>The Grave Lord rises at 8PM UK. One big prize per team, and everyone who does their part gets paid.</p></div>
+    <div class="panel rv"><img src="/img/items/glacier_blade.png" alt=""><h4>Rare custom weapons</h4><p>Glacier, Astral and Demonic gear is hard to get, so it means something when you have it.</p></div>
+    <div class="panel rv"><img src="/img/items/knowledge_book.png" alt=""><h4>Classes that change fights</h4><p>Pick a free class when you join, then win KOTH to roll for special ones.</p></div>
   </div>
 </div></section>
 
@@ -71,22 +67,21 @@
     <div class="kick">King of the Hill</div>
     <h2>Hold the hill.<br>Take the loot.</h2>
     <p class="lead">King of the Hill is an action-packed gamemode that Finality players love. Stand on the point, outlast everyone and walk away with keys, vouchers and Special Class Rolls.</p>
-    <div class="timer" id="koth"></div>
-    <div class="times">SpearMace KOTH every day at <b>5:30pm</b> &amp; <b>8:00pm</b> UK · <b>/koth</b> in game</div>
+    <div class="timer if-live" id="koth"></div>
+    <div class="times">Every day at <b>6:30pm</b> &amp; <b>9:00pm</b> UK · winners sit out the next one</div>
   </div>
   <div class="vidtag">Diamond SMP KOTH</div>
 </section>
 
-<section class="sec" style="padding-top:30px" id="season"><div class="w">
-  <div class="head-row rv"><div><div class="kick" id="s-kick">This season · SpearMace SMP</div><h2>Blood on the board.</h2></div>
-    <div class="seg" id="s-seg" role="tablist" aria-label="Server"><button class="sm" data-s="spearmace" role="tab" aria-selected="false">SpearMace SMP</button><button class="on dm" data-s="diamond" role="tab" aria-selected="true">Diamond SMP</button></div></div>
+<section class="sec if-live" style="padding-top:30px" id="season"><div class="w">
+  <div class="head-row rv"><div><div class="kick" id="s-kick">This season · Diamond SMP</div><h2>Blood on the board.</h2></div></div>
   <div class="sgrid swap" id="s-body">
   <div class="rv">
     <div class="nums">
       <div class="r"><b id="s-kills">–</b><span>Player kills</span></div>
       <div><b id="s-players">–</b><span>Players</span></div>
       <div><b id="s-teams">–</b><span>Teams</span></div>
-      <div class="r"><b id="s-bans">–</b><span>Banned · all servers</span></div>
+      <div class="r"><b id="s-bans">–</b><span>Players banned</span></div>
     </div>
   </div>
   <div class="rv">
@@ -101,11 +96,11 @@
   <div class="dc rv" style="margin-top:30px">
     <div class="ic"><svg viewBox="0 0 24 24"><path d="M20.3 4.4A19.7 19.7 0 0 0 15.4 3l-.6 1.3a18.3 18.3 0 0 0-5.6 0L8.6 3a19.6 19.6 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18.1a19.8 19.8 0 0 0 6 3l1.3-2.1a12.8 12.8 0 0 1-2-1l.5-.4a14.1 14.1 0 0 0 12.2 0l.5.4-2 1 1.3 2.1a19.7 19.7 0 0 0 6-3c.5-5.2-.8-9.7-3.6-13.7zM8 15.3c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.5 8 10.5s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg></div>
     <div><h3>Finality Discord</h3><p id="dc-count">Announcements, events and support</p><div class="heads" id="dc-heads"></div></div>
-    <a class="mc blurple" id="dc-join" href="https://discord.gg/tmEXFTuJkz" target="_blank" rel="noopener">Join the Discord</a>
+    <a class="mc blurple" id="dc-join" href="https://discord.gg/finalitymc" target="_blank" rel="noopener">Join the Discord</a>
   </div>
 </div></section>
 
-<section class="sec" style="padding-top:20px"><div class="w">
+<section class="sec if-live" style="padding-top:20px"><div class="w">
   <div class="rv"><div class="kick">Support the server</div><h2>Vote for Finality</h2><p class="lead">Voting takes a few seconds, pushes us up the server lists and gets you rewards in game. Use <b>/vote</b> to see yours.</p></div>
   <div class="grid3" style="margin-top:30px">
     <div class="panel vote rv"><span class="num">SITE 1</span><h4>MinecraftServers.org</h4><p>Vote once a day.</p><a class="mc red" href="https://minecraftservers.org/vote/684217" target="_blank" rel="noopener">Vote</a></div>
@@ -119,7 +114,17 @@
   <div class="ulist" id="ups"></div>
 </div></section>
 
-<section class="join">
+<section class="finale if-soon">
+  <div class="bg"></div>
+  <div class="w rv">
+    <div class="kick" style="color:var(--ice)">1 January · 6PM UK · 7PM EU</div>
+    <h2>Get your team ready.</h2>
+    <p class="lead" style="margin:0 auto 28px">Find teammates in our Discord, learn the ropes in the guide and be there when the doors open.</p>
+    <div class="cta"><a class="mc blurple" href="https://discord.gg/finalitymc" target="_blank" rel="noopener">Join the Discord</a><a class="mc" href="/guide/diamond/">Read the guide</a></div>
+  </div>
+</section>
+
+<section class="join if-live">
   <div class="bg"></div>
   <div class="w rv">
     <h2>See you in the hub.</h2>
@@ -128,32 +133,35 @@
   </div>
 </section>
 
-<script src="assets/a.js"></script>
+<script src="assets/a.js?v=2"></script>
 <script>
 (function(){
 const $=s=>document.querySelector(s),esc=FN.esc;
-// videos: hero cycles the three servers; phones get the 1280 files; nothing autoplays with reduced motion
+// videos: hero cycles the Diamond clips; phones get the 1280 files; nothing autoplays with reduced motion
 const still=matchMedia("(prefers-reduced-motion: reduce)").matches,sm=innerWidth<760;
-const HV=[["spearmace","SpearMace SMP"],["diamond","Diamond SMP spawn"],["ffa","Finality FFA"]].map(([n,l])=>({src:"vid/"+n+(sm?"-sm":"")+".mp4",poster:"vid/"+n+"-poster.jpg",label:l}));
-if(!still){let cur=$("#hvA"),nxt=$("#hvB"),i=0,vis=true;
+const HV=[["diamond","Diamond SMP spawn"],["koth","Diamond SMP KOTH"]].map(([n,l])=>({src:"vid/"+n+(sm?"-sm":"")+".mp4",poster:"vid/"+n+"-poster.jpg",label:l}));
+if(!still&&FSITE.soon){const lv=$("#lv");lv.src="vid/diamond"+(sm?"-sm":"")+".mp4";new IntersectionObserver(es=>es[0].isIntersecting?lv.play().catch(()=>{}):lv.pause()).observe(lv)}
+if(!still){if(!FSITE.soon){let cur=$("#hvA"),nxt=$("#hvB"),i=0,vis=true;
   const load=(v,k)=>{v.src=HV[k].src;v.poster=HV[k].poster;v.preload="auto";v.load()};
   load(cur,0);cur.play().catch(()=>{});load(nxt,1);
   const swap=()=>{i=(i+1)%HV.length;nxt.style.opacity=1;cur.style.opacity=0;nxt.currentTime=0;if(vis)nxt.play().catch(()=>{});$("#hvtag").textContent=HV[i].label;
     [cur,nxt]=[nxt,cur];load(nxt,(i+1)%HV.length)};
   $("#hvA").addEventListener("ended",swap);$("#hvB").addEventListener("ended",swap);
-  new IntersectionObserver(es=>{vis=es[0].isIntersecting;vis?cur.play().catch(()=>{}):cur.pause()}).observe($(".hero"));
-  {const kv=$("#kothvid");kv.dataset.src=sm?"vid/koth-sm.mp4":"vid/koth.mp4";new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){if(!kv.src)kv.src=kv.dataset.src;kv.play().catch(()=>{})}else kv.pause()}),{threshold:.1}).observe(kv)}
-  if(matchMedia("(hover: hover)").matches)document.querySelectorAll(".mode .art video").forEach(v=>{const card=v.closest(".mode");
-    card.addEventListener("mouseenter",()=>{if(!v.src)v.src=v.dataset.src;v.play().then(()=>v.classList.add("on")).catch(()=>{})});
-    card.addEventListener("mouseleave",()=>{v.classList.remove("on");v.pause()})})}
+  new IntersectionObserver(es=>{vis=es[0].isIntersecting;vis?cur.play().catch(()=>{}):cur.pause()}).observe($(".hero.if-live"))}
+  {const kv=$("#kothvid");kv.dataset.src=sm?"vid/koth-sm.mp4":"vid/koth.mp4";new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){if(!kv.src)kv.src=kv.dataset.src;kv.play().catch(()=>{})}else kv.pause()}),{threshold:.1}).observe(kv)}}
 // countdowns
 const pad=n=>String(n).padStart(2,"0");
 const box=(el,s)=>{const d=Math.floor(s/86400),h=Math.floor(s/3600)%24,m=Math.floor(s/60)%60,x=s%60;el.innerHTML=(d?"<div><b>"+d+"</b><small>DAYS</small></div>":"")+[[h,"HRS"],[m,"MIN"],[x,"SEC"]].map(([v,l])=>"<div><b>"+pad(v)+"</b><small>"+l+"</small></div>").join("")};
 const uk=()=>{const p=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/London",hour:"numeric",minute:"numeric",second:"numeric",hourCycle:"h23"}).formatToParts(new Date());const g=t=>+p.find(x=>x.type===t).value;return g("hour")*3600+g("minute")*60+g("second")};
-(function tick(){const n=uk(),sl=[63000,72000],nx=sl.find(s=>s>n);box($("#koth"),nx!=null?nx-n:86400-n+sl[0]);
+(function tick(){const n=uk(),sl=[66600,75600],nx=sl.find(s=>s>n);box($("#koth"),nx!=null?nx-n:86400-n+sl[0]);
   setTimeout(tick,1000)})();
-// stats: SpearMace / Diamond switch (cached, fades between)
-const SRC={spearmace:"/data/players.json",diamond:"/data/players-diamond.json"},NAME={spearmace:"SpearMace SMP",diamond:"Diamond SMP"},cache={};let seen=false,curS="diamond";
+// launch countdown: at zero the page reloads into the live site (in "soon" mode it waits)
+if(FSITE.soon){const L=FSITE.launch,D=new Date(L);
+  try{$("#mine").textContent="Your time: "+D.toLocaleString([],{weekday:"long",day:"numeric",month:"long",hour:"numeric",minute:"2-digit"})}catch(e){}
+  (function t(){const s=Math.max(0,Math.ceil((L-Date.now())/1000));box($("#launch"),s);
+    if(!s){if(FSITE.mode==="auto"&&!FSITE.view){location.reload();return}$("#mine").textContent="Any moment now…"}setTimeout(t,1000)})()}
+// stats
+const SRC={diamond:"/data/players-diamond.json"},NAME={diamond:"Diamond SMP"},cache={};let seen=false,curS="diamond";
 const count=(el,to)=>{if(!seen){el.textContent=to.toLocaleString();return}let s=null;const f=t=>{s=s||t;const k=Math.min(1,(t-s)/900);el.textContent=Math.round(to*(1-Math.pow(1-k,3))).toLocaleString();if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
 const fill=(k,d)=>{const P=d.players||[];$("#s-kick").textContent="This season · "+NAME[k];
   if(!P.length){["#s-kills","#s-players","#s-teams"].forEach(x=>$(x).textContent="–");
@@ -162,19 +170,13 @@ const fill=(k,d)=>{const P=d.players||[];$("#s-kick").textContent="This season �
   count($("#s-kills"),P.reduce((a,p)=>a+p.k,0));count($("#s-players"),P.length);count($("#s-teams"),new Set(P.map(p=>p.t).filter(Boolean)).size);
   const top=P.slice().sort((a,b)=>b.k-a.k),t=top[0];
   $("#spot").innerHTML='<img src="'+FN.body(t.u)+'" alt="'+esc(t.n)+'"><div><div class="tag">★ Top killer · '+NAME[k]+'</div><h3>'+esc(t.n)+'</h3><div class="team">'+(t.t?"Team "+esc(t.t):"Solo")+'</div><div class="row"><span><b>'+t.k+'</b>kills</span><span><b>'+(t.d?(t.k/t.d).toFixed(2):t.k)+'</b>K/D</span><span><b>'+t.bs+'</b>best streak</span></div></div>';
-  $("#board").innerHTML=top.slice(1,6).map((p,i)=>'<a href="players/?s='+k+'#'+encodeURIComponent(p.n)+'"><span class="n">#'+(i+2)+'</span><img src="'+FN.head(p.u,32)+'" alt=""><span>'+esc(p.n)+'</span><span class="k">'+p.k+' kills</span></a>').join("")};
+  $("#board").innerHTML=top.slice(1,6).map((p,i)=>'<a href="players/#'+encodeURIComponent(p.n)+'"><span class="n">#'+(i+2)+'</span><img src="'+FN.head(p.u,32)+'" alt=""><span>'+esc(p.n)+'</span><span class="k">'+p.k+' kills</span></a>').join("")};
 const show=k=>{curS=k;const body=$("#s-body");body.classList.add("out");
   (cache[k]?Promise.resolve(cache[k]):FN.json(SRC[k]).catch(()=>({players:[]})).then(d=>cache[k]=d)).then(d=>setTimeout(()=>{if(curS!==k)return;fill(k,d);body.classList.remove("out")},seen?180:0))};
-$("#s-seg").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(!b||b.dataset.s===curS)return;$("#s-seg").querySelectorAll("button").forEach(x=>{x.classList.toggle("on",x===b);x.setAttribute("aria-selected",x===b)});show(b.dataset.s)});
 show("diamond");
 new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){seen=true;o.disconnect();if(cache[curS])fill(curS,cache[curS])}}).observe($("#s-body"));
 FN.json("/data/bans.json").then(d=>$("#s-bans").textContent=(d.bans||[]).length);
-FN.json("data/updates.json").then(d=>{$("#ups").innerHTML=d.updates.slice(0,3).map(u=>'<a class="panel u rv in" href="updates/#'+u.id+'"><span class="d">'+FN.date(Date.parse(u.date))+' · <em>'+u.servers.join(" · ")+'</em></span><h4>'+esc(u.title)+'</h4><p>'+esc(u.summary)+'</p><span class="more">Read more »</span></a>').join("")});
-// discord widget (works once the server widget is enabled)
-fetch("https://discord.com/api/guilds/1457700925719314614/widget.json").then(r=>r.ok?r.json():Promise.reject()).then(d=>{
-  if(d.presence_count!=null)$("#dc-count").innerHTML="<b>● "+d.presence_count+"</b> members online now";
-  $("#dc-heads").innerHTML=(d.members||[]).slice(0,10).map(m=>'<img src="'+esc(m.avatar_url)+'" alt="">').join("");
-  if(d.instant_invite)$("#dc-join").href=d.instant_invite}).catch(()=>{});
+FN.json("data/updates.json").then(d=>{$("#ups").innerHTML=d.updates.slice(0,3).map(u=>'<a class="panel u rv in" href="updates/#'+u.id+'"><span class="d">'+FN.date(Date.parse(u.date))+' · <em>'+"Diamond SMP"+'</em></span><h4>'+esc(u.title)+'</h4><p>'+esc(u.summary)+'</p><span class="more">Read more »</span></a>').join("")});
 })();
 </script>
 <script>(function(){var h=decodeURIComponent(location.hash.slice(1));if(h&&!document.getElementById(h))location.replace("/guide/#"+encodeURIComponent(h))})();</script>
