@@ -1,0 +1,32 @@
+# Finality Fair Play. After editing run: /fairplay reload
+
+koth:
+  # The team that wins a KOTH can't enter the hill for the next one.
+  # AxKoth's koth.yml runs "fairplay koth %player%" when someone wins.
+  enabled: true
+  timezone: Europe/London
+  times: ['18:30', '21:00']      # same as AxKoth/schedulers.yml
+  koth-length-minutes: 130       # the block ends this long after the next KOTH starts
+  zone-file: AxKoth/koths/koth.yml
+  rewards: ['challenge voucher give {player} koth_rewards 1']
+  # Only used if a blocked team still wins (they were already on the hill)
+  back-to-back-rewards: ['coins give {player} 250']
+  messages:
+    won: '&#FFC145&lKOTH &8» &e{team} &7won, so they have to sit out the next KOTH.'
+    blocked: '&cYour team won the last KOTH. &7Let someone else have this one!'
+    back-to-back: '&#FFC145&lKOTH &8» &e{team} &7won twice in a row, so they only get coins.'
+
+boss:
+  # Prizes go to the best player of each team. A team can only take one of the three places.
+  # Players without a team count as their own team.
+  prizes:
+    '1': ['challenge voucher give {player} grave_first 1']
+    '2': ['challenge voucher give {player} grave_second 1']
+    '3': ['challenge voucher give {player} grave_third 1']
+  messages:
+    header: '&f&lGrave Lord prizes &7(one per team)'
+    line: '&7#{place} &f{player} &8({team})'
+    saved: '&7You weren''t online, so your prize was saved. Here it is!'
+
+# No rain or thunder in these worlds, so flame arrows and carts always work
+no-rain-worlds: [world]

@@ -1,0 +1,15 @@
+name: FinalityFairPlay
+version: 1.0.0
+main: com.finality.fairplay.FairPlay
+api-version: '1.21'
+softdepend: [BetterTeams, AxKoth, FinalityBosses, FinalityChallenges, CMI]
+author: Finality
+description: Back-to-back KOTH block, one Grave Lord prize per team, no rain
+commands:
+  fairplay:
+    description: Finality fair play rules
+    usage: /fairplay <status|reload|koth clear>
+    permission: fairplay.admin
+permissions:
+  fairplay.admin:
+    default: op
