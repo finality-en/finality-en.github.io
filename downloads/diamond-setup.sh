@@ -1,7 +1,7 @@
 #!/bin/bash
 # Diamond SMP (copy of Finality SMP) -> its own ports, its own Discord channel, and cut off from the main SMP's
 # store / website / ban list. Backs up every file it changes. Run with the Diamond server STOPPED.
-D=/var/lib/pterodactyl/volumes/71ff3aec-d103-4466-a9cd-58c06500b906; CH=1578837181349503048; IP=37.187.159.122
+D=/var/lib/pterodactyl/volumes/71ff3aec-d103-4466-a9cd-58c06500b906; CH=1578837181349503048; IP=${BOX_IP:?set BOX_IP}
 MC=25578; VOICE=25579; VOTE=25580; PACK=25581
 VEL=$(ls -d /var/lib/pterodactyl/volumes/eab5802e-* | head -1)
 cd $D || { echo "❌ volume not found"; exit 1; }
