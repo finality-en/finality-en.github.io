@@ -1,3 +1,68 @@
 {
- "drafts": []
+ "drafts": [
+  {
+   "id": "diamond-fair-play-20261227",
+   "date": "2026-12-27",
+   "tags": [
+    "koth",
+    "bosses",
+    "crates",
+    "weapons",
+    "warzone",
+    "economy",
+    "fixes"
+   ],
+   "servers": [
+    "Diamond"
+   ],
+   "title": "Diamond SMP Fair Play Update",
+   "summary": "Custom gear and shards reset, fairer KOTH and Grave Lord, and much rarer custom weapons.",
+   "sections": [
+    {
+     "title": "Gear reset",
+     "items": [
+      "Every custom weapon, custom armour piece, shard, crystal and gear voucher has been removed from Diamond SMP, for everyone.",
+      "Your base, normal gear, coins, ranks, keys, classes, rank kit armour and Glacier Pickaxes are all untouched.",
+      "Bought Relic Keys on Diamond SMP? Open a ticket and we'll sort you out."
+     ]
+    },
+    {
+     "title": "KOTH",
+     "items": [
+      "The team that wins a KOTH sits out the next one.",
+      "The prize is now 1 Relic Key, 1 Finality Key, 1 KOTH Key, coins, gapples and Special Class Rolls.",
+      "The KOTH crate no longer gives custom weapons.",
+      "Helping another team win isn't allowed. Staff can take the prize back."
+     ]
+    },
+    {
+     "title": "Grave Lord",
+     "items": [
+      "He now rises once a day at 20:00 UK.",
+      "Each team can only win one of the three big prizes.",
+      "Everyone who does at least 2% of the damage gets coins, XP, 8 golden apples and a Vote Key.",
+      "If you're offline when prizes are given, yours is saved until you join.",
+      "Weaker lightning, and the golden apple cooldown near him is 4 seconds (was 8)."
+     ]
+    },
+    {
+     "title": "Crates and challenges",
+     "items": [
+      "Custom weapons in the Relic Vault: 10% (was 22.5%). Glacier armour: 5% (was 10%).",
+      "Challenges no longer give Astral, Glacier or Demonic Vouchers, and the coin and shard prizes are smaller.",
+      "The Glacier Blade now costs 8 Glacial Shards (was 4).",
+      "Astral gear unlocks on Sunday 10 January at 19:00 UK."
+     ]
+    },
+    {
+     "title": "Combat",
+     "items": [
+      "8 cobwebs before the 5 second cooldown in the warzone (was 3).",
+      "Frostfang freezes 10% of the time (was 20%).",
+      "No more rain on Diamond SMP, so flame arrows and carts always work."
+     ]
+    }
+   ]
+  }
+ ]
 }
