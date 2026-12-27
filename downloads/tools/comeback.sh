@@ -305,19 +305,24 @@ class Cut:
         if nm and i not in KEEP:
             for k, lab in MORE:
                 if k in nm: s.other[lab] += int(d.get('count') or 1); break
-        if isinstance(pb, dict) and any('wing' in str(k) for k in pb): s.wings += 1
         return None
     def walk(s, t, p, key=None):
         """returns (end, value, kind) kind: gear id if the element must go"""
         if t == 10:
-            d, kids = {}, []
+            d, kids, p0, m0, slot = {}, [], p, len(s.ed), b''
             while True:
                 q = p; k = s.b[p]; p += 1
                 if k == 0: break
                 nm, p = s.st(p); m = len(s.ed); p, v, g = s.walk(k, p, nm); d[nm] = v
+                if nm == 'Slot': slot = s.b[q:p]
                 if g: del s.ed[m:]; kids.append((nm, q, p, g))
             i = s.gear(d)
             if i: s.n[i] += int(d.get('count') or 1); return p, d, i
+            o = plain(d)
+            if o is not None:
+                s.n['demon_wings (attached)'] += 1; del s.ed[m0:]; h = 3 + struct.unpack_from('>H', o, 1)[0]
+                if cut(o)[2]: return p, d, 'demon_wings (attached)'
+                s.ed.append((p0, p, slot + o[h:])); return p, d, None
             if d.get('id') == 'minecraft:item_display':      # decoration, leave it
                 for _, _, _, g in kids: s.n[g] -= 1
                 s.n += collections.Counter(); return p, d, None
@@ -338,8 +343,128 @@ class Cut:
             if gone: s.ed.append((h, h + 4, struct.pack('>i', n - gone)))
             return p, out, None
         if t == 8: v, p = s.st(p); return p, v, None
+        if t == 7: q = s.skip(t, p); return q, s.b[p+4:q], None
         if t in (1, 2, 3, 4): f = {1: '>b', 2: '>h', 3: '>i', 4: '>q'}[t]; return p + FIX[t], struct.unpack_from(f, s.b, p)[0], None
         return s.skip(t, p), None, None
+def plain(d):
+    """nbt of the chestplate as it was before Demon Wings were put on it"""
+    c = d.get('components'); c = c.get('minecraft:custom_data') if isinstance(c, dict) else None; c = c.get('PublicBukkitValues') if isinstance(c, dict) else None
+    b = next((v for k, v in c.items() if k.endswith('wings_chest_original')), None) if isinstance(c, dict) else None
+    return gzip.decompress(b) if isinstance(b, bytes) and b[:2] == b'\x1f\x8b' else None
+
+class Snbt:
+    """text form of NBT. Scalars keep their exact text, so only removed items change."""
+    def __init__(s, x): s.x = x; s.p = 0
+    def ws(s):
+        while s.p < len(s.x) and s.x[s.p] in ' \n\r\t': s.p += 1
+    def word(s, stop):
+        a = s.p
+        if s.x[a] in '"\'':
+            q = s.x[a]; s.p += 1
+            while s.x[s.p] != q: s.p += 2 if s.x[s.p] == '\\' else 1
+            s.p += 1
+        else:
+            while s.p < len(s.x) and s.x[s.p] not in stop: s.p += 1
+        return s.x[a:s.p].strip()
+    def val(s):
+        s.ws(); c = s.x[s.p]
+        if c == '{':
+            s.p += 1; o = []; s.ws()
+            if s.x[s.p] == '}': s.p += 1; return ('d', o)
+            while True:
+                s.ws(); k = s.word(':'); s.ws(); assert s.x[s.p] == ':'; s.p += 1; o.append((k, s.val())); s.ws(); e = s.x[s.p]; s.p += 1
+                if e == '}': return ('d', o)
+                assert e == ','
+        if c == '[':
+            if re.match(r'\[[BIL];', s.x[s.p:s.p+3]): e = s.x.index(']', s.p) + 1; a = s.p; s.p = e; return ('s', s.x[a:e])
+            s.p += 1; o = []; s.ws()
+            if s.x[s.p] == ']': s.p += 1; return ('l', o)
+            while True:
+                o.append(s.val()); s.ws(); e = s.x[s.p]; s.p += 1
+                if e == ']': return ('l', o)
+                assert e == ','
+        return ('s', s.word(',]}'))
+def sread(x):
+    q = Snbt(x); v = q.val(); q.ws(); assert q.p == len(x), 'bad snbt'; return v
+def swrite(n): return n[1] if n[0] == 's' else '{' + ','.join(k + ':' + swrite(v) for k, v in n[1]) + '}' if n[0] == 'd' else '[' + ','.join(swrite(v) for v in n[1]) + ']'
+def unq(t):
+    if t[:1] in '"\'' and len(t) > 1: return re.sub(r'\\(.)', r'\1', t[1:-1])
+    return t
+def py(n):
+    if n[0] == 'd': return {unq(k): py(v) for k, v in n[1]}
+    if n[0] == 'l': return [py(v) for v in n[1]]
+    t = n[1]
+    if t.startswith('[B;'): return bytes(int(v.strip().rstrip('bB')) & 255 for v in t[3:-1].split(',') if v.strip())
+    return unq(t)
+def amount(d):
+    try: return int(float(str(d.get('count') or d.get('amount') or 1).rstrip('bBsSlLdDfF')))
+    except Exception: return 1
+def sclean(n, c):
+    """drops gear from an SNBT tree -> (node, gear id)"""
+    if n[0] == 's': return n, None
+    if n[0] == 'l':
+        o = []
+        for v in n[1]:
+            v, g = sclean(v, c)
+            if not g: o.append(v)
+        return ('l', o), None
+    d = py(n); i = c.gear(d)
+    if i: c.n[i] += amount(d); return n, i
+    if plain(d) is not None: raise ValueError('Demon Wings inside a stored container')
+    o = []
+    for k, v in n[1]:
+        v, g = sclean(v, c)
+        if g and unq(k) == 'item' and len(n[1]) <= 2: return n, g
+        if not g: o.append((k, v))
+    return ('d', o), None
+def jclean(o, c):
+    """Multiverse-Inventories json -> (new value, drop it?)"""
+    if isinstance(o, list): return [v for v, g in (jclean(x, c) for x in o) if not g], False
+    if isinstance(o, str) and o[:4] == 'H4sI':
+        b = gzip.decompress(base64.b64decode(o))
+        if b[:1] != b'\x0a': return o, False
+        y, k, root = cut(b); c.n.update(k.n); c.other.update(k.other)
+        return (None, True) if root else (base64.b64encode(gzip.compress(y)).decode(), False) if k.n else (o, False)
+    if not isinstance(o, dict): return o, False
+    if isinstance(o.get('components'), dict) and ('id' in o or '==' in o):
+        t = {k: sread(v) if isinstance(v, str) else None for k, v in o['components'].items()}
+        d = {'id': o.get('id'), 'count': o.get('count'), 'components': {k: py(v) for k, v in t.items() if v is not None}}; i = c.gear(d)
+        if i: c.n[i] += amount(d); return None, True
+        w = plain(d)
+        if w is not None:
+            c.n['demon_wings (attached)'] += 1
+            return (None, True) if cut(w)[2] else (base64.b64encode(gzip.compress(w)).decode(), False)
+        new = dict(o['components'])
+        for k, v in t.items():
+            if v is None: continue
+            m = sum(c.n.values()); v2, g = sclean(v, c)
+            if sum(c.n.values()) != m: new[k] = swrite(v2)
+        return {**o, 'components': new}, False
+    out = {}
+    for k, v in o.items():
+        v, g = jclean(v, c)
+        if not g: out[k] = v
+    return out, False
+def mvfile(f):
+    raw = open(f, encoding='utf-8').read(); c = Cut(b''); o = json.loads(raw); y, _ = jclean(o, c)
+    if not c.n: return None, c
+    c2 = Cut(b''); jclean(y, c2)
+    if c2.n: raise ValueError('second pass still found gear')
+    return json.dumps(y, ensure_ascii=False, separators=(',', ':')), c
+QUEUE = re.compile(r'(voucher give \S+ (astral|glacier|demonic|elf|frost)_voucher|challenge give \S+ (' + '|'.join(sorted(GEAR)) + r')|lootbox give \S+ glacier_set)\b')
+def queue(f):
+    """unclaimed challenge rewards: drop the ones that give gear or shards"""
+    raw = open(f, encoding='utf-8').read(); y = yaml.safe_load(raw) or {}; q = y.get('pending-rewards') or {}; n = 0; keep = {}
+    for u, l in q.items():
+        z = [e for e in (l or []) if not (isinstance(e, dict) and QUEUE.search(str(e.get('c'))))]; n += len(l or []) - len(z)
+        if z: keep[u] = z
+    if not n: return None, 0
+    L = raw.split('\n'); a = next(i for i, l in enumerate(L) if l.startswith('pending-rewards:')); b = next((i for i in range(a + 1, len(L)) if L[i].strip() and not L[i].startswith(' ')), len(L))
+    L[a:b] = (yaml.safe_dump({'pending-rewards': keep}, allow_unicode=True, width=10000, default_flow_style=False).rstrip('\n').split('\n') if keep else []) + ([''] if b == len(L) else []); x = '\n'.join(L)
+    want = {k: v for k, v in y.items() if k != 'pending-rewards'}; 
+    if keep: want['pending-rewards'] = keep
+    if yaml.safe_load(x) != want: raise ValueError('challenge rewards file did not come out as expected')
+    return x, n
 def text(o):
     if isinstance(o, str):
         return ' '.join(re.findall(r'"?text"?\s*:\s*"([^"]*)"', o)) if o[:1] in '{[' else o
@@ -407,6 +532,7 @@ def vault(f, empty):
             if c.n: n.update(c.n); hit = True; it[j] = None if root else gzip.compress(r)
         if hit: ch = True; y[key] = it
     return y, n, oth, ch, w
+GP = re.compile(('nexo:id[^a-z0-9]{1,12}(' + '|'.join(sorted(GEAR)) + ')').encode())
 def deep(b, pat):
     """plain text, plus base64 blobs (raw, gzip or zlib inside)"""
     c = len(pat.findall(b))
@@ -436,6 +562,20 @@ def main():
             y, n, o, ch, w = vault(f, empty); oth.update(o); wings += w
             if ch: tot.update(n); where['player vaults'] += sum(n.values()); vs.append((f, y))
         except Exception as e: errs.append('vault %s: %s' % (names.get(os.path.basename(f)[:-4], os.path.basename(f)), e))
+    mv = [os.path.join(d, x) for d, _, fs in os.walk(P + '/Multiverse-Inventories') for x in fs if x.endswith('.json') and x != 'playernames.json']; mvn = collections.Counter()
+    for f in mv:
+        try:
+            x, c = mvfile(f)
+            if x is not None: mvn.update(c.n); jobs.append((f, x.encode()))
+            left = deep((x if x is not None else open(f, encoding='utf-8').read()).encode(), GP)
+            if left: raise ValueError('%d items in a format I do not know' % left)
+        except Exception as e: errs.append('%s: %s' % (os.path.relpath(f, P), e))
+    qf = P + '/FinalityChallenges/data.yml'; qn = 0
+    if os.path.isfile(qf):
+        try:
+            x, qn = queue(qf)
+            if x is not None: jobs.append((qf, x.encode()))
+        except Exception as e: errs.append('FinalityChallenges/data.yml: %s' % e)
     e0 = empty.most_common(1)[0][0] if empty else None
     if vs and e0 is None: errs.append('no empty vault slot found to copy')
     elif vs:
@@ -456,10 +596,9 @@ def main():
     print('Where: ' + (', '.join('%s %d' % z for z in where.most_common()) or 'nowhere'))
     print('Files to clean: %d' % (len(jobs) + len(rj)))
     print('\nNOT removed (keys may have been bought, and these now pay the new smaller prizes):'); [print('   %5d x %s' % (n, k)) for k, n in oth.most_common()] or print('   none')
-    if wings: print('   %5d x armour with Demon Wings attached' % wings)
-    pat = re.compile(('nexo:id[^a-z0-9]{1,12}(' + '|'.join(sorted(GEAR)) + ')').encode()); found = []
+    pat = GP; found = []
     for d, ds, fs in os.walk(P):
-        ds[:] = [x for x in ds if x not in ('CoreProtect', 'PlayerVaults', 'Nexo', 'logs', 'AdvancedCrates', 'EliteLootbox', '.paper-remapped') and 'backup' not in x.lower()]
+        ds[:] = [x for x in ds if x not in ('CoreProtect', 'PlayerVaults', 'Multiverse-Inventories', 'FancyNpcs', 'Vulcan', 'Nexo', 'logs', 'AdvancedCrates', 'EliteLootbox', '.paper-remapped') and 'backup' not in x.lower()]
         for x in fs:
             f = os.path.join(d, x)
             if '.bak' in x or x.endswith(('.jar', '.gz', '.zip')) or os.path.getsize(f) > 400_000_000: continue
@@ -468,10 +607,8 @@ def main():
             if c: found.append('%s (%d)' % (os.path.relpath(f, P), c))
     pv = len(glob.glob(P + '/PlayerVaults/newvaults/*.yml')); pd = len(glob.glob(V + '/*/playerdata/*.dat')); print('Checked: %d players (inventory, worn armour, ender chest), %d player vault files, %d map files' % (pd, pv, len(rf)))
     print('Team chests and other plugin files with gear inside: ' + (', '.join(found) + '   <-- NOT cleaned, paste this to Claude' if found else 'none'))
-    f = P + '/FinalityChallenges/data.yml'
-    if os.path.isfile(f):
-        x = open(f, encoding='utf-8', errors='replace').read(); c = {k: x.count(k) for k in ('astral_voucher', 'glacier_voucher', 'demonic_voucher', 'glacial_shard', 'astral_crystal', 'astral_shard') if k in x}
-        print('Mentions in unclaimed challenge rewards: ' + (', '.join('%s %d' % z for z in c.items()) or 'none'))
+    print('Multiverse-Inventories copies: %d items in %d files' % (sum(mvn.values()), sum('/Multiverse-Inventories/' in f for f, _ in jobs)) + ' (the same gear saved again, cleaned too)')
+    print('Unclaimed challenge rewards that give gear or shards: %d' % qn)
     if errs:
         print('\n!! %d files could not be read safely:' % len(errs)); [print('   ' + e) for e in errs[:12]]; print('NOTHING WAS CHANGED. Paste this to Claude.'); sys.exit(1)
     if not GO: print('\nPREVIEW ONLY - nothing was changed.'); return
@@ -480,7 +617,9 @@ def main():
     for f, ch in rj: write(f, save_region(f, ch))
     left = collections.Counter()
     for f, _ in jobs:
-        if f.endswith('.dat'): r = open(f, 'rb').read(); left.update(cut(gzip.decompress(r) if r[:2] == b'\x1f\x8b' else r)[1].n)
+        if f.endswith('.json'): left.update(mvfile(f)[1].n)
+        elif f == qf: left.update({'reward': queue(f)[1]})
+        elif f.endswith('.dat'): r = open(f, 'rb').read(); left.update(cut(gzip.decompress(r) if r[:2] == b'\x1f\x8b' else r)[1].n)
         else: left.update(vault(f, collections.Counter())[1])
     for f, _ in rj:
         z = region(f); left.update(z[1])
