@@ -220,7 +220,7 @@ public final class HubCosmetics implements Listener {
     }
 
     private static List<String> howTo() {
-        return List.of(GREY + "1. Boost " + ICE + "discord.gg/finalitymc", GREY + "2. Join Diamond SMP", GREY + "3. Type " + ICE + "/link", "", GREY + "They unlock by themselves.");
+        return List.of(GREY + "1. Boost " + ICE + "discord.gg/finalitymc" + GREY + " 3 times", GREY + "2. Join Diamond SMP", GREY + "3. Type " + ICE + "/link", "", GREY + "They unlock by themselves.");
     }
 
     private static ItemStack effect(Material mat, String name, String about, boolean ok, boolean lit) {
@@ -249,7 +249,7 @@ public final class HubCosmetics implements Listener {
         if (last != null && Math.abs(now - last) < 120) return;
         if (!isBooster.test(m.owner)) {
             if (m.unlocked) fill(m);
-            p.sendMessage(PINK + "§lBOOSTER §8» " + WHITE + "Boost " + ICE + "discord.gg/finalitymc" + WHITE + ", then type " + ICE + "/link" + WHITE + " on Diamond SMP.");
+            p.sendMessage(PINK + "§lBOOSTER §8» " + WHITE + "Boost " + ICE + "discord.gg/finalitymc" + WHITE + " 3 times, then type " + ICE + "/link" + WHITE + " on Diamond SMP.");
             sound(p, "minecraft:block.note_block.bass", 0.8f); return;
         }
         Choice c = choice(m.owner);

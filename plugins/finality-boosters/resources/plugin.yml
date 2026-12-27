@@ -1,10 +1,10 @@
 name: FinalityBoosters
-version: 1.1.0
+version: 1.2.0
 main: com.finality.boosters.Boosters
 api-version: '1.21'
 softdepend: [DiscordSRV, LuckPerms, AdvancedCrates, FinalityHub]
 author: Finality
-description: Discord booster rewards - rank, monthly keys, hub cosmetics, test server access
+description: Discord booster rewards - keys per boost, rank, hub cosmetics, test server access
 commands:
   link:
     description: Link your Discord account
@@ -14,7 +14,7 @@ commands:
     usage: /booster
   boosters:
     description: Booster admin
-    usage: /boosters <status|check|reload>
+    usage: /boosters <status|check|set|reload>
     permission: finalityboosters.admin
 permissions:
   finalityboosters.admin:

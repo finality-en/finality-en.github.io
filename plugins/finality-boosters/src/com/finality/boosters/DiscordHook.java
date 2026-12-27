@@ -4,14 +4,19 @@ import github.scarsz.discordsrv.DiscordSRV;
 import github.scarsz.discordsrv.dependencies.jda.api.JDA;
 import github.scarsz.discordsrv.dependencies.jda.api.entities.Guild;
 import github.scarsz.discordsrv.dependencies.jda.api.entities.Member;
+import github.scarsz.discordsrv.dependencies.jda.api.entities.Message;
+import github.scarsz.discordsrv.dependencies.jda.api.entities.TextChannel;
 import github.scarsz.discordsrv.objects.managers.AccountLinkManager;
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
 /** Only loaded when DiscordSRV is installed. */
 final class DiscordHook {
-    record Snapshot(Map<UUID, String> boosting, int linked, String guild, int boosts) {}
+    record Snapshot(Map<UUID, String> boosting, Map<String, Long> since, int linked, String guild, int boosts) {}
 
     record Bot(String name, String url) {}
     /** code and bot are set when the player isn't linked yet */
@@ -58,11 +63,38 @@ final class DiscordHook {
         if (srv.getAccountLinkManager() == null) throw new IllegalStateException("linked accounts aren't loaded");
         Map<String, UUID> linked = new HashMap<>(srv.getAccountLinkManager().getLinkedAccounts());
         Map<UUID, String> out = new HashMap<>();
+        Map<String, Long> since = new HashMap<>();
         linked.forEach((id, u) -> {
             if (id == null || u == null) return;
             Member m = g.getMemberById(id);
-            if (m != null && m.getTimeBoosted() != null) out.put(u, id);
+            if (m != null && m.getTimeBoosted() != null) { out.put(u, id); since.put(id, m.getTimeBoosted().toInstant().toEpochMilli()); }
         });
-        return new Snapshot(out, linked.size(), g.getName(), g.getBoostCount());
+        return new Snapshot(out, since, linked.size(), g.getName(), g.getBoostCount());
+    }
+
+    /** Adds the boosts announced since the last look. Discord's announcements are the only place that shows how often someone boosted. @return true if anything is new */
+    static boolean news(Boosts b) {
+        TextChannel c = guild().getSystemChannel();
+        if (c == null) throw new IllegalStateException("no System Messages Channel is set in Discord");
+        if (!c.hasLatestMessage()) { if (!b.last().isEmpty()) return false; b.last(Long.toUnsignedString((System.currentTimeMillis() - 1420070400000L) << 22)); return true; }
+        String newest = c.getLatestMessageId();
+        if (b.last().isEmpty()) { b.last(newest); return true; }                    // first start: count from now on
+        boolean any = false;
+        for (int page = 0; page < 50 && Long.parseUnsignedLong(newest) > Long.parseUnsignedLong(b.last()); page++) {
+            List<Message> l = new ArrayList<>(c.getHistoryAfter(b.last(), 100).complete().getRetrievedHistory());
+            if (l.isEmpty()) { b.last(newest); return true; }
+            l.sort(Comparator.comparingLong(m -> Long.parseLong(m.getId())));
+            for (Message m : l) {
+                switch (m.getType()) {
+                    case GUILD_MEMBER_BOOST, GUILD_BOOST_TIER_1, GUILD_BOOST_TIER_2, GUILD_BOOST_TIER_3 -> {
+                        String n = m.getContentRaw().trim();                        // empty, or the number when they boosted several times at once
+                        b.add(new Boosts.Boost(m.getId(), m.getAuthor().getId(), (Long.parseLong(m.getId()) >> 22) + 1420070400000L, n.matches("[1-9]\\d?") ? Integer.parseInt(n) : 1));
+                    }
+                    default -> b.last(m.getId());
+                }
+            }
+            any = true;
+        }
+        return any;
     }
 }

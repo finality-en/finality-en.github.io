@@ -9,6 +9,11 @@ check-seconds: 60        # main: how often DiscordSRV is checked
 misses-to-remove: 3      # missing this many checks in a row = boost ended
 empty-misses: 15         # if NO accounts are linked at all, wait this many checks (looks like a loading problem)
 
+# How many boosts unlock what. Every boost also gives keys (below).
+tiers:
+  effects: 3             # permissions below + hub cosmetics
+  rank: 5                # the rank below
+
 # While they boost and are online. Never saved to LuckPerms, bought ranks are never touched.
 rank: vip
 permissions:
@@ -20,26 +25,29 @@ permissions:
 
 keys:
   enabled: true
-  days: 30               # per Discord account AND per Minecraft account
-  commands:
+  per-boost: 2           # only for the message
+  commands:              # run once for every boost
     - "ac key give {player} finality 2"
 
 messages:
   prefix: "&#FF73FA&lBOOSTER &8» &f"
   active:
     - "{prefix}Thank you for boosting our Discord! &#FF73FA❤"
-    - "  &#7FD8FF✦ &fVIP rank"
-    - "  &#7FD8FF✦ &f3 kill effects and 2 kill sounds &7(/ke)"
-    - "  &#7FD8FF✦ &f2 Finality Keys every 30 days"
-    - "  &#7FD8FF✦ &fBooster cosmetics in the hub &7(/booster)"
-    - "  &7These last as long as you're boosting."
+    - "  &#7FD8FFEvery boost &8» &f2 Finality Keys"
+    - "  &#7FD8FF3 boosts &8» &fkill effects, kill sounds and hub cosmetics"
+    - "  &#7FD8FF5 boosts &8» &fVIP rank"
+  effects: "{prefix}Unlocked: &#7FD8FF3 kill effects&f, &#7FD8FF2 kill sounds &7(/ke) &fand &#7FD8FFhub cosmetics &7(/booster)"
+  rank: "{prefix}Unlocked: &#7FD8FFVIP rank &ffor as long as you're boosting!"
   ended: "{prefix}Your boost has ended, so your booster rewards are off. Thanks for the support!"
-  keys: "{prefix}You got &#7FD8FF2 Finality Keys&f! Your next ones are in {days} days."
+  keys: "{prefix}You got &#7FD8FF{keys} Finality Keys&f for boosting!"
   full: "{prefix}Your booster keys are waiting. Free up an inventory slot to get them."
   gate: "&#FF73FA&lBOOSTERS ONLY\n\n&fThe test server is a reward for boosting our Discord.\n\n&7Boost at &#7FD8FFdiscord.gg/finalitymc\n&7then link with &#7FD8FF/link &7on Diamond SMP."
-  status-on: "{prefix}Your rewards are &#9EE6B8on&f. Next Finality Keys: &#7FD8FF{next}&f."
+  status-on: "{prefix}You have &#7FD8FF{boosts} &fboosts. {next}"
+  next-effects: "&7{more} more for kill effects and hub cosmetics."
+  next-rank: "&7{more} more for VIP."
+  next-none: "&#9EE6B8Everything is unlocked!"
   status-off:
-    - "{prefix}Boost our Discord to get VIP, 2 Finality Keys a month and hub cosmetics."
+    - "{prefix}Boost our Discord: 2 Finality Keys per boost, effects at 3 boosts, VIP at 5."
     - "  &#7FD8FF1. &fBoost at &#7FD8FFdiscord.gg/finalitymc"
     - "  &#7FD8FF2. &fType &#7FD8FF/link &fhere"
     - "  &#7FD8FF3. &fSend the code to our bot"
@@ -63,7 +71,7 @@ link:
     - "  &fBoost &#7FD8FFdiscord.gg/finalitymc &fand your rewards turn on by themselves &7(/booster)"
   linked-booster:
     - "&#7FD8FF&lDISCORD &8» &fYour Discord is &#9EE6B8linked &fand your booster rewards are &#9EE6B8on&f."
-    - "  &fNext Finality Keys: &#7FD8FF{next}"
+    - "  &fBoosts: &#7FD8FF{boosts}&f. {next}"
   linked-not-in-discord:
     - "&#7FD8FF&lDISCORD &8» &fYou're linked, but you're not in our Discord. Join &#7FD8FFdiscord.gg/finalitymc"
   unlinked:

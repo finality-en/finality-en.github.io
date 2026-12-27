@@ -1,0 +1,1 @@
+package github.scarsz.discordsrv.dependencies.jda.api.entities; public interface TextChannel { boolean hasLatestMessage(); String getLatestMessageId(); MessageHistory.MessageRetrieveAction getHistoryAfter(String s,int n); }

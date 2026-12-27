@@ -1,0 +1,1 @@
+package github.scarsz.discordsrv.dependencies.jda.api.entities; public class MessageHistory { public java.util.List<Message> l; public java.util.List<Message> getRetrievedHistory(){return l;} public static class MessageRetrieveAction { public MessageHistory h; public Object complete(){return h;} } }

@@ -37,23 +37,24 @@ final class LuckHook {
     }
 
     /** Makes the player's temporary nodes match. @return true if something changed */
-    boolean apply(UUID u, boolean booster, String rank, List<String> perms) throws ReflectiveOperationException {
+    boolean apply(UUID u, boolean wantRank, boolean wantPerms, String rank, List<String> perms) throws ReflectiveOperationException {
         Object user = getUser.invoke(users, u);
         if (user == null) return false;
         Object data = transientData.invoke(user);
         Set<String> ours = new LinkedHashSet<>(perms);
         String group = rank == null || rank.isBlank() ? null : "group." + rank.toLowerCase();
         if (group != null) ours.add(group);
+        Set<String> want = new LinkedHashSet<>();
+        if (wantPerms) want.addAll(perms);
+        if (wantRank && group != null) want.add(group);
+        boolean changed = false;
         Set<String> have = new LinkedHashSet<>();
         for (Object n : List.copyOf((Collection<?>) toCollection.invoke(data))) {
             String k = (String) key.invoke(n);
             if (!ours.contains(k)) continue;
-            if (booster) have.add(k); else remove.invoke(data, n);
-            if (!booster) have.add(k);
+            if (want.contains(k)) have.add(k); else { remove.invoke(data, n); changed = true; }
         }
-        if (!booster) return !have.isEmpty();
-        boolean changed = false;
-        for (String k : ours) {
+        for (String k : want) {
             if (have.contains(k) || (k.equals(group) && inherits(user, rank))) continue;
             add.invoke(data, build.invoke(builder.invoke(null, k)));
             changed = true;
