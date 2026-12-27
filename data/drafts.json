@@ -21,7 +21,8 @@
     {
      "title": "Gear reset",
      "items": [
-      "Every custom weapon, custom armour piece, shard, crystal and gear voucher has been removed from Diamond SMP, for everyone.",
+      "Every custom weapon, custom armour piece, shard, crystal and gear voucher has been removed from Diamond SMP, for everyone. That includes ender chests, vaults and unclaimed rewards.",
+      "Chestplates with Demon Wings attached are back to normal chestplates.",
       "Your base, normal gear, coins, ranks, keys, classes, rank kit armour and Glacier Pickaxes are all untouched.",
       "Bought Relic Keys on Diamond SMP? Open a ticket and we'll sort you out."
      ]
@@ -49,8 +50,11 @@
      "title": "Crates and challenges",
      "items": [
       "Custom weapons in the Relic Vault: 10% (was 22.5%). Glacier armour: 5% (was 10%).",
-      "Challenges no longer give Astral, Glacier or Demonic Vouchers, and the coin and shard prizes are smaller.",
+      "Challenges no longer give Astral, Glacier or Demonic Vouchers.",
+      "Daily challenge coins: 1,000 / 600 / 300. Weekly: 2,000 / 1,000 / 500. Team and streak prizes are smaller too.",
       "The Glacier Blade now costs 8 Glacial Shards (was 4).",
+      "Maces can no longer drop from the Challenger Lootbox.",
+      "Mega KOTH gives 1 KOTH Reward Voucher, 1 Relic Key and 1 Finality Key.",
       "Astral gear unlocks on Sunday 10 January at 19:00 UK."
      ]
     },
