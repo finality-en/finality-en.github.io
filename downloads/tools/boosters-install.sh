@@ -4,7 +4,7 @@
 #   Preview (changes nothing):  GAME=<id> KOTH=<id> BOSS=<id> BANS=<id> LOGS=<id> bash boosters-install.sh
 #   Apply (servers stopped):    GO=1 GAME=... bash boosters-install.sh        TEST=<volume id> adds a test server
 set -uo pipefail
-JAR_URL="${JAR_URL:-https://raw.githubusercontent.com/finality-en/finality-en.github.io/2db941e6c39316c7971440144512ce282bb49440/plugins/finality-boosters/dist/FinalityBoosters-1.0.0.jar}"; JAR_SHA="${JAR_SHA:-d40c0f49a9bfc259bca0174c7032e3f6823fbcf9bd13769e09309ecf96946688}"; NAME=FinalityBoosters-1.0.0.jar
+JAR_URL="${JAR_URL:-https://raw.githubusercontent.com/finality-en/finality-en.github.io/a3e6dfa8c19a2a7dca29dad9f3b5a6f5dec5acaf/plugins/finality-boosters/dist/FinalityBoosters-1.1.0.jar}"; JAR_SHA="${JAR_SHA:-8e033278a5eff1302d73f32c3df2a34090ce11e6ee03195de35bd781ea8c9e74}"; NAME=FinalityBoosters-1.1.0.jar
 V="${VOLS:-/var/lib/pterodactyl/volumes}"; BK="${BK:-/root}"; SYS="${SYS:-}"      # VOLS/BK/SYS are only for testing
 DIA=71ff3aec-d103-4466-a9cd-58c06500b906; HUB=273057c1-36c0-4367-9a19-cbb3c3d42bb3
 GO="${GO:-0}"; TEST="${TEST:-}"; export GAME="${GAME:-}" KOTH="${KOTH:-}" BOSS="${BOSS:-}" BANS="${BANS:-}" LOGS="${LOGS:-}"
