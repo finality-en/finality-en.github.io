@@ -1,16 +1,20 @@
 #!/usr/bin/env bash
-# Diamond SMP: fresh overworld, Nether and End on the SAME seed. Spawn + warzone (every WorldGuard region in the overworld) stay exactly as they are.
+# Diamond SMP: fresh overworld, Nether and End on the SAME seed, without losing the pre-generated map.
+# Only chunks saved since CUT (= players have been there) are removed; the game makes them again from the seed. Untouched chunks are already what the seed makes.
+# Always kept: every WorldGuard region (spawn, warzone, End KOTH ...) + MARGIN, and the End's main island.
 #   bash diamond-world.sh          preview, changes nothing (server can stay on)
 #   GO=1 bash diamond-world.sh     applies (Diamond STOPPED). The old world is moved to a backup, with an undo script.
+# CUT=2026-12-19T13:00 (UTC)  when play began, needed for GO=1
 # MARGIN=48  extra blocks kept around the regions      ACCEPT=1  go ahead although something listed sits outside the kept area
 set -uo pipefail
-SID=71ff3aec-d103-4466-a9cd-58c06500b906; export VOLS="${VOLS:-/var/lib/pterodactyl/volumes}" GO="${GO:-0}" MARGIN="${MARGIN:-48}" ACCEPT="${ACCEPT:-0}" BK="${BK:-/root}" SID
+SID=71ff3aec-d103-4466-a9cd-58c06500b906; export CUT="${CUT:-}" VOLS="${VOLS:-/var/lib/pterodactyl/volumes}" GO="${GO:-0}" MARGIN="${MARGIN:-48}" ACCEPT="${ACCEPT:-0}" BK="${BK:-/root}" SID
 export V="$VOLS/$SID"
 [ -d "$V/plugins" ] && [ -f "$V/world/level.dat" ] || { echo "❌ Diamond's folder not found."; exit 1; }
 PS=$(docker ps --no-trunc --format '{{.Names}}' 2>/dev/null) || { [ "$GO" = 1 ] && { echo "❌ Can't ask docker what is running. Nothing was changed."; exit 1; }; PS=""; }
 if [ "$GO" = 1 ] && grep -q "$SID" <<<"$PS"; then echo "❌ Stop Diamond in the panel first. Nothing was changed."; exit 1; fi
 python3 - <<'PY'
-import glob, gzip, os, re, shutil, struct, sys, time, hashlib
+import calendar, collections, glob, gzip, hashlib, multiprocessing, os, random, re, shutil, struct, sys, time, zlib
+os.nice(10)
 E = os.environ; V, GO, BK, SID = E['V'], E['GO'] == '1', E['BK'], E['SID']; PL = V + '/plugins'; MC = -(-int(E['MARGIN']) // 16)
 def die(m): print('❌ ' + m + ' Nothing was changed.'); sys.exit(1)
 try: import yaml
@@ -60,7 +64,8 @@ def seed(w):
     d = lv[w][1]['Data']; return d.get('WorldGenSettings', {}).get('seed', d.get('RandomSeed'))
 if seed('world') is None: die("Can't find the seed in level.dat.")
 # ------------------------------------------------ what stays: WorldGuard regions in the overworld + margin
-boxes, notes, odd = [], [], []
+boxes, notes, odd = {w: [] for w in ('world', 'world_nether', 'world_the_end')}, [], []
+boxes['world_the_end'].append((-20, -20, 19, 19))      # main island
 for w in DIM:
     p = f'{PL}/WorldGuard/worlds/{w}/regions.yml'
     try: R = (yaml.load(open(p, encoding='utf-8'), Y) or {}).get('regions') or {}
@@ -71,17 +76,16 @@ for w in DIM:
         elif r.get('type') == 'poly2d': xs = [q['x'] for q in r['points']]; zs = [q['z'] for q in r['points']]
         else: continue
         x1, x2, z1, z2 = (int(min(xs)), int(max(xs)), int(min(zs)), int(max(zs))); t = f'{n} ({x1},{z1} to {x2},{z2})'
-        if w != 'world': odd.append(f'{w}: WorldGuard region {t}'); continue
-        if x2 - x1 > 1500 or z2 - z1 > 1500: odd.append(f'world: WorldGuard region {t} is huge, so it is NOT used to decide what stays'); continue
-        boxes.append(((x1 >> 4) - MC, (z1 >> 4) - MC, (x2 >> 4) + MC, (z2 >> 4) + MC)); notes.append(t)
-if not any(n.startswith('spawn ') for n in notes) or not any(n.startswith('warzone ') for n in notes): die('The WorldGuard regions "spawn" and "warzone" were not both found.')
-kept = lambda cx, cz: any(a <= cx <= c and b <= cz <= d for a, b, c, d in boxes)
+        if x2 - x1 > 1500 or z2 - z1 > 1500: odd.append(f'{w}: WorldGuard region {t} is huge, so it is NOT used to decide what stays'); continue
+        boxes[w].append(((x1 >> 4) - MC, (z1 >> 4) - MC, (x2 >> 4) + MC, (z2 >> 4) + MC)); notes.append((w, t))
+if not any(w == 'world' and n.startswith('spawn ') for w, n in notes) or not any(w == 'world' and n.startswith('warzone ') for w, n in notes): die('The WorldGuard regions "spawn" and "warzone" were not both found.')
+kept = lambda w, cx, cz: any(a <= cx <= c and b <= cz <= d for a, b, c, d in boxes[w])
 # ------------------------------------------------ things that plugins placed outside of it
 pts = set()
 def add(src, w, x, z):
     try: x, z = float(x), float(z)
     except (TypeError, ValueError): return
-    if w in DIM and not (w == 'world' and kept(int(x // 16), int(z // 16))): pts.add(f'{w}: {src} at {x:.0f},{z:.0f}')
+    if w in DIM and not kept(w, int(x // 16), int(z // 16)): pts.add((w, int(x // 16), int(z // 16), f'{w}: {src} at {x:.0f},{z:.0f}'))
 S = re.compile(r'^\s*(world|world_nether|world_the_end)\s*[;:,| ]+(-?\d+(?:\.\d+)?)\s*[;:,| ]+(-?\d+(?:\.\d+)?)\s*[;:,| ]+(-?\d+(?:\.\d+)?)')
 def walk(o, src):
     if isinstance(o, dict):
@@ -99,88 +103,126 @@ for name in ('FancyNpcs', 'FancyHolograms', 'AdvancedCrates', 'EliteLootbox', 'C
         try: walk(yaml.load(open(f, encoding='utf-8'), Y), os.path.relpath(f, PL))
         except Exception: pass
 D = lv['world'][1]['Data']; sp = D.get('spawn'); sx, sz = (sp['pos'][0], sp['pos'][2]) if isinstance(sp, dict) and 'pos' in sp else (D.get('SpawnX'), D.get('SpawnZ')); add('world spawn point', 'world', sx, sz)
-# ------------------------------------------------ count it
+# ------------------------------------------------ which chunks have been visited: every chunk has its last save time in the file header
 M = re.compile(r'r\.(-?\d+)\.(-?\d+)\.mca$'); X = re.compile(r'c\.(-?\d+)\.(-?\d+)\.mcc$')
-def chunks(p):
-    a, b = map(int, M.search(p).groups()); hd = open(p, 'rb').read(4096)
-    if len(hd) < 4096: return
-    for i in range(1024):
-        if hd[i * 4:i * 4 + 4] != b'\0\0\0\0': yield i, a * 32 + i % 32, b * 32 + i // 32
-plan, tot, info = [], 0, []
+try: CUT = calendar.timegm(time.strptime(E['CUT'] or '2026-12-19T13:00', '%Y-%m-%dT%H:%M'))
+except ValueError: die('CUT must look like 2026-12-19T13:00.')
+print('Reading the map, this takes a few minutes ...', flush=True)
+def hdr(p):
+    with open(p, 'rb') as f: b = f.read(8192)
+    return (struct.unpack('>1024I', b[:4096]), struct.unpack('>1024I', b[4096:])) if len(b) == 8192 else None
+files, days, tot, size, pick = {}, {w: collections.Counter() for w in DIM}, collections.Counter(), collections.Counter(), collections.defaultdict(list)
+touched = {w: set() for w in DIM}; random.seed(5); seen = collections.Counter()
 for w in DIM:
-    nk = nr = nf = 0; sz = 0
     for s in SUB:
         d = os.path.join(V, w, DIM[w], s)
         if not os.path.isdir(d): continue
-        keepf = []
-        for f in sorted(os.listdir(d)):
-            p = d + '/' + f; sz += os.path.getsize(p); m = M.match(f); x = X.match(f)
-            if m:
-                a, b = int(m[1]), int(m[2]); hit = w == 'world' and any(a * 32 <= c and a * 32 + 31 >= q and b * 32 <= e and b * 32 + 31 >= r for q, r, c, e in boxes)
-                if hit: keepf.append(f)
-                if s == 'region':
-                    nf += 1
-                    for _, cx, cz in chunks(p):
-                        if hit and kept(cx, cz): nk += 1
-                        else: nr += 1
-            elif x and w == 'world' and kept(int(x[1]), int(x[2])): keepf.append(f)
-        plan.append((w, s, d, keepf))
-    tot += sz; info.append(f'  {w}: {nr:,} chunks reset' + (f', {nk:,} chunks kept' if w == 'world' else '') + f' ({nf} region files, {h(sz)})')
-    if w == 'world' and nk < 200: die('Hardly any chunks were found around spawn, so something is off.')
-print('=== DIAMOND WORLD RESET ' + ('APPLY' if GO else 'PREVIEW')); print('\n🗑  RESET (made new again on the same seed)'); print('\n'.join(info))
-fight = lv['world_the_end'][1]['Data'].get('DragonFight')
-print(f'  Ender Dragon: back to not killed' + (f' (now: killed={bool(fight.get("DragonKilled"))}, killed before={bool(fight.get("PreviouslyKilled"))})' if isinstance(fight, dict) else ''))
-x1, z1, x2, z2 = min(b[0] for b in boxes) * 16, min(b[1] for b in boxes) * 16, max(b[2] for b in boxes) * 16 + 15, max(b[3] for b in boxes) * 16 + 15
-print('\n🔒 KEPT, not a block changed'); print(f'  Overworld from {x1},{z1} to {x2},{z2}: ' + ', '.join(notes)); print('  World settings: seed, border, gamerules, spawn point, maps. All other worlds (koth, build, schem ...)')
+        for f in os.listdir(d):
+            m = M.match(f); p = d + '/' + f
+            if not m: continue
+            a, b = int(m[1]) * 32, int(m[2]) * 32; files[p] = (w, s, a, b); size[w] += os.path.getsize(p); H = hdr(p)
+            if not H: continue
+            L, T = H
+            if s == 'region':
+                c = collections.Counter(t // 86400 for l, t in zip(L, T) if l); days[w].update(c); tot[w] += sum(c.values())
+                for y in c:                      # a few random chunks of every day, to look inside
+                    seen[w, y] += 1; r = pick[w, y]
+                    if len(r) < 60 or random.random() < 60 / seen[w, y]:
+                        i = random.choice([i for i in range(1024) if L[i] and T[i] // 86400 == y]); (r.append((p, i)) if len(r) < 60 else r.__setitem__(random.randrange(60), (p, i)))
+            if max(T) >= CUT:
+                for i in range(1024):
+                    if L[i] and T[i] >= CUT: touched[w].add((a + i % 32, b + i // 32))
+for w in DIM: touched[w] = {c for c in touched[w] if not kept(w, *c)}
+def data(p, i):
+    with open(p, 'rb') as f:
+        f.seek(i * 4); l = int.from_bytes(f.read(4), 'big')
+        if not l: return b''
+        f.seek((l >> 8) * 4096); n, k = struct.unpack('>IB', f.read(5)); b = f.read(max(0, n - 1))
+    try: return b if k == 3 else gzip.decompress(b) if k == 1 else zlib.decompress(b) if k == 2 else b''
+    except Exception: return b''
+def lived(pi):
+    b = data(*pi); j = b.find(b'\x04\x00\x0dInhabitedTime'); return -1 if j < 0 else struct.unpack_from('>q', b, j + 16)[0]
+def admin(pi):           # barrier / light blocks only exist in builds made by staff
+    b = data(*pi); return b'\x00\x11minecraft:barrier' in b or b'\x00\x0fminecraft:light' in b
+print('=== DIAMOND WORLD RESET ' + ('APPLY' if GO else 'PREVIEW'))
+if not GO:
+    print('\n📅 When chunks were last saved (UTC), and how many of a sample players had been near')
+    for w in DIM:
+        print('  ' + w)
+        for y in sorted(days[w]):
+            q = [lived(x) for x in pick[w, y]]; q = [x for x in q if x >= 0]
+            print(f'    {time.strftime("%a %d %b %Y", time.gmtime(y * 86400))}: {days[w][y]:>10,} chunks, ' + (f'visited {sum(x > 0 for x in q)} of {len(q)}, longest {max(q) / 1200:.0f} min' if q else 'could not look inside'))
+reg = {w: collections.defaultdict(list) for w in DIM}
+for w in DIM:
+    for cx, cz in touched[w]: reg[w][cx >> 5, cz >> 5].append((cz & 31) * 32 + (cx & 31))
+aff = {p: reg[w][a >> 5, b >> 5] for p, (w, s, a, b) in files.items() if (a >> 5, b >> 5) in reg[w]}
+print(f'\n🗑  RESET: everywhere saved since {time.strftime("%a %d %b %H:%M", time.gmtime(CUT))} UTC (made new again on the same seed)')
+for w in DIM: print(f'  {w}: {len(touched[w]):,} of {tot[w]:,} chunks ({h(size[w])} on disk)')
+print('\n🔒 KEPT, not a block changed'); print('  Untouched pre-generated map')
+for w in DIM:
+    n = [t for v, t in notes if v == w]
+    if n: print(f'  {w}, with {MC * 16} blocks around it: ' + ', '.join(n))
+print('  The End\'s main island (-320 to 319). World settings: seed, border, gamerules, spawn point, maps. All other worlds')
 print('  Seed: the same in ' + ', '.join(w for w in DIM if seed(w) == seed('world')) + ''.join(f'; {w} has its own seed, which it also keeps' for w in DIM if seed(w) != seed('world')))
-print('  Pre-generator (Chunky): ' + ('installed' if glob.glob(PL + '/[Cc]hunky*.jar') else 'not installed'))
-odd += sorted(pts)
+fight = lv['world_the_end'][1]['Data'].get('DragonFight')
+if isinstance(fight, dict) and (fight.get('DragonKilled') or fight.get('PreviouslyKilled')): odd.append('world_the_end: the Ender Dragon has been killed')
+odd += sorted(t for w, x, z, t in pts if (x, z) in touched[w])
+Q = [(p, i) for p, L in aff.items() if files[p][1] == 'region' for i in L]
+if len(Q) > 1_500_000: print(f'  (too many chunks to look for staff builds in all: checking 1,500,000 of {len(Q):,})'); Q = random.sample(Q, 1_500_000)
+with multiprocessing.Pool(max(1, min(6, (os.cpu_count() or 2) // 2))) as pool: R = pool.map(admin, Q, chunksize=500)
+grp = collections.Counter()
+for (p, i), r in zip(Q, R):
+    if r: w, _, a, b = files[p]; grp[w, (a + i % 32) // 8 * 128, (b + i // 32) // 8 * 128] += 1
+odd += [f'{w}: {n} chunks with barrier/light blocks (staff build?) around {x},{z}' for (w, x, z), n in sorted(grp.items(), key=lambda k: -k[1])]
 if odd:
-    print('\n❓ OUTSIDE THE KEPT AREA (send this to Claude)')
+    print('\n❓ WOULD BE RESET, but looks like something of yours (send this to Claude)')
     for o in odd[:80]: print('  ' + o)
     if len(odd) > 80: print(f'  ... and {len(odd) - 80} more')
-else: print('\n✅ No NPCs, holograms, warps or crates outside the kept area.')
+else: print('\n✅ No NPCs, holograms, warps, crates or staff builds in what gets reset.')
 dev = os.stat(V + '/world').st_dev
 root = BK if os.stat(BK).st_dev == dev else os.path.dirname(E['VOLS'].rstrip('/'))
 if os.stat(root).st_dev != dev: die('No place on the same disk for the backup.')
-print(f'\n💾 The old world is moved to {root} (takes no extra space now; {h(shutil.disk_usage(root).free)} free on that disk)')
+need = sum(os.path.getsize(p) for p in aff); free = shutil.disk_usage(root).free
+print(f'\n💾 Backup of the {len(aff):,} map files that change: {h(need)} in {root} ({h(free)} free)')
 if not GO: print('\nPREVIEW ONLY - nothing was changed.'); sys.exit()
-if odd and E['ACCEPT'] != '1': die('Something sits outside the kept area, see the list above.')
-need = sum(os.path.getsize(d + '/' + f) for _, _, d, k in plan for f in k)
-if shutil.disk_usage(root).free < need + 5e9: die('Less than 5 GB would be free.')
+if not E['CUT']: die('CUT is not set.')
+if odd and E['ACCEPT'] != '1': die('Something of yours would be reset, see the list above.')
+if not aff: die('There is nothing to reset.')
+if free < need + 10e9: die('Less than 10 GB would be free.')
 # ------------------------------------------------ apply
 def mark():
     x = hashlib.sha256(); n = 0
-    for w, s, d, k in plan:
-        for f in k:
-            p = d + '/' + f
-            if f.endswith('.mcc'): x.update(open(p, 'rb').read()); continue
-            b = open(p, 'rb').read()
-            for i, cx, cz in chunks(p):
-                if kept(cx, cz): o = int.from_bytes(b[i * 4:i * 4 + 3], 'big') * 4096; c = b[i * 4 + 3] * 4096; x.update(f'{s}{cx},{cz}'.encode() + b[o:o + c]); n += 1
+    for p, (w, s, a, b) in sorted(files.items()):
+        if not any(a <= c and a + 31 >= q and b <= e and b + 31 >= r for q, r, c, e in boxes[w]): continue
+        z = open(p, 'rb').read()
+        for i in range(1024):
+            o = int.from_bytes(z[i * 4:i * 4 + 3], 'big') * 4096
+            if o and kept(w, a + i % 32, b + i // 32): x.update(f'{w}{s}{a},{b},{i}'.encode() + z[o:o + z[i * 4 + 3] * 4096]); n += 1
     return n, x.hexdigest()
-before = mark(); B = f'{root}/diamond-world-backup-{time.strftime("%Y%m%d-%H%M%S")}'; os.mkdir(B, 0o700); U = []
-for w in DIM: shutil.copy2(f'{V}/{w}/level.dat', f'{B}/{w}.level.dat'); U.append(f"cp -p '{B}/{w}.level.dat' '{V}/{w}/level.dat' || exit 1")
-for w, s, d, _ in plan: U.append(f"if [ -d '{B}/{w}.{s}' ]; then rm -rf '{d}'; mv '{B}/{w}.{s}' '{d}' || exit 1; fi")
-open(B + '/undo.sh', 'w').write(f'''#!/usr/bin/env bash
-# Puts the old world back. Everything built in the new one is lost. Stop Diamond first. Works once.
+before = mark(); B = f'{root}/diamond-world-backup-{time.strftime("%Y%m%d-%H%M%S")}'; os.mkdir(B, 0o700)
+open(B + '/undo.sh', 'w').write(f"""#!/usr/bin/env bash
+# Puts the places that were reset back as they were. Anything built there since is lost. Stop Diamond first. Works once.
 PS=$(docker ps --no-trunc --format '{{{{.Names}}}}') || {{ echo "Can't ask docker. Nothing was changed."; exit 1; }}
 grep -q {SID} <<<"$PS" && {{ echo "Stop Diamond first. Nothing was changed."; exit 1; }}
-''' + '\n'.join(U) + '\necho "✅ The old world is back. Start Diamond."\n')
-print(f'\nUndo (Diamond stopped): bash {B}/undo.sh')
-for w, s, d, k in plan:
-    st = os.stat(d); os.rename(d, f'{B}/{w}.{s}'); os.mkdir(d); os.chown(d, st.st_uid, st.st_gid); os.chmod(d, st.st_mode & 0o7777)
-    for f in k:
-        q = f'{B}/{w}.{s}/{f}'; p = d + '/' + f; fs = os.stat(q); shutil.copy2(q, p); os.chown(p, fs.st_uid, fs.st_gid)
-        if f.endswith('.mca'):
-            with open(p, 'r+b') as o:
-                for i, cx, cz in list(chunks(q)):
-                    if not kept(cx, cz): o.seek(i * 4); o.write(b'\0' * 4); o.seek(4096 + i * 4); o.write(b'\0' * 4)
-raw, _, spans = lv['world_the_end']
-if '/Data/DragonFight' in spans:
-    a, b = spans['/Data/DragonFight']; p = f'{V}/world_the_end/level.dat'; new = raw[:a] + raw[b:]; nbt(new); st = os.stat(p)
-    with gzip.open(p + '.tmp', 'wb') as o: o.write(new)
-    os.chown(p + '.tmp', st.st_uid, st.st_gid); shutil.copymode(p, p + '.tmp'); os.replace(p + '.tmp', p)
-print('✅ World reset'); print(f'✅ Spawn and warzone unchanged ({before[0]:,} chunk records checked)' if mark() == before else '⚠ Something around spawn changed. Run the undo and send this to Claude')
+cd '{B}/files' && find . -type f -print0 | while IFS= read -r -d '' f; do mv -f "$f" '{V}'/"$f" || exit 1; done && echo "✅ The old world is back. Start Diamond."
+""")
+print(f'\nUndo (Diamond stopped): bash {B}/undo.sh\nWorking, don\'t start Diamond yet ...', flush=True); done = 0
+for k, (p, L) in enumerate(aff.items()):
+    w, s, a, b = files[p]; q = f'{B}/files/{os.path.relpath(p, V)}'; os.makedirs(os.path.dirname(q), exist_ok=True); st = os.stat(p); drop = set(L)
+    for i in L:
+        c = os.path.join(os.path.dirname(p), f'c.{a + i % 32}.{b + i // 32}.mcc')
+        if os.path.exists(c): os.rename(c, os.path.join(os.path.dirname(q), os.path.basename(c)))
+    H = hdr(p); done += sum(1 for i in L if H and H[0][i]) if s == 'region' else 0
+    if H and any(H[0][i] and i not in drop for i in range(1024)):
+        shutil.copy2(p, p + '.new'); os.chown(p + '.new', st.st_uid, st.st_gid)
+        with open(p + '.new', 'r+b') as o:
+            t = bytearray(o.read(8192))
+            for i in L: t[i * 4:i * 4 + 4] = b'\0' * 4; t[4096 + i * 4:4100 + i * 4] = b'\0' * 4
+            o.seek(0); o.write(t)
+        os.rename(p, q); os.rename(p + '.new', p)
+    else: os.rename(p, q)
+    if k % 1000 == 999: print(f'  {k + 1:,} of {len(aff):,} files', flush=True)
+files = {p: v for p, v in files.items() if os.path.exists(p)}
+print(f'✅ World reset: {done:,} chunks'); print(f'✅ Spawn, warzone and End builds unchanged ({before[0]:,} chunk records checked)' if mark() == before else '⚠ Something around spawn changed. Run the undo and send this to Claude')
 print('➡ Start Diamond.')
 PY
