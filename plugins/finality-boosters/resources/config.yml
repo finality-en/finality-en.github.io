@@ -36,10 +36,39 @@ messages:
   ended: "{prefix}Your boost has ended, so your booster rewards are off. Thanks for the support!"
   keys: "{prefix}You got &#7FD8FF2 Finality Keys&f! Your next ones are in {days} days."
   full: "{prefix}Your booster keys are waiting. Free up an inventory slot to get them."
-  gate: "&#FF73FA&lBOOSTERS ONLY\n\n&fThe test server is a reward for boosting our Discord.\n\n&7Boost at &#7FD8FFdiscord.gg/finalitymc\n&7then link with &#7FD8FF/discord link &7on Diamond SMP."
+  gate: "&#FF73FA&lBOOSTERS ONLY\n\n&fThe test server is a reward for boosting our Discord.\n\n&7Boost at &#7FD8FFdiscord.gg/finalitymc\n&7then link with &#7FD8FF/link &7on Diamond SMP."
   status-on: "{prefix}Your rewards are &#9EE6B8on&f. Next Finality Keys: &#7FD8FF{next}&f."
   status-off:
     - "{prefix}Boost our Discord to get VIP, 2 Finality Keys a month and hub cosmetics."
     - "  &#7FD8FF1. &fBoost at &#7FD8FFdiscord.gg/finalitymc"
-    - "  &#7FD8FF2. &fType &#7FD8FF/discord link &fhere"
+    - "  &#7FD8FF2. &fType &#7FD8FF/link &fhere"
     - "  &#7FD8FF3. &fSend the code to our bot"
+
+# /link: Discord linking. {code}, {bot} and discord.gg links are clickable.
+link:
+  cooldown-seconds: 5
+  reminder: true         # one line for players who haven't linked, at most once a day each (Diamond only)
+  reminder-text: "&#7FD8FF&lDISCORD &8» &fType &#7FD8FF/link &fto link your Discord."
+  steps:
+    - "&#7FD8FF&lDISCORD &8» &fLink your account:"
+    - "  &#7FD8FF1. &fJoin &#7FD8FFdiscord.gg/finalitymc"
+    - "  &#7FD8FF2. &fMessage our bot: &#7FD8FF{bot}"
+    - "  &#7FD8FF3. &fSend it this code: &#9EE6B8&l{code} &7(click to copy)"
+  done:
+    - "&#7FD8FF&lDISCORD &8» &fYour Discord is &#9EE6B8linked&f!"
+  boost:
+    - "  &fBoost &#7FD8FFdiscord.gg/finalitymc &fand your rewards turn on by themselves &7(/booster)"
+  linked:
+    - "&#7FD8FF&lDISCORD &8» &fYour Discord is &#9EE6B8linked&f."
+    - "  &fBoost &#7FD8FFdiscord.gg/finalitymc &fand your rewards turn on by themselves &7(/booster)"
+  linked-booster:
+    - "&#7FD8FF&lDISCORD &8» &fYour Discord is &#9EE6B8linked &fand your booster rewards are &#9EE6B8on&f."
+    - "  &fNext Finality Keys: &#7FD8FF{next}"
+  linked-not-in-discord:
+    - "&#7FD8FF&lDISCORD &8» &fYou're linked, but you're not in our Discord. Join &#7FD8FFdiscord.gg/finalitymc"
+  unlinked:
+    - "&#7FD8FF&lDISCORD &8» &fYour Discord was unlinked. Type &#7FD8FF/link &fto link again."
+  not-ready:
+    - "&#7FD8FF&lDISCORD &8» &fLinking isn't ready yet. Try again in a minute."
+  elsewhere:
+    - "&#7FD8FF&lDISCORD &8» &fJoin &#7FD8FFDiamond SMP &fand type &#7FD8FF/link &fthere."

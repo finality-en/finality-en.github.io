@@ -1,0 +1,1 @@
+package github.scarsz.discordsrv.dependencies.jda.api.entities; public interface SelfUser { String getId(); }

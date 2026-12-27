@@ -20,13 +20,16 @@ public final class Tracker {
      * @param linked how many linked accounts DiscordSRV has in total
      * @return true if the result was accepted
      */
-    public synchronized boolean success(Map<UUID, String> seen, int linked, int missLimit, int emptyLimit) {
-        if (linked == 0 && !active.isEmpty() && ++emptyRuns < emptyLimit) { confirmed.clear(); return false; }
+    public boolean success(Map<UUID, String> seen, int linked, int missLimit, int emptyLimit) { return success(seen, linked, missLimit, emptyLimit, true); }
+
+    /** @param count false for the extra checks right after someone links: they can add boosters but never count as a miss for others */
+    public synchronized boolean success(Map<UUID, String> seen, int linked, int missLimit, int emptyLimit, boolean count) {
+        if (linked == 0 && !active.isEmpty() && (!count || ++emptyRuns < emptyLimit)) { confirmed.clear(); return false; }
         if (linked > 0) emptyRuns = 0;
         // the same Discord account linked to a different player: the old player stops straight away
         active.entrySet().removeIf(e -> !seen.containsKey(e.getKey()) && seen.containsValue(e.getValue()));
         for (UUID u : new HashSet<>(active.keySet())) {
-            if (seen.containsKey(u)) continue;
+            if (!count || seen.containsKey(u)) continue;
             if (linked == 0 || misses.merge(u, 1, Integer::sum) >= missLimit) active.remove(u);
         }
         active.putAll(seen);
@@ -35,6 +38,9 @@ public final class Tracker {
         confirmed.addAll(seen.keySet());
         return true;
     }
+
+    /** The player unlinked their account: no waiting. */
+    public synchronized void drop(UUID u) { active.remove(u); misses.remove(u); confirmed.remove(u); }
 
     public synchronized void failure() { confirmed.clear(); }
 

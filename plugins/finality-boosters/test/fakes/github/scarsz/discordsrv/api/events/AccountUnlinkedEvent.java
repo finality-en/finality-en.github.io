@@ -1,0 +1,1 @@
+package github.scarsz.discordsrv.api.events; public class AccountUnlinkedEvent { org.bukkit.OfflinePlayer p; public AccountUnlinkedEvent(org.bukkit.OfflinePlayer p){this.p=p;} public org.bukkit.OfflinePlayer getPlayer(){return p;} }

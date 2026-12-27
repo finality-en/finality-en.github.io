@@ -4,6 +4,7 @@ import github.scarsz.discordsrv.DiscordSRV;
 import github.scarsz.discordsrv.dependencies.jda.api.JDA;
 import github.scarsz.discordsrv.dependencies.jda.api.entities.Guild;
 import github.scarsz.discordsrv.dependencies.jda.api.entities.Member;
+import github.scarsz.discordsrv.objects.managers.AccountLinkManager;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
@@ -11,6 +12,39 @@ import java.util.UUID;
 /** Only loaded when DiscordSRV is installed. */
 final class DiscordHook {
     record Snapshot(Map<UUID, String> boosting, int linked, String guild, int boosts) {}
+
+    record Bot(String name, String url) {}
+    /** code and bot are set when the player isn't linked yet */
+    record Status(boolean linked, boolean inDiscord, boolean boosting, String code, Bot bot) {}
+
+    private static Guild guild() {
+        DiscordSRV srv = DiscordSRV.getPlugin();
+        if (srv == null || !DiscordSRV.isReady || srv.getAccountLinkManager() == null || srv.getJda() == null || srv.getJda().getStatus() != JDA.Status.CONNECTED || srv.getMainGuild() == null)
+            throw new IllegalStateException("DiscordSRV isn't ready");
+        return srv.getMainGuild();
+    }
+
+    /** Never on the main thread: linked accounts can live in a database. */
+    static boolean linked(UUID u) {
+        guild();
+        return DiscordSRV.getPlugin().getAccountLinkManager().getDiscordId(u) != null;
+    }
+
+    /** Never on the main thread. A player keeps the same code until it's used, so typing /link twice can't break the first code. */
+    static synchronized Status status(UUID u) {
+        Guild g = guild();
+        AccountLinkManager links = DiscordSRV.getPlugin().getAccountLinkManager();
+        String id = links.getDiscordId(u);
+        if (id != null) {
+            Member m = g.getMemberById(id);
+            return new Status(true, m != null, m != null && m.getTimeBoosted() != null, null, null);
+        }
+        String code = null;
+        for (Map.Entry<String, UUID> e : new HashMap<>(links.getLinkingCodes()).entrySet()) if (u.equals(e.getValue())) code = e.getKey();
+        if (code == null) code = links.generateCode(u);
+        String name = g.getSelfMember().getEffectiveName().replaceAll("[<>&§\\\\{}]", "");
+        return new Status(false, false, false, code, new Bot(name, "https://discord.com/users/" + DiscordSRV.getPlugin().getJda().getSelfUser().getId()));
+    }
 
     /** @throws IllegalStateException with a readable reason if DiscordSRV can't be trusted right now */
     static Snapshot read() {

@@ -14,6 +14,8 @@ import java.util.Map;
 import java.util.Set;
 import java.util.TreeSet;
 import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ConcurrentLinkedQueue;
 import java.util.concurrent.atomic.AtomicBoolean;
 import org.bukkit.Bukkit;
 import org.bukkit.OfflinePlayer;
@@ -38,6 +40,11 @@ public final class Boosters extends JavaPlugin implements Listener {
     private final Set<String> told = new TreeSet<>();     // players who know their rewards are on
     private final Map<UUID, Long> fullTold = new HashMap<>();
     private final AtomicBoolean checking = new AtomicBoolean();
+    private final AtomicBoolean again = new AtomicBoolean();                  // someone linked while a check was running
+    private final ConcurrentLinkedQueue<UUID> unlinked = new ConcurrentLinkedQueue<>();
+    private final Map<UUID, Long> linkUsed = new HashMap<>();
+    private final Map<UUID, Long> reminded = new ConcurrentHashMap<>();       // player -> day of their last link reminder
+    private Runnable stopEvents;
     private LuckHook luck;
     private HubCosmetics cosmetics;
     private volatile String state = "no check yet", guild = "?", lastSynced;
@@ -65,6 +72,11 @@ public final class Boosters extends JavaPlugin implements Listener {
             loadPayouts();
             String t = read("told.txt");
             if (t != null) for (String l : t.split("\n")) if (!l.isBlank()) told.add(l.trim());
+            loadReminded();
+            if (Bukkit.getPluginManager().getPlugin("DiscordSRV") != null) {
+                try { stopEvents = LinkEvents.start(this::onLinked, this::onUnlinked); }
+                catch (Throwable e) { getLogger().warning("Can't hear DiscordSRV links, so rewards come with the next normal check: " + cause(e)); }
+            }
             long every = Math.max(20, getConfig().getInt("check-seconds", 60)) * 20L;
             Bukkit.getScheduler().runTaskTimerAsynchronously(this, this::check, 200L, every);
         } else {
@@ -83,6 +95,8 @@ public final class Boosters extends JavaPlugin implements Listener {
     @Override
     public void onDisable() {
         stopping = true;
+        if (stopEvents != null) try { stopEvents.run(); } catch (Throwable e) { getLogger().warning("DiscordSRV listener didn't stop cleanly: " + e); }
+        stopEvents = null;
         if (cosmetics != null) try { cosmetics.disable(); } catch (Throwable e) { getLogger().warning("Cosmetics didn't stop cleanly: " + e); }
         for (Player p : Bukkit.getOnlinePlayers()) rank(p, false);
         cosmetics = null;
@@ -91,15 +105,29 @@ public final class Boosters extends JavaPlugin implements Listener {
     public boolean isBooster(UUID u) { return list.containsKey(u); }
 
     // ------------------------------------------------------------ main: ask DiscordSRV (off the main thread)
-    private void check() {
-        if (stopping || !checking.compareAndSet(false, true)) return;
+    private void check() { check(true); }
+
+    /** @param normal false = extra check right after a link or unlink */
+    private void check(boolean normal) {
+        if (stopping) return;
+        if (!normal) again.set(true);
+        if (!checking.compareAndSet(false, true)) return;         // the running check sees "again" and goes round once more
+        try {
+            if (!normal) again.set(false);
+            once(normal);
+        } finally { checking.set(false); }
+        if (again.get()) check(false);
+    }
+
+    private void once(boolean normal) {
+        for (UUID u; (u = unlinked.poll()) != null; ) tracker.drop(u);
         try {
             Plugin srv = Bukkit.getPluginManager().getPlugin("DiscordSRV");
             if (srv == null || !srv.isEnabled()) throw new IllegalStateException("DiscordSRV isn't running");
             DiscordHook.Snapshot s = DiscordHook.read();
             guild = s.guild() + " (" + s.boosts() + " boosts)";
             linked = s.linked();
-            if (!tracker.success(s.boosting(), s.linked(), Math.max(1, getConfig().getInt("misses-to-remove", 3)), Math.max(1, getConfig().getInt("empty-misses", 15)))) {
+            if (!tracker.success(s.boosting(), s.linked(), Math.max(1, getConfig().getInt("misses-to-remove", 3)), Math.max(1, getConfig().getInt("empty-misses", 15)), normal)) {
                 state = "DiscordSRV shows no linked accounts, keeping the last list";
                 return;
             }
@@ -113,7 +141,77 @@ public final class Boosters extends JavaPlugin implements Listener {
             String was = state;
             state = cause(e);
             if (!state.equals(was)) getLogger().warning("Booster check skipped, keeping the last list: " + state);
-        } finally { checking.set(false); }
+        }
+    }
+
+    // ------------------------------------------------------------ linking
+    private void async(Runnable r) { if (!stopping && isEnabled()) Bukkit.getScheduler().runTaskAsynchronously(this, r); }
+    private void main(Runnable r) { if (!stopping && isEnabled()) Bukkit.getScheduler().runTask(this, r); }
+    private void lines(Player p, String key) { for (String l : getConfig().getStringList("link." + key)) say(p, l, null, null); }
+    private void say(Player p, String l, String code, DiscordHook.Bot bot) { if (p.isOnline()) Chat.send(p, l.replace("{prefix}", getConfig().getString("messages.prefix", "")), code, bot); }
+
+    private void onLinked(UUID u) {
+        main(() -> {
+            Player p = Bukkit.getPlayer(u);
+            if (p != null) lines(p, "done");
+            async(() -> {
+                check(false);
+                main(() -> { if (p != null && !isBooster(u)) lines(p, "boost"); });
+            });
+        });
+    }
+
+    private void onUnlinked(UUID u) {
+        unlinked.add(u);
+        main(() -> {
+            if (told.remove(u.toString())) saveTold();             // so they aren't told that their boost ended
+            Player p = Bukkit.getPlayer(u);
+            if (p != null) lines(p, "unlinked");
+            async(() -> check(false));
+        });
+    }
+
+    private void link(Player p) {
+        long now = System.currentTimeMillis();
+        Long last = linkUsed.get(p.getUniqueId());
+        if (last != null && now - last < getConfig().getInt("link.cooldown-seconds") * 1000L) return;
+        linkUsed.values().removeIf(t -> now - t > 600_000);
+        linkUsed.put(p.getUniqueId(), now);
+        if (role != Role.MAIN) { lines(p, "elsewhere"); return; }
+        if (Bukkit.getPluginManager().getPlugin("DiscordSRV") == null) { lines(p, "not-ready"); return; }
+        UUID u = p.getUniqueId();
+        async(() -> {
+            DiscordHook.Status s;
+            try { s = DiscordHook.status(u); }
+            catch (Throwable e) { main(() -> lines(p, "not-ready")); return; }
+            if (s.boosting() && !isBooster(u)) check(false);
+            main(() -> {
+                if (!s.linked()) for (String l : getConfig().getStringList("link.steps")) say(p, l, s.code(), s.bot());
+                else if (isBooster(u)) for (String l : getConfig().getStringList("link.linked-booster")) say(p, l.replace("{next}", next(list.getOrDefault(u, ""), u)), null, null);
+                else lines(p, s.inDiscord() ? "linked" : "linked-not-in-discord");
+            });
+        });
+    }
+
+    private void remind(Player p) {
+        if (role != Role.MAIN || !getConfig().getBoolean("link.reminder") || Bukkit.getPluginManager().getPlugin("DiscordSRV") == null) return;
+        UUID u = p.getUniqueId();
+        long day = System.currentTimeMillis() / 86_400_000L;
+        if (reminded.getOrDefault(u, 0L) == day) return;
+        Bukkit.getScheduler().runTaskLaterAsynchronously(this, () -> {
+            try { if (stopping || !p.isOnline() || DiscordHook.linked(u)) return; } catch (Throwable e) { return; }
+            if (Long.valueOf(day).equals(reminded.put(u, day))) return;
+            reminded.values().removeIf(d -> d != day);
+            StringBuilder b = new StringBuilder();
+            reminded.forEach((k, d) -> b.append(k).append(' ').append(d).append('\n'));
+            write("reminded.txt", b.toString());
+            main(() -> say(p, String.valueOf(getConfig().getString("link.reminder-text")), null, null));
+        }, 200L);
+    }
+
+    private void loadReminded() {
+        String t = read("reminded.txt");
+        if (t != null) for (String l : t.split("\n")) try { String[] a = l.split(" "); reminded.put(UUID.fromString(a[0]), Long.parseLong(a[1])); } catch (RuntimeException e) { /* a damaged line only means one extra reminder */ }
     }
 
     // ------------------------------------------------------------ hub + test server: read the copied list
@@ -190,6 +288,7 @@ public final class Boosters extends JavaPlugin implements Listener {
         Player p = e.getPlayer();
         rank(p, isBooster(p.getUniqueId()));
         Bukkit.getScheduler().runTaskLater(this, () -> { if (p.isOnline()) update(p); }, 60L);
+        remind(p);
     }
 
     // ------------------------------------------------------------ test server
@@ -209,6 +308,10 @@ public final class Boosters extends JavaPlugin implements Listener {
     // ------------------------------------------------------------ commands
     @Override
     public boolean onCommand(CommandSender s, Command c, String label, String[] a) {
+        if (c.getName().equalsIgnoreCase("link")) {
+            if (s instanceof Player p) link(p); else s.sendMessage("Players only.");
+            return true;
+        }
         if (c.getName().equalsIgnoreCase("booster")) {
             if (!(s instanceof Player p)) { s.sendMessage("Players only. Use /boosters status"); return true; }
             if (cosmetics != null) { cosmetics.openMenu(p); return true; }

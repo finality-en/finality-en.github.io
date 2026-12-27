@@ -1,0 +1,1 @@
+package github.scarsz.discordsrv.api; import java.lang.annotation.*; @Retention(RetentionPolicy.RUNTIME) public @interface Subscribe {}
