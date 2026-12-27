@@ -30,7 +30,11 @@
     {
      "title": "KOTH",
      "items": [
-      "The team that wins a KOTH sits out the next one.",
+      "The team that wins a KOTH sits out the next one. Example: win at 18:30 and your team can't go on the hill at 21:00.",
+      "You can still fight around the hill, you just can't step or teleport onto it.",
+      "As soon as another team wins, you're free again. If nobody wins, the block ends about 2 hours after that KOTH starts.",
+      "Leaving your team doesn't get around it, and new members of the winning team are blocked too. No team? Only you sit out.",
+      "If a blocked team still manages to win, they only get 250 coins.",
       "The prize is now 1 Relic Key, 1 Finality Key, 1 KOTH Key, coins, gapples and Special Class Rolls.",
       "The KOTH crate no longer gives custom weapons.",
       "Helping another team win isn't allowed. Staff can take the prize back."
