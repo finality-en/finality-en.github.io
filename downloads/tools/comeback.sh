@@ -407,12 +407,24 @@ def vault(f, empty):
             if c.n: n.update(c.n); hit = True; it[j] = None if root else gzip.compress(r)
         if hit: ch = True; y[key] = it
     return y, n, oth, ch, w
+def deep(b, pat):
+    """plain text, plus base64 blobs (raw, gzip or zlib inside)"""
+    c = len(pat.findall(b))
+    for m in re.finditer(rb'[A-Za-z0-9+/\r\n ]{80,}={0,2}', b):
+        try: x = base64.b64decode(re.sub(rb'\s', b'', m.group(0)) + b'==')
+        except Exception: continue
+        c += len(pat.findall(x)); i = x.find(b'\x1f\x8b\x08')
+        while i >= 0:
+            try: c += len(pat.findall(zlib.decompressobj(31).decompress(x[i:])))
+            except Exception: pass
+            i = x.find(b'\x1f\x8b\x08', i + 3)
+    return c
 def main():
     names = {}
     try: names = {e['uuid']: e['name'] for e in json.load(open(V + '/usercache.json'))}
     except Exception: pass
     tot, oth, errs, jobs, where, wings = collections.Counter(), collections.Counter(), [], [], collections.Counter(), 0
-    for f in glob.glob(V + '/world*/playerdata/*.dat') + glob.glob(V + '/world*/players/data/*.dat'):
+    for f in glob.glob(V + '/*/playerdata/*.dat') + glob.glob(V + '/*/players/data/*.dat'):
         try:
             r = open(f, 'rb').read(); z = r[:2] == b'\x1f\x8b'; x = gzip.decompress(r) if z else r
             y, c, _ = cut(x); oth.update(c.other); wings += c.wings
@@ -451,10 +463,11 @@ def main():
         for x in fs:
             f = os.path.join(d, x)
             if '.bak' in x or x.endswith(('.jar', '.gz', '.zip')) or os.path.getsize(f) > 400_000_000: continue
-            try: c = len(pat.findall(open(f, 'rb').read()))
+            try: c = deep(open(f, 'rb').read(), pat)
             except Exception: c = 0
             if c: found.append('%s (%d)' % (os.path.relpath(f, P), c))
-    print('Copies inside plugin files: ' + (', '.join(found) or 'none'))
+    pv = len(glob.glob(P + '/PlayerVaults/newvaults/*.yml')); pd = len(glob.glob(V + '/*/playerdata/*.dat')); print('Checked: %d players (inventory, worn armour, ender chest), %d player vault files, %d map files' % (pd, pv, len(rf)))
+    print('Team chests and other plugin files with gear inside: ' + (', '.join(found) + '   <-- NOT cleaned, paste this to Claude' if found else 'none'))
     f = P + '/FinalityChallenges/data.yml'
     if os.path.isfile(f):
         x = open(f, encoding='utf-8', errors='replace').read(); c = {k: x.count(k) for k in ('astral_voucher', 'glacier_voucher', 'demonic_voucher', 'glacial_shard', 'astral_crystal', 'astral_shard') if k in x}
