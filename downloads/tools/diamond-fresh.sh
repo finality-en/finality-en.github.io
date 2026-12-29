@@ -178,5 +178,5 @@ for p, (y, _) in new.items(): put(p, yaml.safe_dump(y, allow_unicode=True, sort_
 if skn: put(sk, skt)
 left = [rel(p) for p in wipe if os.path.lexists(p)]; same = mark() == before
 print('✅ Player data removed' if not left else '⚠ Still there: ' + ', '.join(left[:10])); print(f'✅ Worlds unchanged ({before[0]} files checked)' if same else '⚠ Something in the worlds changed, send this to Claude')
-print(f'\nUndo (Diamond stopped): bash {B}/undo.sh'); print('➡ Start Diamond, then type in its console:\n   unlocks admin reset fund\n   unlocks admin reset firsts')
+print(f'\nUndo (Diamond stopped): bash {B}/undo.sh'); print('➡ Start Diamond, then type in its console:\n   unlocks admin reset firsts')
 PY

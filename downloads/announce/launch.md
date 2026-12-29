@@ -15,7 +15,6 @@ Join the hub → pick **Diamond SMP** in the server selector
 
 ### :scroll: Must-know commands
 `/unlocks` — see what's coming next
-`/fund` — unlock the **Evil Elf** boss together
 `/kits` — your kits (from 14:30)
 `/class` — pick your class
 `/team` — team up

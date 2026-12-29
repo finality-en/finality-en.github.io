@@ -2,6 +2,44 @@
  "version": 2,
  "updates": [
   {
+   "id": "2026-12-29-balance-update",
+   "date": "2026-12-29",
+   "title": "Finality Balance Update",
+   "servers": [
+    "Diamond"
+   ],
+   "summary": "Knight nerf, /fund removed, armour stands fixed.",
+   "parts": [
+    {
+     "title": "Knight, /fund and armour stands",
+     "summary": "Knight hits softer, the community fund is gone and armour stands push minecarts again.",
+     "servers": [
+      "Diamond"
+     ],
+     "sections": [
+      {
+       "title": "Classes",
+       "items": [
+        "Knight: sword damage bonus is +7.5%, down from +15%."
+       ]
+      },
+      {
+       "title": "Removed",
+       "items": [
+        "The community fund and /fund are gone."
+       ]
+      },
+      {
+       "title": "Fixes",
+       "items": [
+        "Armour stands push minecarts again, so armour stand traps work. Players still can't push each other."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "2026-12-21-combat-update",
    "date": "2026-12-21",
    "title": "Finality Combat Update",
@@ -51,13 +89,6 @@
         "Kits open at 14:30 on launch day, and the Nether on Mon 21 Dec. The End opens on Sat 9 Jan.",
         "Glacier gear unlocks on Thu 24 Dec and Astral on Sun 27 Dec. Their recipes are tougher too.",
         "Be online for an unlock, or join within 10 minutes, to get 250 coins."
-       ]
-      },
-      {
-       "title": "Community fund",
-       "items": [
-        "Put coins into /fund to unlock the Evil Elf, Double Coins, Haste II and Double XP.",
-        "The top 3 funders get coins back and keys."
        ]
       },
       {
