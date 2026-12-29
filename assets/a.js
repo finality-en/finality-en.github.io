@@ -4,7 +4,7 @@
   const R = body.dataset.root || "/";           // "/" while previewing, "/" when live
   const PAGE = body.dataset.page || "";
   const IP = "finalitymc.org", DISCORD = "https://discord.gg/finalitymc", STORE = "https://store.finalitymc.org/", SOON = !!(window.FSITE && FSITE.soon);
-  const links = [["updates", "Updates", R + "updates/"], ["players", "Players", R + "players/"],
+  const links = [["events", "Events", R + "events/"], ["updates", "Updates", R + "updates/"], ["players", "Players", R + "players/"],
     ["bans", "Bans", R + "bans/"], ["staff", "Staff", R + "staff/"], ["guide", "Guide", R + "guide/"]].filter((l) => !SOON || l[0] !== "players");   // stats + store open at launch
   const FN = window.FN = { R, IP, DISCORD, STORE };
 
