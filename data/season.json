@@ -12,7 +12,7 @@
    "start": "2027-01-01T18:00:00Z",
    "end": null,
    "state": "upcoming",
-   "summary": "The season begins. Default classes, perks, challenges and crates are open.",
+   "summary": "The season begins, with the border 5,000 blocks out. Default classes, perks, challenges and crates are open.",
    "icon": "diamond_sword"
   },
   {
@@ -111,8 +111,9 @@
    "start": "2027-01-04T18:00:00Z",
    "end": null,
    "state": "upcoming",
-   "summary": "The Overworld and the Nether both get bigger.",
-   "icon": "compass"
+   "summary": "7,500 blocks from the centre in every direction, in the Overworld and the Nether.",
+   "icon": "compass",
+   "blocks": 7500
   },
   {
    "id": "juggernaut_1",
@@ -221,8 +222,9 @@
    "start": "2027-01-08T18:00:00Z",
    "end": null,
    "state": "upcoming",
-   "summary": "The biggest border so far, in the Overworld and the Nether.",
-   "icon": "compass"
+   "summary": "10,000 blocks from the centre in every direction, in the Overworld and the Nether.",
+   "icon": "compass",
+   "blocks": 10000
   },
   {
    "id": "assassin_event",
@@ -245,6 +247,17 @@
    "state": "upcoming",
    "summary": "Double XP for everyone, again.",
    "icon": "experience_bottle"
+  },
+  {
+   "id": "evil_elf",
+   "kind": "unlock",
+   "name": "The Evil Elf",
+   "day": 9,
+   "start": "2027-01-09T18:00:00Z",
+   "end": null,
+   "state": "upcoming",
+   "summary": "A new boss. Everyone teams up against it.",
+   "icon": "iron_sword"
   },
   {
    "id": "the_end",
