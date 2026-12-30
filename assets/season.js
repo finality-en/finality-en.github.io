@@ -15,7 +15,10 @@
   const state = (e) => { const n = Date.now(); if (e.state === "cancelled") return "cancelled"; if (n < e.s) return "upcoming"; if (e.over) return "done"; return e.e && n >= e.e ? "done" : e.e ? "live" : "open"; };
   const LABEL = { upcoming: "Upcoming", live: "Live now", open: "Unlocked", done: "Finished", cancelled: "Cancelled" };
   const badge = (e) => { const s = state(e); return '<span class="sbadge ' + s + '">' + LABEL[s] + "</span>"; };
-  const icon = (e) => { const i = String(e.icon || "").replace(/^minecraft:/, ""); return /^[a-z0-9_]+$/.test(i) ? "/img/items/" + i + ".png" : "/img/items/clock.png"; };
+  // The server sends block icons we have no picture for, so each entry has its own picture here.
+  const PIC = { launch: "diamond_sword", nether: "flint_and_steel", koth: "bell", kits: "chest_minecart", grave_lord: "ominous_trial_key", glacier: "glacier_blade", base_comp: "map", border_2: "compass", border_3: "compass", class_berserker: "iron_axe", class_thor: "trident", class_knight: "diamond_chestplate", astral: "astral_shard", class_assassin: "astral_dagger", evil_elf: "iron_sword", the_end: "elytra" };
+  const icon = (e) => { const i = PIC[e.id] || String(e.icon || "").replace(/^minecraft:/, ""); return /^[a-z0-9_]+$/.test(i) ? "/img/items/" + i + ".png" : "/img/items/clock.png"; };
+  const about = (e) => (e.kind === "border" && +e.blocks ? "The Overworld and Nether borders move out to " + (+e.blocks).toLocaleString("en-GB") + " blocks from the centre each way." : e.summary || "");
   const pad = (n) => String(n).padStart(2, "0");
   const left = (ms) => { let s = Math.max(0, Math.ceil(ms / 1000)); const d = Math.floor(s / 86400), h = Math.floor(s / 3600) % 24, m = Math.floor(s / 60) % 60; return (d ? d + "d " : "") + pad(h) + "h " + pad(m) + "m " + pad(s % 60) + "s"; };
   const PLACE = ["", "1st", "2nd", "3rd"];
@@ -38,7 +41,7 @@
       const days = []; E.forEach((e) => { const k = date(e.s); let g = days.find((d) => d.k === k); if (!g) days.push(g = { k, day: e.day, list: [] }); g.list.push(e); });
       const today = date(new Date());
       x.innerHTML = days.map((g) => '<div class="sday' + (g.k === today ? " today" : "") + '"><div class="sd"><b>' + (g.day ? "Day " + (+g.day) : esc(g.k)) + "</b><span>" + (g.day ? esc(g.k) : "") + (g.k === today ? " · today" : "") + '</span></div><div class="sl">' +
-        g.list.map((e) => '<div class="se ' + state(e) + '"><img src="' + icon(e) + '" alt="" loading="lazy"><div class="tx"><b>' + esc(e.name) + "</b>" + (e.summary ? "<span>" + esc(e.summary) + "</span>" : "") +
+        g.list.map((e) => '<div class="se ' + state(e) + '"><img src="' + icon(e) + '" alt="" loading="lazy"><div class="tx"><b>' + esc(e.name) + "</b>" + (about(e) ? "<span>" + esc(about(e)) + "</span>" : "") +
           (has(e.id) ? "<span>Winner: " + esc(R[e.id].winners[0].name) + "</span>" : "") + '</div><div class="tm">' + time(e.s) + (e.e && date(e.e) === date(e.s) ? "–" + time(e.e) : "") + "</div>" + badge(e) + "</div>").join("") + "</div></div>").join("");
     });
     all('[data-season="list"] img').forEach((i) => (i.onerror = () => { i.onerror = null; i.src = "/img/items/clock.png"; }));
