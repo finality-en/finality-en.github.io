@@ -64,7 +64,7 @@
   }
 
   function clean(d) {
-    const entries = (d.entries || []).map((e) => Object.assign({}, e, { s: new Date(e.start), e: e.end ? new Date(e.end) : null })).filter((e) => e.id && e.name && !isNaN(e.s) && !(e.e && isNaN(e.e)));
+    const entries = (d.entries || []).map((e) => Object.assign({}, e, { s: new Date(e.start), e: e.end && new Date(e.end) > new Date(e.start) ? new Date(e.end) : null })).filter((e) => e.id && e.name && !isNaN(e.s) && !(e.e && isNaN(e.e)));
     const R = d.results || {}; entries.forEach((e) => (e.over = !!(e.e && R[e.id] && R[e.id].finished)));
     return { entries: entries.sort((a, b) => a.s - b.s), results: d.results || {} };
   }
